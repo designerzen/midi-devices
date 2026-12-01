@@ -313,6 +313,18 @@ test("the page toggles continuous MIDI detection, handles hotplug and isolates i
 	assert.ok(lines[2].endsWith("B0 4A 00"))
 	assert.ok(lines.at(-1).endsWith("B0 4A 4C"))
 	assert.match(window.document.getElementById("event-copy-status").textContent, /Copied 206 events/)
+	// Per-device event log isolates each device's events and copies with one click.
+	assert.equal(cards[0].querySelector(".device-event-log summary").textContent, "Event log (1)")
+	assert.equal(cards[1].querySelector(".device-event-log summary").textContent, "Event log (205)")
+	let deviceCopied
+	window.navigator.clipboard.writeText = async text => { deviceCopied = text }
+	cards[0].querySelector('[data-action="copy-device-events"]').click(); await next()
+	assert.equal(deviceCopied.split("\n").length, 2)
+	assert.ok(deviceCopied.split("\n")[1].endsWith(`90 ${keyboard.message.number.toString(16).padStart(2, "0").toUpperCase()} 5A`))
+	cards[0].querySelector('[data-action="clear-device-events"]').click()
+	assert.equal(cards[0].querySelector(".device-event-log summary").textContent, "Event log (0)")
+	assert.equal(cards[1].querySelector(".device-event-log summary").textContent, "Event log (205)")
+	window.navigator.clipboard.writeText = async text => { copied = text }
 	view.value = "log"; view.dispatchEvent(new window.Event("change"))
 	assert.equal(window.document.querySelectorAll("#midi-events tr").length, 200)
 	assert.equal(window.document.querySelector("#midi-events tr td:last-child").textContent, "B0 4A 4C")
@@ -320,8 +332,8 @@ test("the page toggles continuous MIDI detection, handles hotplug and isolates i
 	copyEvents.click(); await next()
 	const manualCopy = window.document.getElementById("event-log-copy")
 	assert.equal(manualCopy.hidden, false)
-	assert.equal(manualCopy.value, copied)
-	assert.equal(manualCopy.selectionEnd, copied.length)
+	assert.equal(manualCopy.value.split("\n").length, 206)
+	assert.equal(manualCopy.selectionEnd, manualCopy.value.length)
 	window.document.getElementById("clear-events").click()
 	assert.equal(copyEvents.disabled, true)
 	assert.equal(manualCopy.hidden, true)

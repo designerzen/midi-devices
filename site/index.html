@@ -146,6 +146,15 @@
 			.connection-status::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
 			.connection-ports { font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; margin: 0.75rem 0 0; }
 			.input-activity { color: var(--accent-strong); font-size: 0.9rem; margin: 0.5rem 0 0; }
+			.device-events { border-top: 1px solid var(--border); margin-top: 0.9rem; padding-top: 0.85rem; }
+			.device-events-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; }
+			.device-events-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+			.device-events-actions button { font-size: 0.82rem; padding: 0.38rem 0.75rem; }
+			.device-event-log { border-top: 0; margin-top: 0.6rem; padding-top: 0; }
+			.device-event-log .table-scroll { max-height: 240px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; margin-top: 0.5rem; }
+			.device-event-log th { position: sticky; top: 0; background: var(--surface-raised); }
+			.device-event-log td:last-child { font-family: var(--font); overflow-wrap: anywhere; min-width: 10ch; }
+			.device-event-log-copy { width: 100%; min-height: 8rem; font: 0.82rem/1.5 var(--font); white-space: pre; margin-top: 0.5rem; }
 			.diagram { display: block; width: 100%; height: 220px; object-fit: contain; background: white; border-radius: 8px; margin: 1rem 0; }
 			.asset-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.9rem; }
 			details { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 0.9rem; }
@@ -305,8 +314,12 @@
 			const inputListeners = new Map()
 			const inputActivity = new Map()
 			const activityNodes = new Map()
+			const deviceLogs = []
 			const failures = new Map()
 			const events = []
+			const formatEventLog = (list) => ["Time (UTC)\tFrom\tMessage\tRaw bytes (hex)", ...list.map(event =>
+				[event.timestamp, event.name, event.message, event.hex].map(value => value.replace(/[\t\r\n]+/g, " ")).join("\t")
+			)].join("\n")
 			let receivedEvents = 0
 			let monitorTimer
 			const catalog = document.getElementById("catalog")
@@ -547,6 +560,7 @@
 					? `${receivedEvents} ${receivedEvents === 1 ? "message" : "messages"} received · showing the latest ${Math.min(events.length, 200)}, newest first · Copy event log includes all ${events.length}, oldest first · SysEx ${midiAccess?.sysexEnabled ? "on" : "off"}.`
 					: listeningText()
 				for (const [id, node] of activityNodes) node.textContent = activityText(id)
+				for (const log of deviceLogs) log.render()
 			}
 			const bar = (value, max, { centered = false, pressure } = {}) => {
 				const track = element("div", undefined, centered ? "state-bar centered" : "state-bar")
@@ -620,7 +634,7 @@
 						const message = describeMidiMessage(event.data)
 						receivedEvents++
 						inputActivity.set(port.id, { count: (inputActivity.get(port.id)?.count ?? 0) + 1, message, time })
-						events.push({ time, timestamp, name: port.name || port.id, message, hex: Array.from(event.data, (byte) => byte.toString(16).padStart(2, "0").toUpperCase()).join(" ") })
+						events.push({ portId: port.id, time, timestamp, name: port.name || port.id, message, hex: Array.from(event.data, (byte) => byte.toString(16).padStart(2, "0").toUpperCase()).join(" ") })
 						monitorTimer ??= setTimeout(renderEvents, 50)
 					}
 					port.addEventListener("midimessage", listener)
@@ -640,9 +654,7 @@
 			copyEvents.addEventListener("click", async () => {
 				const count = events.length
 				if (!count) return
-				const text = ["Time (UTC)\tFrom\tMessage\tRaw bytes (hex)", ...events.map(event =>
-					[event.timestamp, event.name, event.message, event.hex].map(value => value.replace(/[\t\r\n]+/g, " ")).join("\t")
-				)].join("\n")
+				const text = formatEventLog(events)
 				eventCopyStatus.hidden = false
 				try {
 					await navigator.clipboard.writeText(text)
@@ -704,6 +716,7 @@
 				const groups = connectedMidiDevices(midiAccess, devices, assignments)
 				disposeSurfaces()
 				activityNodes.clear()
+				deviceLogs.length = 0
 				const cards = groups.map(({ id, device, ports }, index) => {
 					let card
 					if (device) {
@@ -757,9 +770,91 @@
 							activitySummary.append(activity)
 						}
 					}
+					const inputPortIds = new Set(ports.filter(entry => entry.direction === "Input").map(entry => entry.port.id))
+					let deviceEventsSection
+					if (inputPortIds.size) {
+						deviceEventsSection = element("section", undefined, "device-events")
+						const bar = element("div", undefined, "device-events-bar")
+						const logDetails = element("details", undefined, "device-event-log")
+						const logSummary = element("summary", "Event log (0)")
+						const actions = element("div", undefined, "device-events-actions")
+						const copyDeviceEvents = element("button", "Copy event log", "secondary")
+						copyDeviceEvents.type = "button"
+						copyDeviceEvents.dataset.action = "copy-device-events"
+						copyDeviceEvents.disabled = true
+						const clearDeviceEvents = element("button", "Clear", "secondary")
+						clearDeviceEvents.type = "button"
+						clearDeviceEvents.dataset.action = "clear-device-events"
+						clearDeviceEvents.hidden = true
+						actions.append(copyDeviceEvents, clearDeviceEvents)
+						const copyStatus = element("p", "", "copy-status")
+						copyStatus.setAttribute("role", "status")
+						copyStatus.hidden = true
+						const copyFallback = element("textarea", undefined, "device-event-log-copy")
+						copyFallback.readOnly = true
+						copyFallback.hidden = true
+						copyFallback.setAttribute("aria-label", "Device event log for manual copying")
+						const scroll = element("div", undefined, "table-scroll")
+						const table = element("table")
+						table.setAttribute("aria-label", "Incoming MIDI events for this device, newest first")
+						const head = element("thead")
+						const headRow = element("tr")
+						for (const label of ["Time (UTC)", "Message", "Raw bytes (hex)"]) {
+							const th = element("th", label)
+							th.scope = "col"
+							headRow.append(th)
+						}
+						head.append(headRow)
+						const body = element("tbody")
+						table.append(head, body)
+						scroll.append(table)
+						logDetails.append(logSummary, scroll)
+						bar.append(activitySummary, actions)
+						deviceEventsSection.append(bar, copyStatus, copyFallback, logDetails)
+						const getDeviceEvents = () => events.filter(entry => inputPortIds.has(entry.portId))
+						const renderDeviceLog = () => {
+							const list = getDeviceEvents()
+							logSummary.textContent = `Event log (${list.length})`
+							copyDeviceEvents.disabled = list.length === 0
+							clearDeviceEvents.hidden = list.length === 0
+							if (!list.length) {
+								copyStatus.hidden = copyFallback.hidden = true
+								copyFallback.value = ""
+							}
+							body.replaceChildren(...list.slice(-200).reverse().map(entry => {
+								const row = element("tr")
+								for (const value of [entry.time, entry.message, entry.hex]) row.append(element("td", value))
+								return row
+							}))
+						}
+						copyDeviceEvents.addEventListener("click", async () => {
+							const list = getDeviceEvents()
+							if (!list.length) return
+							const text = formatEventLog(list)
+							copyStatus.hidden = false
+							try {
+								await navigator.clipboard.writeText(text)
+								copyFallback.hidden = true
+								copyStatus.textContent = `Copied ${list.length} ${list.length === 1 ? "event" : "events"} in chronological order.`
+							} catch {
+								copyFallback.value = text
+								copyFallback.hidden = false
+								copyFallback.focus()
+								copyFallback.select()
+								copyStatus.textContent = "Clipboard access is unavailable. The log is selected below; press Ctrl+C (Command+C on Mac) to copy."
+							}
+						})
+						clearDeviceEvents.addEventListener("click", () => {
+							for (let i = events.length - 1; i >= 0; i--) if (inputPortIds.has(events[i].portId)) events.splice(i, 1)
+							for (const portId of inputPortIds) inputActivity.delete(portId)
+							renderEvents()
+						})
+						deviceLogs.push({ render: renderDeviceLog })
+						renderDeviceLog()
+					}
 					const panelImage = card.querySelector(".live-controls, .diagram")
-					if (panelImage?.parentElement === card) panelImage.after(activitySummary, metadata)
-					else card.append(activitySummary, metadata)
+					if (panelImage?.parentElement === card) panelImage.after(...(deviceEventsSection ? [deviceEventsSection] : [activitySummary]), metadata)
+					else card.append(...(deviceEventsSection ? [deviceEventsSection] : [activitySummary]), metadata)
 					const picker = element("label", undefined, "profile-picker")
 					picker.append(element("span", "Device profile"))
 					const select = element("select")
@@ -869,6 +964,7 @@
 						midiState.clear()
 						inputActivity.clear()
 						activityNodes.clear()
+						deviceLogs.length = 0
 						failures.clear()
 						inputErrors.textContent = ""
 						inputErrors.hidden = true
