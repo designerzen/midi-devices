@@ -32,7 +32,15 @@ The page releases any notes it is holding when you cancel a press, switch away, 
 
 ### Learning a mapping
 
-For a configurable or unmapped control, click **Learn mapping**, select the control on the diagram, then press or move it on the hardware. The page records the note, CC, pitch bend, program change or channel pressure message it receives, including its channel. Learned mappings survive refreshing connections and are cleared when you reload the page.
+For a configurable or unmapped control, click **Learn mapping**, select the control on the diagram, then press or move it on the hardware. The page records the note, CC, pitch bend, program change or channel pressure message it receives, including its channel. Confirmed mappings are saved in browser storage for that profile and input port and restored after reloading or reconnecting. If storage is blocked or full, the page reports that saving failed; download the files to keep the work.
+
+Open **Learn this device** to work through all its buttons, keys, pads, sliders and other input mechanisms in order. Select the MIDI input and click **Start guided learning**. The page names and outlines the current control. Press and release it, or move it through its range, and repeat the action to check consistency. Review the detected message types, channels and ranges; uncheck unrelated messages, then click **Save and next**. Nothing is advanced automatically. **Retry control** discards the current capture, **Skip control** records the omission while keeping any existing mapping, and **Stop learning** keeps confirmed work. Clock and active-sensing messages are ignored. Other unsupported messages are retained as observations without inventing a mapping.
+
+A control can learn several messages, such as all notes in a chord. Its GUI highlight remains active until all those notes are released. Program-change buttons are distinguished by program number. During guided learning the GUI does not send control messages, and incoming MIDI is never echoed to the hardware.
+
+Optional mode/preset, firmware, setup notes and mapping-behavior fields travel with the observations. Mark **Fixed hardware mappings** when confirmed, or **Depends on mode / preset** when assignments can change. Saved mappings are scoped to the browser's input-port identity; another computer or a changed port identity requires learning again or contributing the exported profile as a shared default.
+
+**Download learned profile** exports a complete profile JSON using the catalogue schema. **Download observations** exports the mappings, timestamps, raw MIDI samples, observed ranges and skipped controls for review or contribution. Each step retains its first 512 samples and reports any omitted samples. These files contain observations from your hardware configuration, not proof of factory defaults. The export does not modify the public catalogue; to make the Arcana Strum's learned mappings available to everyone, contribute its learned profile and observations with the instrument's mode and firmware details. If a control sends no MIDI, the browser cannot infer its physical state.
 
 A mapping in a profile does not prove that a physical control sends MIDI. Receive-only instruments, such as stock Korg volcas, cannot report panel movements. Read the profile's setup notes. The page does not query the device's current parameter values.
 
@@ -40,9 +48,11 @@ A mapping in a profile does not prove that a physical control sends MIDI. Receiv
 
 The **Live MIDI messages** panel shows everything the connected inputs send. Choose how to see it with **View**:
 
-- **Channel state** is the default, modelled on [ShowMIDI](https://github.com/gbevin/ShowMIDI). Instead of a list, it shows the current state of every input and channel. Notes appear with velocity and aftertouch bars, and released notes are dimmed. Each CC shows its latest value, alongside program change, channel pressure and pitch bend. Incoming clock shows as a tempo and transport state.
+- **Channel state** is modelled on [ShowMIDI](https://github.com/gbevin/ShowMIDI). Instead of a list, it shows the current state of every input and channel. Notes appear with velocity and aftertouch bars, and released notes are dimmed. Each CC shows its latest value, alongside program change, channel pressure and pitch bend. Incoming clock shows as a tempo and transport state.
 - **Message log** lists the latest 200 messages, newest first, with UTC time, input, decoded message and raw hex bytes.
-- **Both** shows the channel state above the log.
+- **Channel state + event log** is the default and shows the channel state above a closed **Event log** disclosure.
+
+**Copy event log** copies the complete captured sequence, oldest first, with millisecond UTC timestamps, device names, descriptions and raw hex bytes. It works while the log is closed. The display shows only the most recent 200 messages; copying includes all messages since detection started or the last **Clear messages**. Stopping detection clears this log.
 
 **Values** shows numbers as decimal, percent or hex. In decimal, programs are numbered 1 to 128 and pitch bend is centred on 0. **Hide inactive after** removes values that have not changed for 2, 5 or 15 seconds, or never. Held notes always stay. The page remembers these settings in your browser.
 

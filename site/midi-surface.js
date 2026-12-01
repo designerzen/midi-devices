@@ -3,11 +3,13 @@ export function surfaceBindings(profile, learned = new Map()) {
 	const controls = new Map((profile.controls ?? []).map(control => [control.id, control]))
 	return (profile.surface?.elements ?? []).map(part => {
 		const control = controls.get(part.control ?? part.id)
-		const message = learned.get(part.id) ?? part.message ?? control?.message ?? (control?.cc !== undefined ? { type: "cc", number: control.cc } : undefined)
-		const messages = learned.has(part.id) || part.message ? [message] : control?.messages ?? [message]
-		const max = Math.min(control?.max ?? 16383, message?.type === "pitchBend" ? 16383 : 127)
-		return { ...part, message, messages: messages.filter(Boolean), min: control?.min ?? 0, max,
-			step: control?.step ?? 1, default: control?.default, options: control?.options,
+		const mapping = learned.get(part.id)
+		const message = (Array.isArray(mapping) ? mapping[0] : mapping) ?? part.message ?? control?.message ?? (control?.cc !== undefined ? { type: "cc", number: control.cc } : undefined)
+		const messages = learned.has(part.id) ? (Array.isArray(mapping) ? mapping : [mapping]) : part.message ? [message] : control?.messages ?? [message]
+		const limits = learned.has(part.id) ? undefined : control
+		const max = Math.min(limits?.max ?? 16383, message?.type === "pitchBend" ? 16383 : 127)
+		return { ...part, message, messages: messages.filter(Boolean), min: limits?.min ?? 0, max,
+			step: limits?.step ?? 1, default: limits?.default, options: limits?.options,
 			readOnly: control?.widget === "meter",
 			button: message?.type === "note" || ["key", "pad", "button", "round-button", "switch", "switch3"].includes(part.kind) || ["button", "toggle"].includes(control?.widget),
 			momentary: message?.type === "note" || control?.momentary === true }
@@ -17,7 +19,7 @@ export function surfaceBindings(profile, learned = new Map()) {
 export function encodeMessage(message, value, channel = 1, release = false) {
 	const ch = (message.channel ?? channel) - 1
 	if (!Number.isInteger(ch) || ch < 0 || ch > 15) throw new Error("Choose a MIDI channel from 1 to 16.")
-	const v = Math.max(0, Math.min(message.type === "pitchBend" ? 16383 : 127, Math.round(value)))
+	const v = Math.max(0, Math.min(message.type === "pitchBend" ? 16383 : 127, Math.round(message.value ?? value)))
 	switch (message.type) {
 		case "cc": return [0xb0 | ch, message.number, v]
 		case "note": return [release ? 0x80 | ch : 0x90 | ch, message.number, release ? 0 : v]
@@ -53,7 +55,7 @@ function receivedValue(message, data, channel) {
 		return data[message.bytes.indexOf("value")] ?? 127
 	}
 	const decoded = decodeMessage(data)
-	if (decoded?.type === message.type && decoded.channel === (message.channel ?? channel) && (message.number === undefined || decoded.number === message.number)) return decoded.value
+	if (decoded?.type === message.type && decoded.channel === (message.channel ?? channel) && (message.number === undefined || decoded.number === message.number) && (message.value === undefined || decoded.value === message.value)) return decoded.value
 }
 
 export class MidiSurface {
@@ -61,6 +63,7 @@ export class MidiSurface {
 		Object.assign(this, { bindings, output, channel, sysexEnabled, changed, error })
 		this.values = new Map()
 		this.held = new Map()
+		this.receivedNotes = new Map()
 	}
 	update(binding, value, source) {
 		this.values.set(binding.id, value)
@@ -105,12 +108,24 @@ export class MidiSurface {
 		const decoded = decodeMessage(data)
 		// All Sound Off / All Notes Off must also clear held key feedback.
 		if (decoded?.type === "cc" && [120, 123].includes(decoded.number)) {
-			for (const binding of this.bindings) if (binding.message?.type === "note" && (binding.message.channel ?? this.channel) === decoded.channel) this.update(binding, 0, "received")
+			for (const binding of this.bindings) if (binding.messages.some(message => message.type === "note" && (message.channel ?? this.channel) === decoded.channel)) {
+				const notes = this.receivedNotes.get(binding.id)
+				for (const key of notes?.keys() ?? []) if (key.startsWith(`${decoded.channel}:`)) notes.delete(key)
+				this.update(binding, Math.max(0, ...(notes?.values() ?? [])), "received")
+			}
 		}
 		for (const binding of this.bindings) {
 			for (const message of binding.messages) {
 				const value = receivedValue(message, data, this.channel)
-				if (value !== undefined) { this.update(binding, value, "received"); break }
+				if (value !== undefined) {
+					if (message.type === "note") {
+						if (!this.receivedNotes.has(binding.id)) this.receivedNotes.set(binding.id, new Map())
+						const notes = this.receivedNotes.get(binding.id), key = `${decoded.channel}:${decoded.number}`
+						if (value) notes.set(key, value); else notes.delete(key)
+						this.update(binding, Math.max(0, ...notes.values()), "received")
+					} else this.update(binding, value, "received")
+					break
+				}
 			}
 		}
 	}

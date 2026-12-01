@@ -116,6 +116,12 @@
 			.control-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin-bottom: 1rem; }
 			.control-toolbar label { display: grid; gap: 0.35rem; font-size: 0.9rem; flex: 1 1 160px; }
 			.control-toolbar button { font-size: 0.9rem; }
+			.device-learning { margin-bottom: 1rem; }
+			.device-learning > label { display: grid; gap: 0.35rem; max-width: 30rem; margin-bottom: 1rem; }
+			.learning-context { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+			.learning-context label { display: grid; gap: 0.35rem; align-content: start; font-size: 0.9rem; }
+			.learning-candidates { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+			.learning-candidates label { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9rem; }
 			.live-controls > p { color: var(--muted); font-size: 0.9rem; }
 			.live-controls .control-status { color: var(--accent-strong); min-height: 1.6em; }
 			article { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; min-width: 0; }
@@ -596,7 +602,7 @@
 				for (const port of midiAccess.inputs.values()) {
 					if (port.state !== "connected" || inputListeners.has(port)) continue
 					const listener = (event) => {
-						for (const { surface, inputs } of liveSurfaces.values()) if (inputs.includes(port)) surface.receive(event.data)
+						for (const { surface, inputs } of liveSurfaces.values()) if (inputs.includes(port)) surface.receive(event.data, port)
 						midiState.receive(port.id, port.name || port.id, event.data)
 						const timestamp = new Date().toISOString()
 						const time = timestamp.slice(11, 23)

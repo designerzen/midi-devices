@@ -1,4 +1,5 @@
 import { MidiSurface, surfaceBindings, decodeMessage } from "./midi-surface.js?v=__BUILD_COMMIT__"
+import { MidiLearningSession, learnedMessage, learnedProfile, learningRecord, learningStorageKey, messageKey, messageLabel, restoreLearning } from "./midi-learning.js?v=__BUILD_COMMIT__"
 
 const SVG = "http://www.w3.org/2000/svg"
 const drawings = new Map()
@@ -11,6 +12,12 @@ const make = (tag, text) => {
 
 // Each card has its own shadow root: SVG IDs and artwork styles stay isolated.
 export function createSvgControls({ profile, url, ports, sysexEnabled, learned = new Map() }) {
+	const storageKey = learningStorageKey(profile, ports)
+	let storage
+	try { storage = window.localStorage } catch { /* Export remains available without storage. */ }
+	const context = { mode: "", firmware: "", notes: "", mappingBehavior: "unknown" }
+	let observations = restoreLearning(storage, storageKey, profile, learned, context)
+	const session = new MidiLearningSession(profile)
 	const container = make("section")
 	container.className = "live-controls"
 	container.setAttribute("aria-label", `${profile.name} live controls`)
@@ -49,7 +56,67 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 	host.className = "svg-control-host"
 	const root = host.attachShadow({ mode: "open" })
 	toolbar.append(outputLabel, channelLabel, learn, stop)
-	container.append(toolbar, host, hint, status)
+	const wizard = make("details")
+	wizard.className = "device-learning"
+	wizard.append(make("summary", "Learn this device"), make("p", "Work through each control in order. Press and release buttons, or move continuous controls through their range. Use only the named control, then review the detected messages and choose Save and next. Repeat the action to check it is consistent. Skip controls that send no MIDI. Nothing captured here is sent back to the device."))
+	const source = make("select")
+	const inputs = ports.filter(entry => entry.direction === "Input").map(entry => entry.port)
+	for (const port of inputs) {
+		const option = make("option", port.name || port.id)
+		option.value = port.id
+		source.append(option)
+	}
+	const sourceLabel = make("label", "Learn from ")
+	sourceLabel.append(source)
+	const setupFields = make("div")
+	setupFields.className = "learning-context"
+	for (const [field, labelText] of [["mode", "Device mode / preset (optional)"], ["firmware", "Firmware (optional)"], ["notes", "Setup notes (optional)"]]) {
+		const label = make("label", labelText), input = make("input")
+		input.type = "text"; input.maxLength = 2000; input.value = context[field]
+		input.addEventListener("change", () => { context[field] = input.value; persist() })
+		label.append(input); setupFields.append(label)
+	}
+	const behaviorLabel = make("label", "Mapping behavior")
+	const behavior = make("select")
+	for (const [value, text] of [["unknown", "Not confirmed"], ["fixed", "Fixed hardware mappings"], ["configurable", "Depends on mode / preset"]]) {
+		const option = make("option", text); option.value = value; behavior.append(option)
+	}
+	behavior.value = context.mappingBehavior
+	behavior.addEventListener("change", () => { context.mappingBehavior = behavior.value; persist() })
+	behaviorLabel.append(behavior); setupFields.append(behaviorLabel)
+	const startLearning = make("button", "Start guided learning")
+	startLearning.type = "button"
+	startLearning.disabled = true
+	startLearning.dataset.action = "start-learning"
+	const stepHeading = make("h3", "")
+	stepHeading.setAttribute("role", "status")
+	const captureStatus = make("p", "")
+	const candidates = make("div")
+	candidates.className = "learning-candidates"
+	const candidateRows = new Map()
+	const nextStep = make("button", "Save and next")
+	nextStep.dataset.action = "next-learning"
+	const retryStep = make("button", "Retry control")
+	retryStep.dataset.action = "retry-learning"
+	const skipStep = make("button", "Skip control")
+	skipStep.dataset.action = "skip-learning"
+	const cancelLearning = make("button", "Stop learning")
+	cancelLearning.dataset.action = "stop-learning"
+	const stepActions = make("div")
+	stepActions.className = "control-toolbar"
+	for (const button of [nextStep, retryStep, skipStep, cancelLearning]) { button.type = "button"; stepActions.append(button) }
+	stepActions.hidden = true
+	const saveStatus = make("p", learned.size ? `${learned.size} saved mappings restored for this input.` : "")
+	saveStatus.setAttribute("role", "status")
+	const exports = make("div")
+	exports.className = "control-toolbar"
+	const downloadProfile = make("button", "Download learned profile")
+	downloadProfile.dataset.action = "export-profile"
+	const downloadCapture = make("button", "Download observations")
+	downloadCapture.dataset.action = "export-observations"
+	for (const button of [downloadProfile, downloadCapture]) { button.type = "button"; exports.append(button) }
+	wizard.append(sourceLabel, setupFields, startLearning, stepHeading, captureStatus, candidates, stepActions, saveStatus, exports)
+	container.append(toolbar, wizard, host, hint, status)
 	let disposed = false, loaded = false, learning = false, pending, bindings = [], nodes = new Map()
 	const earlyMessages = new Map()
 	const timers = new Map()
@@ -59,9 +126,9 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 			const node = nodes.get(binding.id)
 			if (!node) return
 			node.dataset.value = value
-			node.dataset.active = String(binding.button && value > binding.min)
+			node.dataset.active = String(binding.button && binding.message?.type !== "programChange" && value > binding.min)
 			node.dataset.source = source
-			if (binding.button) node.setAttribute("aria-pressed", String(value > binding.min))
+			if (binding.button) node.setAttribute("aria-pressed", node.dataset.active)
 			else node.setAttribute("aria-valuenow", value)
 			const label = binding.options?.find(option => option.value === value)?.label ?? value
 			node.setAttribute("aria-label", `${binding.label}: ${label}`)
@@ -72,7 +139,82 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 			status.textContent = `${source === "received" ? "Received" : "Sent"}: ${binding.label} · ${label}`
 		}
 	})
-	const reset = () => { engine.releaseAll(); engine.values.clear(); for (const node of nodes.values()) { node.dataset.active = "false"; node.classList.remove("activity"); node.removeAttribute("aria-valuenow"); node.setAttribute("aria-pressed", "false"); node.querySelector(".live-value").textContent = "" } }
+	const reset = () => { engine.releaseAll(); engine.values.clear(); engine.receivedNotes.clear(); for (const node of nodes.values()) { node.dataset.active = "false"; node.classList.remove("activity"); node.removeAttribute("aria-valuenow"); node.setAttribute("aria-pressed", "false"); node.querySelector(".live-value").textContent = "" } }
+	const persist = () => {
+		try {
+			storage.setItem(storageKey, JSON.stringify(learningRecord(profile, learned, observations, context)))
+			saveStatus.textContent = `Saved ${learned.size} mappings in this browser for this MIDI input. Export the profile to share or contribute it.`
+		} catch { saveStatus.textContent = "Browser storage is unavailable. Mappings work for this session; download the learned profile and observations to keep them." }
+	}
+	const applyMapping = (id, mapping) => {
+		learned.set(id, mapping)
+		const binding = bindings.find(item => item.id === id)
+		if (binding) {
+			engine.receivedNotes.delete(id)
+			Object.assign(binding, surfaceBindings(profile, learned).find(item => item.id === id))
+			binding.configure()
+			engine.update(binding, 0, "received")
+		}
+	}
+	const clearCandidates = () => { candidateRows.clear(); candidates.replaceChildren() }
+	const renderCapture = () => {
+		for (const [key, candidate] of session.candidates) {
+			let row = candidateRows.get(key)
+			if (!row) {
+				const label = make("label"), checkbox = make("input"), text = make("span")
+				checkbox.type = "checkbox"; checkbox.checked = true
+				checkbox.addEventListener("change", () => { nextStep.disabled = ![...candidateRows.values()].some(row => row.checkbox.checked) })
+				label.append(checkbox, text); candidates.append(label)
+				row = { checkbox, text }; candidateRows.set(key, row)
+			}
+			const shared = bindings.filter(binding => binding.id !== session.current?.id && binding.messages.some(message => messageKey(message) === key)).map(binding => binding.label)
+			row.text.textContent = `${messageLabel(candidate.message)} · values ${candidate.min}–${candidate.max} · ${candidate.count} messages${shared.length ? ` · also mapped to ${shared.join(", ")}; check before saving` : ""}`
+		}
+		captureStatus.textContent = session.count ? `${session.count} messages observed. Uncheck unrelated messages. Release the control before continuing.${session.count > 512 ? " The observations export retains the first 512 samples for this step." : ""}${!session.candidates.size ? " No supported mapping detected; retry or skip. Raw messages will be included in observations." : ""}` : "Waiting for you to press and release, or move, the named hardware control."
+		nextStep.disabled = ![...candidateRows.values()].some(row => row.checkbox.checked)
+	}
+	const renderWizard = () => {
+		for (const [id, node] of nodes) node.toggleAttribute("data-learning-target", session.active && id === session.current.id)
+		stepActions.hidden = !session.active
+		startLearning.hidden = session.active
+		learn.disabled = !inputs.length || session.active
+		channel.disabled = source.disabled = session.active
+		output.disabled = !outputs.length || session.active
+		if (session.active) {
+			stepHeading.textContent = `Control ${session.index + 1} of ${session.steps.length}: ${session.current.label}`
+			stepHeading.tabIndex = -1
+			stepHeading.focus()
+			renderCapture()
+		} else {
+			stepHeading.textContent = session.index === session.steps.length && session.steps.length ? `Learning complete: ${session.results.filter(item => item.status === "mapped").length} mapped, ${session.results.filter(item => item.status === "skipped").length} skipped.` : "Learning stopped. Confirmed mappings are kept."
+			captureStatus.textContent = "Use the hardware to check the GUI feedback. Download observations to retain the raw evidence and the learned profile to contribute mappings."
+		}
+	}
+	startLearning.addEventListener("click", () => {
+		learningState(false); reset(); clearCandidates(); session.start(); renderWizard()
+		startLearning.textContent = "Restart guided learning"
+	})
+	const advance = skipped => {
+		const keys = [...candidateRows].filter(([, row]) => row.checkbox.checked).map(([key]) => key)
+		const result = session.advance(keys, skipped)
+		if (!result) return
+		if (!skipped) applyMapping(result.id, result.candidates.map(candidate => candidate.message))
+		observations = [...observations.filter(item => item.id !== result.id), { ...result, capturedAt: new Date().toISOString(), input: { id: source.value, name: inputs.find(port => port.id === source.value)?.name } }]
+		persist(); clearCandidates(); renderWizard()
+	}
+	nextStep.addEventListener("click", () => advance(false))
+	skipStep.addEventListener("click", () => advance(true))
+	retryStep.addEventListener("click", () => { session.resetCapture(); clearCandidates(); renderCapture() })
+	cancelLearning.addEventListener("click", () => { session.active = false; clearCandidates(); renderWizard() })
+	const download = (data, filename) => {
+		const blob = new Blob([JSON.stringify(data, null, "\t") + "\n"], { type: "application/json" })
+		const url = URL.createObjectURL(blob), anchor = make("a")
+		anchor.href = url; anchor.download = filename
+		container.append(anchor); anchor.click(); anchor.remove()
+		setTimeout(() => URL.revokeObjectURL(url), 1000)
+	}
+	downloadProfile.addEventListener("click", () => download(learnedProfile(profile, learned, context), `${profile.id}.json`))
+	downloadCapture.addEventListener("click", () => download({ ...learningRecord(profile, learned, observations, context), inProgress: session.active ? { id: session.current.id, samples: session.samples, received: session.count } : null }, `${profile.id}-observations.json`))
 	channel.addEventListener("change", () => { reset(); engine.channel = Number(channel.value); status.textContent = `Listening on channel ${channel.value}; explicitly mapped channels are preserved.` })
 	output.addEventListener("change", () => { reset(); engine.output = outputs.find(port => port.id === output.value) })
 	const learningState = enabled => {
@@ -120,6 +262,7 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 				:host([data-learning]) [data-live] .live-hit { stroke:#805300 !important; stroke-opacity:.8 !important; stroke-dasharray:4 3; }
 				[data-live][data-active=true] .live-hit { fill-opacity:.55 !important; stroke-opacity:1 !important; }
 				[data-live].activity .live-hit { fill:#f0a000 !important; fill-opacity:.4 !important; stroke:#a65b00 !important; stroke-opacity:1 !important; }
+				[data-live][data-learning-target] .live-hit { fill:#f0a000 !important; fill-opacity:.25 !important; stroke:#805300 !important; stroke-opacity:1 !important; stroke-width:4px !important; stroke-dasharray:6 3; }
 				.live-value { font: bold 12px system-ui; fill:#004b4e; stroke:white; stroke-width:3px; paint-order:stroke; pointer-events:none; }
 			`)
 			root.append(style, svg)
@@ -158,6 +301,7 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 				configure()
 				let drag
 				const chooseLearn = () => {
+					if (session.active) return true
 					if (!learning) return false
 					pending = binding
 					status.textContent = `Learning ${binding.label}: press or move it on your hardware.`
@@ -179,13 +323,13 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 				const end = event => { if (drag?.id === event.pointerId) { engine.release(binding.id); drag = undefined } }
 				for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) node.addEventListener(name, end)
 				node.addEventListener("keydown", event => {
-					if (event.key === "Escape") { learningState(false); release(); return }
+					if (event.key === "Escape") { learningState(false); if (session.active) { session.active = false; clearCandidates(); renderWizard() }; release(); return }
 					if ([" ", "Enter"].includes(event.key)) {
 						event.preventDefault()
 						if (!event.repeat && !chooseLearn() && binding.button) engine.press(binding)
 					} else if (!binding.button && ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft", "Home", "End"].includes(event.key)) {
 						event.preventDefault()
-						if (learning || !binding.message) return
+						if (learning || session.active || !binding.message) return
 						const current = engine.values.get(binding.id) ?? binding.default ?? binding.min
 						const direction = ["ArrowUp", "ArrowRight"].includes(event.key) ? 1 : -1
 						const next = binding.options ? binding.options[Math.max(0, Math.min(binding.options.length - 1, binding.options.findIndex(option => option.value === current) + direction))].value : current + direction * binding.step * (event.shiftKey ? 10 : 1)
@@ -197,6 +341,7 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 				binding.configure = configure
 			}
 			loaded = true
+			startLearning.disabled = !inputs.length || !session.steps.length
 			const mapped = bindings.filter(binding => binding.message).length
 			status.textContent = `${mapped} mapped SVG controls. ${engine.output ? "Ready to send MIDI." : "No output: incoming feedback and learning only."}`
 			if (!mapped) status.textContent += " Use Learn mapping to assign configurable controls."
@@ -206,7 +351,7 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 	})()
 	return {
 		element: container, ready,
-		receive(data) {
+		receive(data, sourcePort) {
 			if (disposed) return
 			if (!loaded) {
 				const decoded = decodeMessage(data)
@@ -217,14 +362,16 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 				}
 				return
 			}
+			if (session.active && (!sourcePort || sourcePort.id === source.value)) {
+				if (session.receive(data)) renderCapture()
+			}
 			if (learning && pending) {
 				const decoded = decodeMessage(data)
 				if (decoded && !(decoded.type === "note" && decoded.value === 0) && !(decoded.type === "cc" && decoded.number >= 120)) {
-					const { value, ...message } = decoded
+					const message = learnedMessage(decoded)
 					const target = pending
-					learned.set(target.id, message)
-					Object.assign(target, surfaceBindings(profile, learned).find(binding => binding.id === target.id))
-					target.configure()
+					applyMapping(target.id, message)
+					persist()
 					learningState(false)
 				}
 			}

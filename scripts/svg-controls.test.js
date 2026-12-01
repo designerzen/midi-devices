@@ -3,6 +3,7 @@ import test from "node:test"
 import { readFileSync } from "node:fs"
 import { Window } from "happy-dom"
 import { createSvgControls } from "../site/svg-controls.js"
+import { resolveObjectURL } from "node:buffer"
 
 const profile = JSON.parse(readFileSync(new URL("../devices/korg/volca-bass/korg-volca-bass.json", import.meta.url)))
 const drawing = readFileSync(new URL("../devices/korg/volca-bass/panel.svg", import.meta.url), "utf8")
@@ -108,6 +109,70 @@ test("input-only surfaces reflect hardware without sending", async t => {
 	surface.receive([0x90, keyboard.message.number, 30])
 	assert.equal(node(keyboard).dataset.active, "true")
 	assert.equal(node(keyboard).getAttribute("aria-disabled"), "true")
+})
+
+test("guided Arcana learning advances on confirmation, saves multiple notes and restores GUI feedback", async t => {
+	const window = environment(t)
+	const arcana = JSON.parse(readFileSync(new URL("../devices/arcana/strum/arcana-strum.json", import.meta.url)))
+	const svg = readFileSync(new URL("../devices/arcana/strum/panel.svg", import.meta.url), "utf8")
+	globalThis.fetch = async () => ({ ok: true, text: async () => svg })
+	const input = { id: "arcana-guided", name: "ArcanaStrum" }, output = { id: "arcana-out", state: "connected", sent: [], send(bytes) { this.sent.push(bytes) } }
+	const ports = [{ direction: "Input", port: input }, { direction: "Output", port: output }]
+	const options = { profile: arcana, url: "https://example.test/arcana-learning.svg", ports }
+	const surface = createSvgControls(options)
+	window.testCleanups.push(() => surface.dispose())
+	window.document.body.append(surface.element); await surface.ready
+	const action = name => surface.element.querySelector(`[data-action="${name}"]`)
+	const heading = surface.element.querySelector(".device-learning h3")
+	const root = surface.element.querySelector(".svg-control-host").shadowRoot
+	const first = root.querySelector('[data-live="strum-key-1"]')
+	action("start-learning").click()
+	assert.match(heading.textContent, /Control 1 of 14: Playing key 1/)
+	assert.equal(first.hasAttribute("data-learning-target"), true)
+	surface.receive([0x91, 41, 90], { id: "other-input" })
+	assert.equal(action("next-learning").disabled, true)
+	surface.receive([0x91, 48, 90], input); surface.receive([0x91, 52, 100], input)
+	surface.receive([0x81, 48, 0], input); surface.receive([0x81, 52, 0], input)
+	surface.receive([0xb1, 1, 20], input)
+	assert.match(heading.textContent, /Control 1 of 14/)
+	const checkboxes = surface.element.querySelectorAll(".learning-candidates input")
+	assert.equal(checkboxes.length, 3)
+	checkboxes[2].checked = false; checkboxes[2].dispatchEvent(new window.Event("change"))
+	first.dispatchEvent(new window.KeyboardEvent("keydown", { key: " " }))
+	assert.deepEqual(output.sent, [])
+	action("next-learning").click()
+	assert.match(heading.textContent, /Control 2 of 14/)
+	assert.equal(first.hasAttribute("data-learning-target"), false)
+	surface.receive([0xb1, 74, 0], input)
+	action("retry-learning").click()
+	assert.equal(action("next-learning").disabled, true)
+	assert.equal(surface.element.querySelectorAll(".learning-candidates input").length, 0)
+	for (let index = 1; index < 14; index++) action("skip-learning").click()
+	assert.match(heading.textContent, /Learning complete: 1 mapped, 13 skipped/)
+	surface.receive([0x91, 48, 90], input); surface.receive([0x91, 52, 100], input)
+	surface.receive([0x81, 48, 0], input)
+	assert.equal(first.dataset.active, "true")
+	surface.receive([0x81, 52, 0], input)
+	assert.equal(first.dataset.active, "false")
+	assert.deepEqual(output.sent, [])
+	const downloads = []
+	window.HTMLAnchorElement.prototype.click = function () { downloads.push({ name: this.download, data: resolveObjectURL(this.href) }) }
+	action("export-profile").click(); action("export-observations").click()
+	const exported = JSON.parse(await downloads[0].data.text()), report = JSON.parse(await downloads[1].data.text())
+	assert.equal(downloads[0].name, "arcana-strum.json")
+	assert.equal(exported.controls.find(control => control.id === "learned-strum-key-1").messages.length, 2)
+	assert.equal(report.observations.length, 14)
+	assert.equal(report.observations[0].samples.length, 5)
+	assert.equal(report.observations[0].input.id, input.id)
+	surface.dispose()
+	const restored = createSvgControls(options)
+	window.testCleanups.push(() => restored.dispose()); await restored.ready
+	const restoredNode = restored.element.querySelector(".svg-control-host").shadowRoot.querySelector('[data-live="strum-key-1"]')
+	restored.receive([0x91, 48, 100], input)
+	assert.equal(restoredNode.dataset.active, "true")
+	restored.receive([0x81, 48, 0], input)
+	assert.equal(restoredNode.dataset.active, "false")
+	assert.deepEqual(output.sent, [])
 })
 
 test("a failed output reports the error and does not display a successful press", async t => {

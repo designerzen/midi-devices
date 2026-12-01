@@ -18,6 +18,8 @@ Profiles describe hardware independently of any application. The [JSON Schema](.
 
 A control has either `cc` or `message`, never both. `cc: 1` is shorthand for a control-change mapping; a message can describe `cc`, `note`, `pitchBend`, `programChange`, `channelPressure`, or `sysex`. Explicit message channels use **1–16**, while MIDI status bytes encode channels as 0–15. CC and note numbers use 0–127. Pitch bend uses 0–16383 with a center of 8192. Rendering hints do not send MIDI by themselves.
 
+An optional message `value` fixes its transmitted value and requires that value for incoming feedback. For example, `{ "type": "programChange", "channel": 1, "value": 0 }` identifies the first program, so separate program buttons do not all react to any program change. A control's `messages` array can bind several messages to one physical control, such as the notes in a fixed chord; keep its primary `message` as well. Guided learning exports these controls and links them through each surface element's `control` field, with raw capture evidence in a separate observations JSON file.
+
 ```json
 {
   "id": "modulation",
