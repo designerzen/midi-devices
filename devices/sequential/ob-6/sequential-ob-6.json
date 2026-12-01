@@ -41,7 +41,7 @@
 		"PROGRAM: Bank, Tens, Display, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, Write, Globals, Manual",
 		"WHEELS: Pitch, Mod"
 	],
-	"notice": "Keyboard model. Set the global parameter transmit/send and receive options to CC to send and receive these mappings, enable MIDI Control where required, and match the MIDI channel and MIDI output port. This is the documented 7-bit CC subset; internal parameter scales can differ. Operation Manual version 1.1. Set Param Xmit and Param Rcv to CC. This is the 49-key model; desktop controls and port identity are not represented. Avoid duplicate DIN/USB input. Effects, modulation matrix, sequencer and NRPN-only functions are omitted. Panel layout is an original schematic; positions are illustrative. Keyboard drawings use virtual notes starting at MIDI note 48; adjust the octave to match your performance. Only the listed CC parameters are mapped; NRPN, SysEx and unverified assignments are omitted.",
+	"notice": "Keyboard model. Set the global parameter transmit/send and receive options to CC to send and receive these mappings, enable MIDI Control where required, and match the MIDI channel and MIDI output port. This is the documented 7-bit CC subset; internal parameter scales can differ. Operation Manual version 1.1. Set Param Xmit and Param Rcv to CC. This is the 49-key model; desktop controls and port identity are not represented. Avoid duplicate DIN/USB input. Effects, modulation matrix, sequencer and NRPN-only functions are omitted. Panel layout is an original schematic; positions are illustrative. Keyboard drawings use virtual notes starting at MIDI note 48; adjust the octave to match your performance. Only the listed CC parameters are mapped; NRPN, SysEx and unverified assignments are omitted. Diagrams show selected documented controls arranged by section, not physical panel positions. Connection diagrams list selected MIDI ports; consult the manufacturer guide for other connections.",
 	"controls": [
 		{
 			"id": "clock-arpeggiator-bpm",
@@ -315,5 +315,1565 @@
 				"label": "Manufacturer documentation"
 			}
 		]
-	}
+	},
+	"surface": {
+		"src": "interface.svg",
+		"width": 1500,
+		"height": 1360,
+		"elements": [
+			{
+				"id": "modulation-aftertouch-amount",
+				"label": "MODULATION: Aftertouch Amount",
+				"kind": "knob",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 6.985294117647059,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "modulation-lfo-frequency",
+				"label": "MODULATION: LFO Frequency",
+				"kind": "knob",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 6.985294117647059,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "modulation-lfo-amount",
+				"label": "MODULATION: LFO Amount",
+				"kind": "knob",
+				"position": {
+					"x": 17.5,
+					"y": 6.985294117647059,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "modulation-lfo-wave",
+				"label": "MODULATION: LFO Wave",
+				"kind": "knob",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 6.985294117647059,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "modulation-lfo-dest",
+				"label": "MODULATION: LFO Dest",
+				"kind": "knob",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 11.948529411764707,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "clock-arpeggiator-tap-tempo",
+				"label": "CLOCK ARPEGGIATOR: Tap Tempo",
+				"kind": "knob",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 6.985294117647059,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "clock-arpeggiator-display",
+				"label": "CLOCK ARPEGGIATOR: Display",
+				"kind": "screen",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 6.985294117647059,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "clock-arpeggiator-bpm",
+				"label": "CLOCK ARPEGGIATOR: BPM",
+				"kind": "knob",
+				"position": {
+					"x": 50.5,
+					"y": 6.985294117647059,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "clock-arpeggiator-bpm"
+			},
+			{
+				"id": "clock-arpeggiator-on",
+				"label": "CLOCK ARPEGGIATOR: On",
+				"kind": "knob",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 6.985294117647059,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "clock-arpeggiator-mode",
+				"label": "CLOCK ARPEGGIATOR: Mode",
+				"kind": "knob",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 11.948529411764707,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "clock-arpeggiator-range",
+				"label": "CLOCK ARPEGGIATOR: Range",
+				"kind": "knob",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 11.948529411764707,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "clock-arpeggiator-clock-divide",
+				"label": "CLOCK ARPEGGIATOR: Clock Divide",
+				"kind": "knob",
+				"position": {
+					"x": 50.5,
+					"y": 11.948529411764707,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "effects-on",
+				"label": "EFFECTS: On",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 6.985294117647059,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "effects-a-select",
+				"label": "EFFECTS: A Select",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 6.985294117647059,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "effects-b-select",
+				"label": "EFFECTS: B Select",
+				"kind": "knob",
+				"position": {
+					"x": 83.5,
+					"y": 6.985294117647059,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "effects-mix",
+				"label": "EFFECTS: Mix",
+				"kind": "knob",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 6.985294117647059,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "effects-param-1",
+				"label": "EFFECTS: Param 1",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 11.948529411764707,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "effects-param-2",
+				"label": "EFFECTS: Param 2",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 11.948529411764707,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "effects-display",
+				"label": "EFFECTS: Display",
+				"kind": "screen",
+				"position": {
+					"x": 83.5,
+					"y": 11.948529411764707,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "output-master-volume",
+				"label": "OUTPUT: Master Volume",
+				"kind": "knob",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 20.955882352941178,
+					"width": 7.716666666666666,
+					"height": 9.926470588235293
+				}
+			},
+			{
+				"id": "output-program-volume",
+				"label": "OUTPUT: Program Volume",
+				"kind": "knob",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 20.955882352941178,
+					"width": 7.716666666666666,
+					"height": 9.926470588235293
+				}
+			},
+			{
+				"id": "output-distortion",
+				"label": "OUTPUT: Distortion",
+				"kind": "knob",
+				"position": {
+					"x": 17.5,
+					"y": 20.955882352941178,
+					"width": 7.716666666666666,
+					"height": 9.926470588235293
+				},
+				"control": "output-distortion"
+			},
+			{
+				"id": "osc-1-freq",
+				"label": "OSC 1: Freq",
+				"kind": "knob",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 20.955882352941178,
+					"width": 7.716666666666666,
+					"height": 9.926470588235293
+				},
+				"control": "osc-1-freq"
+			},
+			{
+				"id": "osc-1-shape",
+				"label": "OSC 1: Shape",
+				"kind": "knob",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 20.955882352941178,
+					"width": 7.716666666666666,
+					"height": 9.926470588235293
+				},
+				"control": "osc-1-shape"
+			},
+			{
+				"id": "osc-1-pulse-width",
+				"label": "OSC 1: Pulse Width",
+				"kind": "knob",
+				"position": {
+					"x": 50.5,
+					"y": 20.955882352941178,
+					"width": 7.716666666666666,
+					"height": 9.926470588235293
+				},
+				"control": "osc-1-pulse-width"
+			},
+			{
+				"id": "osc-2-freq",
+				"label": "OSC 2: Freq",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 20.955882352941178,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "osc-2-freq"
+			},
+			{
+				"id": "osc-2-detune",
+				"label": "OSC 2: Detune",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 20.955882352941178,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "osc-2-detune"
+			},
+			{
+				"id": "osc-2-shape",
+				"label": "OSC 2: Shape",
+				"kind": "knob",
+				"position": {
+					"x": 83.5,
+					"y": 20.955882352941178,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "osc-2-shape"
+			},
+			{
+				"id": "osc-2-pulse-width",
+				"label": "OSC 2: Pulse Width",
+				"kind": "knob",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 20.955882352941178,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "osc-2-pulse-width"
+			},
+			{
+				"id": "osc-2-low-freq",
+				"label": "OSC 2: Low Freq",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 25.919117647058826,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "osc-2-keyboard",
+				"label": "OSC 2: Keyboard",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 25.919117647058826,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "mixer-vco-1-level",
+				"label": "MIXER: VCO 1 Level",
+				"kind": "knob",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 34.92647058823529,
+					"width": 7.716666666666666,
+					"height": 9.926470588235293
+				},
+				"control": "mixer-vco-1-level"
+			},
+			{
+				"id": "mixer-vco-2-level",
+				"label": "MIXER: VCO 2 Level",
+				"kind": "knob",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 34.92647058823529,
+					"width": 7.716666666666666,
+					"height": 9.926470588235293
+				},
+				"control": "mixer-vco-2-level"
+			},
+			{
+				"id": "mixer-sub-octave-level",
+				"label": "MIXER: Sub Octave Level",
+				"kind": "knob",
+				"position": {
+					"x": 17.5,
+					"y": 34.92647058823529,
+					"width": 7.716666666666666,
+					"height": 9.926470588235293
+				},
+				"control": "mixer-sub-octave-level"
+			},
+			{
+				"id": "mixer-noise",
+				"label": "MIXER: Noise",
+				"kind": "knob",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 34.92647058823529,
+					"width": 7.716666666666666,
+					"height": 9.926470588235293
+				}
+			},
+			{
+				"id": "filter-freq",
+				"label": "FILTER: Freq",
+				"kind": "knob",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 34.92647058823529,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "filter-freq"
+			},
+			{
+				"id": "filter-resonance",
+				"label": "FILTER: Resonance",
+				"kind": "knob",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 34.92647058823529,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "filter-resonance"
+			},
+			{
+				"id": "filter-mode",
+				"label": "FILTER: Mode",
+				"kind": "knob",
+				"position": {
+					"x": 50.5,
+					"y": 34.92647058823529,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "filter-mode"
+			},
+			{
+				"id": "filter-key-amt",
+				"label": "FILTER: Key Amt",
+				"kind": "knob",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 34.92647058823529,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "filter-key-amt"
+			},
+			{
+				"id": "filter-band-pass",
+				"label": "FILTER: Band Pass",
+				"kind": "knob",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 39.88970588235294,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "filter-env-amt",
+				"label": "FILTER ENV: Amt",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 34.92647058823529,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "filter-env-amt"
+			},
+			{
+				"id": "filter-env-vel",
+				"label": "FILTER ENV: Vel",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 34.92647058823529,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "filter-env-attack",
+				"label": "FILTER ENV: Attack",
+				"kind": "knob",
+				"position": {
+					"x": 83.5,
+					"y": 34.92647058823529,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "filter-env-attack"
+			},
+			{
+				"id": "filter-env-decay",
+				"label": "FILTER ENV: Decay",
+				"kind": "knob",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 34.92647058823529,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "filter-env-decay"
+			},
+			{
+				"id": "filter-env-sustain",
+				"label": "FILTER ENV: Sustain",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 39.88970588235294,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "filter-env-sustain"
+			},
+			{
+				"id": "filter-env-release",
+				"label": "FILTER ENV: Release",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 39.88970588235294,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "filter-env-release"
+			},
+			{
+				"id": "loudness-env-amt",
+				"label": "LOUDNESS ENV: Amt",
+				"kind": "knob",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 48.89705882352941,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "loudness-env-amt"
+			},
+			{
+				"id": "loudness-env-vel",
+				"label": "LOUDNESS ENV: Vel",
+				"kind": "knob",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 48.89705882352941,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "loudness-env-attack",
+				"label": "LOUDNESS ENV: Attack",
+				"kind": "knob",
+				"position": {
+					"x": 17.5,
+					"y": 48.89705882352941,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "loudness-env-attack"
+			},
+			{
+				"id": "loudness-env-decay",
+				"label": "LOUDNESS ENV: Decay",
+				"kind": "knob",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 48.89705882352941,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "loudness-env-decay"
+			},
+			{
+				"id": "loudness-env-sustain",
+				"label": "LOUDNESS ENV: Sustain",
+				"kind": "knob",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 53.86029411764706,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "loudness-env-sustain"
+			},
+			{
+				"id": "loudness-env-release",
+				"label": "LOUDNESS ENV: Release",
+				"kind": "knob",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 53.86029411764706,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "loudness-env-release"
+			},
+			{
+				"id": "x-mod-filter-env",
+				"label": "X MOD: Filter Env",
+				"kind": "knob",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 48.89705882352941,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "x-mod-osc-2",
+				"label": "X MOD: Osc 2",
+				"kind": "knob",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 48.89705882352941,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "x-mod-freq-1",
+				"label": "X MOD: Freq 1",
+				"kind": "knob",
+				"position": {
+					"x": 50.5,
+					"y": 48.89705882352941,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "x-mod-pw-1",
+				"label": "X MOD: PW 1",
+				"kind": "knob",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 48.89705882352941,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "x-mod-filter",
+				"label": "X MOD: Filter",
+				"kind": "knob",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 53.86029411764706,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "x-mod-filter-mode",
+				"label": "X MOD: Filter Mode",
+				"kind": "knob",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 53.86029411764706,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "performance-transpose",
+				"label": "PERFORMANCE: Transpose",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 48.89705882352941,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "performance-hold",
+				"label": "PERFORMANCE: Hold",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 48.89705882352941,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "performance-portamento",
+				"label": "PERFORMANCE: Portamento",
+				"kind": "knob",
+				"position": {
+					"x": 83.5,
+					"y": 48.89705882352941,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				},
+				"control": "performance-portamento"
+			},
+			{
+				"id": "performance-key-mode",
+				"label": "PERFORMANCE: Key Mode",
+				"kind": "knob",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 48.89705882352941,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "performance-detune",
+				"label": "PERFORMANCE: Detune",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 53.86029411764706,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "performance-unison",
+				"label": "PERFORMANCE: Unison",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 53.86029411764706,
+					"width": 7.716666666666666,
+					"height": 4.963235294117647
+				}
+			},
+			{
+				"id": "program-bank",
+				"label": "PROGRAM: Bank",
+				"kind": "button",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 62.86764705882353,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-tens",
+				"label": "PROGRAM: Tens",
+				"kind": "button",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 62.86764705882353,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-display",
+				"label": "PROGRAM: Display",
+				"kind": "screen",
+				"position": {
+					"x": 17.5,
+					"y": 62.86764705882353,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-0",
+				"label": "PROGRAM: 0",
+				"kind": "button",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 62.86764705882353,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-1",
+				"label": "PROGRAM: 1",
+				"kind": "button",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 67.55514705882352,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-2",
+				"label": "PROGRAM: 2",
+				"kind": "button",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 67.55514705882352,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-3",
+				"label": "PROGRAM: 3",
+				"kind": "button",
+				"position": {
+					"x": 17.5,
+					"y": 67.55514705882352,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-4",
+				"label": "PROGRAM: 4",
+				"kind": "button",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 67.55514705882352,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-5",
+				"label": "PROGRAM: 5",
+				"kind": "button",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 72.24264705882352,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-6",
+				"label": "PROGRAM: 6",
+				"kind": "button",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 72.24264705882352,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-7",
+				"label": "PROGRAM: 7",
+				"kind": "button",
+				"position": {
+					"x": 17.5,
+					"y": 72.24264705882352,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-8",
+				"label": "PROGRAM: 8",
+				"kind": "button",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 72.24264705882352,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-9",
+				"label": "PROGRAM: 9",
+				"kind": "button",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 76.93014705882352,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-write",
+				"label": "PROGRAM: Write",
+				"kind": "button",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 76.93014705882352,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-globals",
+				"label": "PROGRAM: Globals",
+				"kind": "button",
+				"position": {
+					"x": 17.5,
+					"y": 76.93014705882352,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "program-manual",
+				"label": "PROGRAM: Manual",
+				"kind": "button",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 76.93014705882352,
+					"width": 7.716666666666666,
+					"height": 4.6875
+				}
+			},
+			{
+				"id": "wheels-pitch",
+				"label": "WHEELS: Pitch",
+				"kind": "wheel",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 62.86764705882353,
+					"width": 7.716666666666666,
+					"height": 18.75
+				}
+			},
+			{
+				"id": "wheels-mod",
+				"label": "WHEELS: Mod",
+				"kind": "wheel",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 62.86764705882353,
+					"width": 7.716666666666666,
+					"height": 18.75
+				}
+			},
+			{
+				"id": "key-1",
+				"label": "Key 1",
+				"kind": "key",
+				"position": {
+					"x": 1.6666666666666667,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-3",
+				"label": "Key 3",
+				"kind": "key",
+				"position": {
+					"x": 5.0,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-5",
+				"label": "Key 5",
+				"kind": "key",
+				"position": {
+					"x": 8.333333333333332,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-6",
+				"label": "Key 6",
+				"kind": "key",
+				"position": {
+					"x": 11.666666666666666,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-8",
+				"label": "Key 8",
+				"kind": "key",
+				"position": {
+					"x": 15.0,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-10",
+				"label": "Key 10",
+				"kind": "key",
+				"position": {
+					"x": 18.333333333333332,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-12",
+				"label": "Key 12",
+				"kind": "key",
+				"position": {
+					"x": 21.666666666666668,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-13",
+				"label": "Key 13",
+				"kind": "key",
+				"position": {
+					"x": 25.0,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-15",
+				"label": "Key 15",
+				"kind": "key",
+				"position": {
+					"x": 28.333333333333332,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-17",
+				"label": "Key 17",
+				"kind": "key",
+				"position": {
+					"x": 31.666666666666664,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-18",
+				"label": "Key 18",
+				"kind": "key",
+				"position": {
+					"x": 35.0,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-20",
+				"label": "Key 20",
+				"kind": "key",
+				"position": {
+					"x": 38.333333333333336,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-22",
+				"label": "Key 22",
+				"kind": "key",
+				"position": {
+					"x": 41.66666666666667,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-24",
+				"label": "Key 24",
+				"kind": "key",
+				"position": {
+					"x": 45.0,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-25",
+				"label": "Key 25",
+				"kind": "key",
+				"position": {
+					"x": 48.333333333333336,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-27",
+				"label": "Key 27",
+				"kind": "key",
+				"position": {
+					"x": 51.66666666666667,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-29",
+				"label": "Key 29",
+				"kind": "key",
+				"position": {
+					"x": 55.00000000000001,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-30",
+				"label": "Key 30",
+				"kind": "key",
+				"position": {
+					"x": 58.333333333333336,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-32",
+				"label": "Key 32",
+				"kind": "key",
+				"position": {
+					"x": 61.66666666666667,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-34",
+				"label": "Key 34",
+				"kind": "key",
+				"position": {
+					"x": 65.0,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-36",
+				"label": "Key 36",
+				"kind": "key",
+				"position": {
+					"x": 68.33333333333333,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-37",
+				"label": "Key 37",
+				"kind": "key",
+				"position": {
+					"x": 71.66666666666667,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-39",
+				"label": "Key 39",
+				"kind": "key",
+				"position": {
+					"x": 75.0,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-41",
+				"label": "Key 41",
+				"kind": "key",
+				"position": {
+					"x": 78.33333333333333,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-42",
+				"label": "Key 42",
+				"kind": "key",
+				"position": {
+					"x": 81.66666666666667,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-44",
+				"label": "Key 44",
+				"kind": "key",
+				"position": {
+					"x": 85.0,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-46",
+				"label": "Key 46",
+				"kind": "key",
+				"position": {
+					"x": 88.33333333333333,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-48",
+				"label": "Key 48",
+				"kind": "key",
+				"position": {
+					"x": 91.66666666666666,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-49",
+				"label": "Key 49",
+				"kind": "key",
+				"position": {
+					"x": 95.0,
+					"y": 83.45588235294117,
+					"width": 3.3333333333333335,
+					"height": 14.705882352941178
+				},
+				"dark": false
+			},
+			{
+				"id": "key-2",
+				"label": "Key 2",
+				"kind": "key",
+				"position": {
+					"x": 3.966666666666667,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-4",
+				"label": "Key 4",
+				"kind": "key",
+				"position": {
+					"x": 7.3,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-7",
+				"label": "Key 7",
+				"kind": "key",
+				"position": {
+					"x": 13.966666666666667,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-9",
+				"label": "Key 9",
+				"kind": "key",
+				"position": {
+					"x": 17.299999999999997,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-11",
+				"label": "Key 11",
+				"kind": "key",
+				"position": {
+					"x": 20.633333333333333,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-14",
+				"label": "Key 14",
+				"kind": "key",
+				"position": {
+					"x": 27.3,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-16",
+				"label": "Key 16",
+				"kind": "key",
+				"position": {
+					"x": 30.633333333333333,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-19",
+				"label": "Key 19",
+				"kind": "key",
+				"position": {
+					"x": 37.3,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-21",
+				"label": "Key 21",
+				"kind": "key",
+				"position": {
+					"x": 40.63333333333333,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-23",
+				"label": "Key 23",
+				"kind": "key",
+				"position": {
+					"x": 43.96666666666667,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-26",
+				"label": "Key 26",
+				"kind": "key",
+				"position": {
+					"x": 50.63333333333333,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-28",
+				"label": "Key 28",
+				"kind": "key",
+				"position": {
+					"x": 53.96666666666666,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-31",
+				"label": "Key 31",
+				"kind": "key",
+				"position": {
+					"x": 60.63333333333334,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-33",
+				"label": "Key 33",
+				"kind": "key",
+				"position": {
+					"x": 63.96666666666667,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-35",
+				"label": "Key 35",
+				"kind": "key",
+				"position": {
+					"x": 67.30000000000001,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-38",
+				"label": "Key 38",
+				"kind": "key",
+				"position": {
+					"x": 73.96666666666667,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-40",
+				"label": "Key 40",
+				"kind": "key",
+				"position": {
+					"x": 77.3,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-43",
+				"label": "Key 43",
+				"kind": "key",
+				"position": {
+					"x": 83.96666666666667,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-45",
+				"label": "Key 45",
+				"kind": "key",
+				"position": {
+					"x": 87.3,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			},
+			{
+				"id": "key-47",
+				"label": "Key 47",
+				"kind": "key",
+				"position": {
+					"x": 90.63333333333333,
+					"y": 83.45588235294117,
+					"width": 2.0666666666666664,
+					"height": 8.970588235294118
+				},
+				"dark": true
+			}
+		]
+	},
+	"diagrams": {
+		"panel": "panel.svg",
+		"connections": "connections.svg",
+		"interface": "interface.svg"
+	},
+	"connections": [
+		{
+			"label": "MIDI IN",
+			"connector": "5-pin DIN MIDI",
+			"direction": "input",
+			"location": "Rear"
+		},
+		{
+			"label": "MIDI OUT",
+			"connector": "5-pin DIN MIDI",
+			"direction": "output",
+			"location": "Rear"
+		},
+		{
+			"label": "MIDI THRU",
+			"connector": "5-pin DIN MIDI",
+			"direction": "output",
+			"location": "Rear"
+		},
+		{
+			"label": "USB MIDI",
+			"connector": "USB-B",
+			"direction": "bidirectional",
+			"location": "Rear"
+		}
+	],
+	"diagramSources": [
+		"https://www.sequential.com/wp-content/uploads/2019/03/OB-6-Operation-Manual-1.1.pdf",
+		"https://www.sequential.com/wp-content/uploads/2020/10/Sequential-Synth-Comparison-Chart-5.1.pdf",
+		"https://github.com/IDMNYU/synthaccess/tree/ee1ef12cec3a3fb6be59a7861f7df8848be2dafe/tactileSynthGuides"
+	]
 }

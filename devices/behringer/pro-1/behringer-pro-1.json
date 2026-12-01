@@ -18,7 +18,7 @@
 			"url": "https://behringer.com/en/products/0718-AAK"
 		}
 	],
-	"notice": "The official manufacturer manual could not be retrieved and read during sourcing, so controls is intentionally empty. No CC, note, NRPN or SysEx mappings are asserted. The panel inventory is partial and based on the official product page; detailed modulation routing switches and patchbay jack positions are omitted. Select the hardware MIDI channel using the four DIP switches. Panel positions are illustrative. Unbound keyboard keys have no assumed note range.",
+	"notice": "The official manufacturer manual could not be retrieved and read during sourcing, so controls is intentionally empty. No CC, note, NRPN or SysEx mappings are asserted. The panel inventory is partial and based on the official product page; detailed modulation routing switches and patchbay jack positions are omitted. Select the hardware MIDI channel using the four DIP switches. Panel positions are illustrative. Unbound keyboard keys have no assumed note range. Diagrams show selected documented controls arranged by section, not physical panel positions. Connection diagrams list selected MIDI ports; consult the manufacturer guide for other connections.",
 	"abilities": [
 		"Analog synthesis",
 		"Sequencer",
@@ -70,5 +70,437 @@
 				"label": "Hardware and MIDI documentation"
 			}
 		]
-	}
+	},
+	"surface": {
+		"src": "interface.svg",
+		"width": 1500,
+		"height": 580,
+		"elements": [
+			{
+				"id": "oscillator-a-frequency",
+				"label": "OSCILLATOR A: Frequency",
+				"kind": "knob",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 16.379310344827587,
+					"width": 7.716666666666666,
+					"height": 16.810344827586206
+				}
+			},
+			{
+				"id": "oscillator-a-pulse-width",
+				"label": "OSCILLATOR A: Pulse Width",
+				"kind": "knob",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 16.379310344827587,
+					"width": 7.716666666666666,
+					"height": 16.810344827586206
+				}
+			},
+			{
+				"id": "oscillator-a-octave",
+				"label": "OSCILLATOR A: Octave",
+				"kind": "switch",
+				"position": {
+					"x": 17.5,
+					"y": 16.379310344827587,
+					"width": 7.716666666666666,
+					"height": 16.810344827586206
+				}
+			},
+			{
+				"id": "oscillator-a-saw",
+				"label": "OSCILLATOR A: Saw",
+				"kind": "switch",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 16.379310344827587,
+					"width": 7.716666666666666,
+					"height": 16.810344827586206
+				}
+			},
+			{
+				"id": "oscillator-a-pulse",
+				"label": "OSCILLATOR A: Pulse",
+				"kind": "switch",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 33.189655172413794,
+					"width": 7.716666666666666,
+					"height": 16.810344827586206
+				}
+			},
+			{
+				"id": "oscillator-a-sync",
+				"label": "OSCILLATOR A: Sync",
+				"kind": "switch",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 33.189655172413794,
+					"width": 7.716666666666666,
+					"height": 16.810344827586206
+				}
+			},
+			{
+				"id": "oscillator-b-frequency",
+				"label": "OSCILLATOR B: Frequency",
+				"kind": "knob",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 16.379310344827587,
+					"width": 7.716666666666666,
+					"height": 11.206896551724139
+				}
+			},
+			{
+				"id": "oscillator-b-fine-tune",
+				"label": "OSCILLATOR B: Fine Tune",
+				"kind": "knob",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 16.379310344827587,
+					"width": 7.716666666666666,
+					"height": 11.206896551724139
+				}
+			},
+			{
+				"id": "oscillator-b-pulse-width",
+				"label": "OSCILLATOR B: Pulse Width",
+				"kind": "knob",
+				"position": {
+					"x": 50.5,
+					"y": 16.379310344827587,
+					"width": 7.716666666666666,
+					"height": 11.206896551724139
+				}
+			},
+			{
+				"id": "oscillator-b-octave",
+				"label": "OSCILLATOR B: Octave",
+				"kind": "switch",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 16.379310344827587,
+					"width": 7.716666666666666,
+					"height": 11.206896551724139
+				}
+			},
+			{
+				"id": "oscillator-b-saw",
+				"label": "OSCILLATOR B: Saw",
+				"kind": "switch",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 27.586206896551722,
+					"width": 7.716666666666666,
+					"height": 11.206896551724139
+				}
+			},
+			{
+				"id": "oscillator-b-triangle",
+				"label": "OSCILLATOR B: Triangle",
+				"kind": "switch",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 27.586206896551722,
+					"width": 7.716666666666666,
+					"height": 11.206896551724139
+				}
+			},
+			{
+				"id": "oscillator-b-pulse",
+				"label": "OSCILLATOR B: Pulse",
+				"kind": "switch",
+				"position": {
+					"x": 50.5,
+					"y": 27.586206896551722,
+					"width": 7.716666666666666,
+					"height": 11.206896551724139
+				}
+			},
+			{
+				"id": "oscillator-b-keyboard",
+				"label": "OSCILLATOR B: Keyboard",
+				"kind": "switch",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 27.586206896551722,
+					"width": 7.716666666666666,
+					"height": 11.206896551724139
+				}
+			},
+			{
+				"id": "oscillator-b-lo-freq",
+				"label": "OSCILLATOR B: Lo Freq",
+				"kind": "switch",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 38.793103448275865,
+					"width": 7.716666666666666,
+					"height": 11.206896551724139
+				}
+			},
+			{
+				"id": "mixer-oscillator-a",
+				"label": "MIXER: Oscillator A",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 16.379310344827587,
+					"width": 7.716666666666666,
+					"height": 33.62068965517241
+				}
+			},
+			{
+				"id": "mixer-oscillator-b",
+				"label": "MIXER: Oscillator B",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 16.379310344827587,
+					"width": 7.716666666666666,
+					"height": 33.62068965517241
+				}
+			},
+			{
+				"id": "mixer-noise",
+				"label": "MIXER: Noise",
+				"kind": "knob",
+				"position": {
+					"x": 83.5,
+					"y": 16.379310344827587,
+					"width": 7.716666666666666,
+					"height": 33.62068965517241
+				}
+			},
+			{
+				"id": "filter-cutoff",
+				"label": "FILTER: Cutoff",
+				"kind": "knob",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 59.48275862068966,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "filter-resonance",
+				"label": "FILTER: Resonance",
+				"kind": "knob",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 59.48275862068966,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "filter-envelope-amount",
+				"label": "FILTER: Envelope Amount",
+				"kind": "knob",
+				"position": {
+					"x": 17.5,
+					"y": 59.48275862068966,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "filter-keyboard-amount",
+				"label": "FILTER: Keyboard Amount",
+				"kind": "knob",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 59.48275862068966,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "filter-envelope-attack",
+				"label": "FILTER ENVELOPE: Attack",
+				"kind": "knob",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 59.48275862068966,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "filter-envelope-decay",
+				"label": "FILTER ENVELOPE: Decay",
+				"kind": "knob",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 59.48275862068966,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "filter-envelope-sustain",
+				"label": "FILTER ENVELOPE: Sustain",
+				"kind": "knob",
+				"position": {
+					"x": 50.5,
+					"y": 59.48275862068966,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "filter-envelope-release",
+				"label": "FILTER ENVELOPE: Release",
+				"kind": "knob",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 59.48275862068966,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "amplifier-envelope-attack",
+				"label": "AMPLIFIER ENVELOPE: Attack",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 59.48275862068966,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "amplifier-envelope-decay",
+				"label": "AMPLIFIER ENVELOPE: Decay",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 59.48275862068966,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "amplifier-envelope-sustain",
+				"label": "AMPLIFIER ENVELOPE: Sustain",
+				"kind": "knob",
+				"position": {
+					"x": 83.5,
+					"y": 59.48275862068966,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "amplifier-envelope-release",
+				"label": "AMPLIFIER ENVELOPE: Release",
+				"kind": "knob",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 59.48275862068966,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "lfo-frequency",
+				"label": "LFO: Frequency",
+				"kind": "knob",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 81.89655172413794,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "lfo-saw",
+				"label": "LFO: Saw",
+				"kind": "switch",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 81.89655172413794,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "lfo-triangle",
+				"label": "LFO: Triangle",
+				"kind": "switch",
+				"position": {
+					"x": 17.5,
+					"y": 81.89655172413794,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "lfo-pulse",
+				"label": "LFO: Pulse",
+				"kind": "switch",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 81.89655172413794,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "glide-performance-glide",
+				"label": "GLIDE / PERFORMANCE: Glide",
+				"kind": "knob",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 81.89655172413794,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			},
+			{
+				"id": "glide-performance-volume",
+				"label": "GLIDE / PERFORMANCE: Volume",
+				"kind": "knob",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 81.89655172413794,
+					"width": 7.716666666666666,
+					"height": 12.931034482758621
+				}
+			}
+		]
+	},
+	"diagrams": {
+		"panel": "panel.svg",
+		"connections": "connections.svg",
+		"interface": "interface.svg"
+	},
+	"connections": [
+		{
+			"label": "MIDI IN",
+			"connector": "5-pin DIN MIDI",
+			"direction": "input",
+			"location": "Top"
+		},
+		{
+			"label": "MIDI THRU",
+			"connector": "5-pin DIN MIDI",
+			"direction": "output",
+			"location": "Top"
+		},
+		{
+			"label": "USB MIDI",
+			"connector": "USB",
+			"direction": "bidirectional",
+			"location": "Rear"
+		}
+	],
+	"diagramSources": [
+		"https://behringer.com/en/products/0718-AAK",
+		"https://github.com/IDMNYU/synthaccess/tree/ee1ef12cec3a3fb6be59a7861f7df8848be2dafe/tactileSynthGuides"
+	]
 }

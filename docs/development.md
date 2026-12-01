@@ -9,7 +9,10 @@ You need Node 22 or later and Python 3.
 ```sh
 npm ci
 python -m pip install -r requirements-dev.txt   # XML schema validator used by the tests
+git config core.hooksPath .githooks
 ```
+
+The pre-push hook requires a clean working tree and runs the complete `npm test` and `npm run build` commands. It blocks the push if either fails or regenerates uncommitted files. Generate diagrams and rebuild the indexes before committing new device profiles; do not bypass the hook to push failing checks.
 
 ## Commands
 

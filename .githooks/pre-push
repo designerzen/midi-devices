@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+if [ -n "$(git status --porcelain)" ]; then
+    echo "Push blocked: commit or stash all changes so checks cover the committed files." >&2
+    exit 1
+fi
+
+npm test
+npm run build
+if [ -n "$(git status --porcelain)" ]; then
+    echo "Push blocked: checks regenerated repository files. Commit the generated files and retry." >&2
+    exit 1
+fi

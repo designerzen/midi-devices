@@ -22,7 +22,7 @@
 			"url": "https://cdn-media.empowertribe.com/c909b084422e4efd95cf769b47573d5c/QSG_BE_0718-AAJ_CRAVE_WW.pdf#page=32"
 		}
 	],
-	"notice": "Guide V4.0. Set the MIDI channel using the rear DIP switches. CC 1, 2, 4 and 7 affect only the ASSIGN output when its mode is respectively 13, 14, 15 or 16; only one source is active at a time. Configure ASSIGN in Parameter Selection Mode page 2 and patch it to the intended CV input. Analog panel knobs have no asserted MIDI mappings. SysEx is omitted. Panel positions are illustrative. Unbound keyboard keys have no assumed note range.",
+	"notice": "Guide V4.0. Set the MIDI channel using the rear DIP switches. CC 1, 2, 4 and 7 affect only the ASSIGN output when its mode is respectively 13, 14, 15 or 16; only one source is active at a time. Configure ASSIGN in Parameter Selection Mode page 2 and patch it to the intended CV input. Analog panel knobs have no asserted MIDI mappings. SysEx is omitted. Panel positions are illustrative. Unbound keyboard keys have no assumed note range. Diagrams show selected documented controls arranged by section, not physical panel positions. Connection diagrams list selected MIDI ports; consult the manufacturer guide for other connections.",
 	"abilities": [
 		"Analog synthesis",
 		"Sequencer",
@@ -99,5 +99,460 @@
 				"label": "Hardware and MIDI documentation"
 			}
 		]
-	}
+	},
+	"surface": {
+		"src": "interface.svg",
+		"width": 1500,
+		"height": 450,
+		"elements": [
+			{
+				"id": "vco-frequency",
+				"label": "VCO: Frequency",
+				"kind": "knob",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 21.11111111111111,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "vco-pulse-width",
+				"label": "VCO: Pulse Width",
+				"kind": "knob",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 21.11111111111111,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "vco-waveform",
+				"label": "VCO: Waveform",
+				"kind": "switch",
+				"position": {
+					"x": 17.5,
+					"y": 21.11111111111111,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "vco-mod-amount",
+				"label": "VCO: Mod Amount",
+				"kind": "knob",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 21.11111111111111,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "vco-mod-source",
+				"label": "VCO: Mod Source",
+				"kind": "switch",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 36.11111111111111,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "vco-mod-destination",
+				"label": "VCO: Mod Destination",
+				"kind": "switch",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 36.11111111111111,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "vcf-cutoff",
+				"label": "VCF: Cutoff",
+				"kind": "knob",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 21.11111111111111,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "vcf-resonance",
+				"label": "VCF: Resonance",
+				"kind": "knob",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 21.11111111111111,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "vcf-mode",
+				"label": "VCF: Mode",
+				"kind": "switch",
+				"position": {
+					"x": 50.5,
+					"y": 21.11111111111111,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "vcf-mod-amount",
+				"label": "VCF: Mod Amount",
+				"kind": "knob",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 21.11111111111111,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "vcf-mod-source",
+				"label": "VCF: Mod Source",
+				"kind": "switch",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 36.11111111111111,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "vcf-mod-polarity",
+				"label": "VCF: Mod Polarity",
+				"kind": "switch",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 36.11111111111111,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "vca-volume",
+				"label": "VCA: Volume",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 21.11111111111111,
+					"width": 7.716666666666666,
+					"height": 30.0
+				}
+			},
+			{
+				"id": "vca-mode",
+				"label": "VCA: Mode",
+				"kind": "switch",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 21.11111111111111,
+					"width": 7.716666666666666,
+					"height": 30.0
+				}
+			},
+			{
+				"id": "envelope-attack",
+				"label": "ENVELOPE: Attack",
+				"kind": "knob",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 63.33333333333333,
+					"width": 7.716666666666666,
+					"height": 30.0
+				}
+			},
+			{
+				"id": "envelope-decay",
+				"label": "ENVELOPE: Decay",
+				"kind": "knob",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 63.33333333333333,
+					"width": 7.716666666666666,
+					"height": 30.0
+				}
+			},
+			{
+				"id": "envelope-sustain",
+				"label": "ENVELOPE: Sustain",
+				"kind": "knob",
+				"position": {
+					"x": 17.5,
+					"y": 63.33333333333333,
+					"width": 7.716666666666666,
+					"height": 30.0
+				}
+			},
+			{
+				"id": "envelope-sustain-on",
+				"label": "ENVELOPE: Sustain On",
+				"kind": "switch",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 63.33333333333333,
+					"width": 7.716666666666666,
+					"height": 30.0
+				}
+			},
+			{
+				"id": "sequencer-tempo-gate-length",
+				"label": "SEQUENCER: Tempo / Gate Length",
+				"kind": "knob",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 63.33333333333333,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "sequencer-swing",
+				"label": "SEQUENCER: Swing",
+				"kind": "knob",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 63.33333333333333,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "sequencer-glide",
+				"label": "SEQUENCER: Glide",
+				"kind": "knob",
+				"position": {
+					"x": 50.5,
+					"y": 63.33333333333333,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "sequencer-hold",
+				"label": "SEQUENCER: Hold",
+				"kind": "button",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 63.33333333333333,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "sequencer-reset",
+				"label": "SEQUENCER: Reset",
+				"kind": "button",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 78.33333333333333,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "sequencer-play-stop",
+				"label": "SEQUENCER: Play / Stop",
+				"kind": "button",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 78.33333333333333,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "sequencer-record",
+				"label": "SEQUENCER: Record",
+				"kind": "button",
+				"position": {
+					"x": 50.5,
+					"y": 78.33333333333333,
+					"width": 7.716666666666666,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-1",
+				"label": "KEYBOARD / STEPS: Key / Step 1",
+				"kind": "button",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 63.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-2",
+				"label": "KEYBOARD / STEPS: Key / Step 2",
+				"kind": "button",
+				"position": {
+					"x": 72.47619047619047,
+					"y": 63.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-3",
+				"label": "KEYBOARD / STEPS: Key / Step 3",
+				"kind": "button",
+				"position": {
+					"x": 76.88571428571429,
+					"y": 63.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-4",
+				"label": "KEYBOARD / STEPS: Key / Step 4",
+				"kind": "button",
+				"position": {
+					"x": 81.29523809523809,
+					"y": 63.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-5",
+				"label": "KEYBOARD / STEPS: Key / Step 5",
+				"kind": "button",
+				"position": {
+					"x": 85.7047619047619,
+					"y": 63.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-6",
+				"label": "KEYBOARD / STEPS: Key / Step 6",
+				"kind": "button",
+				"position": {
+					"x": 90.11428571428571,
+					"y": 63.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-7",
+				"label": "KEYBOARD / STEPS: Key / Step 7",
+				"kind": "button",
+				"position": {
+					"x": 94.52380952380952,
+					"y": 63.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-8",
+				"label": "KEYBOARD / STEPS: Key / Step 8",
+				"kind": "button",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 78.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-9",
+				"label": "KEYBOARD / STEPS: Key / Step 9",
+				"kind": "button",
+				"position": {
+					"x": 72.47619047619047,
+					"y": 78.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-10",
+				"label": "KEYBOARD / STEPS: Key / Step 10",
+				"kind": "button",
+				"position": {
+					"x": 76.88571428571429,
+					"y": 78.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-11",
+				"label": "KEYBOARD / STEPS: Key / Step 11",
+				"kind": "button",
+				"position": {
+					"x": 81.29523809523809,
+					"y": 78.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-12",
+				"label": "KEYBOARD / STEPS: Key / Step 12",
+				"kind": "button",
+				"position": {
+					"x": 85.7047619047619,
+					"y": 78.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			},
+			{
+				"id": "keyboard-steps-key-step-13",
+				"label": "KEYBOARD / STEPS: Key / Step 13",
+				"kind": "button",
+				"position": {
+					"x": 90.11428571428571,
+					"y": 78.33333333333333,
+					"width": 4.409523809523809,
+					"height": 15.0
+				}
+			}
+		]
+	},
+	"diagrams": {
+		"panel": "panel.svg",
+		"connections": "connections.svg",
+		"interface": "interface.svg"
+	},
+	"connections": [
+		{
+			"label": "MIDI IN",
+			"connector": "5-pin DIN MIDI",
+			"direction": "input",
+			"location": "Top"
+		},
+		{
+			"label": "MIDI OUT / THRU",
+			"connector": "5-pin DIN MIDI",
+			"direction": "output",
+			"location": "Top"
+		},
+		{
+			"label": "USB MIDI",
+			"connector": "USB",
+			"direction": "bidirectional",
+			"location": "Rear"
+		}
+	],
+	"diagramSources": [
+		"https://cdn-media.empowertribe.com/c909b084422e4efd95cf769b47573d5c/QSG_BE_0718-AAJ_CRAVE_WW.pdf",
+		"https://behringer.com/en/products/0718-AAJ",
+		"https://github.com/IDMNYU/synthaccess/tree/ee1ef12cec3a3fb6be59a7861f7df8848be2dafe/tactileSynthGuides"
+	]
 }

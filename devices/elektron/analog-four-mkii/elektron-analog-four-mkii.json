@@ -37,7 +37,7 @@
 		"KEYBOARD: C, C sharp, D, D sharp, E, F, F sharp, G, G sharp, A, A sharp, B, C upper",
 		"EDIT: Bank A, Bank B, Bank C, Bank D, Bank E, Bank F, Bank G, Bank H, Oct Down, Oct Up, Transpose, Fill"
 	],
-	"notice": "Enable RECEIVE CC/NRPN in MIDI CONFIG > PORT CONFIG and choose INPUT FROM MIDI, USB or MIDI+USB as appropriate. Select the configured audio/synth track channel, or AUTO CHANNEL for the active track. To transmit panel edits set PARAM OUTPUT to CC and ENCODER DEST to INT+EXT. DATA ENTRY knobs change function with the selected parameter page; the CC list is a partial track-parameter implementation, not fixed assignments to those knobs. Based on OS 1.56. Select a synth track channel. High-resolution pitch/cutoff CC pairs, performance macros, FX/CV-track NRPNs and keyboard note assignments are omitted. CV sockets are analog signals. This layout is for MKII hardware. Panel layout is an original schematic; positions are illustrative. Only the listed CC parameters are mapped; NRPN, SysEx and unverified assignments are omitted.",
+	"notice": "Enable RECEIVE CC/NRPN in MIDI CONFIG > PORT CONFIG and choose INPUT FROM MIDI, USB or MIDI+USB as appropriate. Select the configured audio/synth track channel, or AUTO CHANNEL for the active track. To transmit panel edits set PARAM OUTPUT to CC and ENCODER DEST to INT+EXT. DATA ENTRY knobs change function with the selected parameter page; the CC list is a partial track-parameter implementation, not fixed assignments to those knobs. Based on OS 1.56. Select a synth track channel. High-resolution pitch/cutoff CC pairs, performance macros, FX/CV-track NRPNs and keyboard note assignments are omitted. CV sockets are analog signals. This layout is for MKII hardware. Panel layout is an original schematic; positions are illustrative. Only the listed CC parameters are mapped; NRPN, SysEx and unverified assignments are omitted. Diagrams show selected documented controls arranged by section, not physical panel positions. Connection diagrams list selected MIDI ports; consult the manufacturer guide for other connections.",
 	"controls": [
 		{
 			"id": "track-level",
@@ -239,5 +239,1005 @@
 				"label": "Manufacturer documentation"
 			}
 		]
-	}
+	},
+	"surface": {
+		"src": "interface.svg",
+		"width": 1500,
+		"height": 1070,
+		"elements": [
+			{
+				"id": "master-main-volume",
+				"label": "MASTER: Main Volume",
+				"kind": "knob",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 8.878504672897195,
+					"width": 7.716666666666666,
+					"height": 18.22429906542056
+				}
+			},
+			{
+				"id": "master-quick-perf-amount",
+				"label": "MASTER: Quick Perf Amount",
+				"kind": "knob",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 8.878504672897195,
+					"width": 7.716666666666666,
+					"height": 18.22429906542056
+				}
+			},
+			{
+				"id": "master-track-level",
+				"label": "MASTER: Track Level",
+				"kind": "knob",
+				"position": {
+					"x": 17.5,
+					"y": 8.878504672897195,
+					"width": 7.716666666666666,
+					"height": 18.22429906542056
+				}
+			},
+			{
+				"id": "display-oled",
+				"label": "DISPLAY: OLED",
+				"kind": "screen",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 8.878504672897195,
+					"width": 7.716666666666666,
+					"height": 18.22429906542056
+				}
+			},
+			{
+				"id": "data-entry-a",
+				"label": "DATA ENTRY: A",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 8.878504672897195,
+					"width": 7.716666666666666,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "data-entry-b",
+				"label": "DATA ENTRY: B",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 8.878504672897195,
+					"width": 7.716666666666666,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "data-entry-c",
+				"label": "DATA ENTRY: C",
+				"kind": "knob",
+				"position": {
+					"x": 83.5,
+					"y": 8.878504672897195,
+					"width": 7.716666666666666,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "data-entry-d",
+				"label": "DATA ENTRY: D",
+				"kind": "knob",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 8.878504672897195,
+					"width": 7.716666666666666,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "data-entry-e",
+				"label": "DATA ENTRY: E",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 14.953271028037381,
+					"width": 7.716666666666666,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "data-entry-f",
+				"label": "DATA ENTRY: F",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 14.953271028037381,
+					"width": 7.716666666666666,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "data-entry-g",
+				"label": "DATA ENTRY: G",
+				"kind": "knob",
+				"position": {
+					"x": 83.5,
+					"y": 14.953271028037381,
+					"width": 7.716666666666666,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "data-entry-h",
+				"label": "DATA ENTRY: H",
+				"kind": "knob",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 14.953271028037381,
+					"width": 7.716666666666666,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "data-entry-i",
+				"label": "DATA ENTRY: I",
+				"kind": "knob",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 21.02803738317757,
+					"width": 7.716666666666666,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "data-entry-j",
+				"label": "DATA ENTRY: J",
+				"kind": "knob",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 21.02803738317757,
+					"width": 7.716666666666666,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "menu-settings",
+				"label": "MENU: Settings",
+				"kind": "button",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 32.242990654205606,
+					"width": 7.716666666666666,
+					"height": 12.616822429906541
+				}
+			},
+			{
+				"id": "menu-qper",
+				"label": "MENU: QPER",
+				"kind": "button",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 32.242990654205606,
+					"width": 7.716666666666666,
+					"height": 12.616822429906541
+				}
+			},
+			{
+				"id": "menu-tempo",
+				"label": "MENU: Tempo",
+				"kind": "button",
+				"position": {
+					"x": 17.5,
+					"y": 32.242990654205606,
+					"width": 7.716666666666666,
+					"height": 12.616822429906541
+				}
+			},
+			{
+				"id": "navigation-yes",
+				"label": "NAVIGATION: YES",
+				"kind": "button",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 32.242990654205606,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "navigation-no",
+				"label": "NAVIGATION: NO",
+				"kind": "button",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 32.242990654205606,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "navigation-up",
+				"label": "NAVIGATION: Up",
+				"kind": "button",
+				"position": {
+					"x": 50.5,
+					"y": 32.242990654205606,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "navigation-down",
+				"label": "NAVIGATION: Down",
+				"kind": "button",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 32.242990654205606,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "navigation-left",
+				"label": "NAVIGATION: Left",
+				"kind": "button",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 38.55140186915888,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "navigation-right",
+				"label": "NAVIGATION: Right",
+				"kind": "button",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 38.55140186915888,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "parameters-arp",
+				"label": "PARAMETERS: ARP",
+				"kind": "button",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 32.242990654205606,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "parameters-note",
+				"label": "PARAMETERS: NOTE",
+				"kind": "button",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 32.242990654205606,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "parameters-osc1",
+				"label": "PARAMETERS: OSC1",
+				"kind": "button",
+				"position": {
+					"x": 83.5,
+					"y": 32.242990654205606,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "parameters-osc2",
+				"label": "PARAMETERS: OSC2",
+				"kind": "button",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 32.242990654205606,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "parameters-filters",
+				"label": "PARAMETERS: FILTERS",
+				"kind": "button",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 38.55140186915888,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "parameters-amp",
+				"label": "PARAMETERS: AMP",
+				"kind": "button",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 38.55140186915888,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "parameters-env",
+				"label": "PARAMETERS: ENV",
+				"kind": "button",
+				"position": {
+					"x": 83.5,
+					"y": 38.55140186915888,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "parameters-lfo",
+				"label": "PARAMETERS: LFO",
+				"kind": "button",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 38.55140186915888,
+					"width": 7.716666666666666,
+					"height": 6.308411214953271
+				}
+			},
+			{
+				"id": "modes-func",
+				"label": "MODES: FUNC",
+				"kind": "button",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 50.0,
+					"width": 7.716666666666666,
+					"height": 18.22429906542056
+				}
+			},
+			{
+				"id": "modes-perf",
+				"label": "MODES: PERF",
+				"kind": "button",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 50.0,
+					"width": 7.716666666666666,
+					"height": 18.22429906542056
+				}
+			},
+			{
+				"id": "modes-song",
+				"label": "MODES: SONG",
+				"kind": "button",
+				"position": {
+					"x": 17.5,
+					"y": 50.0,
+					"width": 7.716666666666666,
+					"height": 18.22429906542056
+				}
+			},
+			{
+				"id": "transport-record",
+				"label": "TRANSPORT: Record",
+				"kind": "button",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 50.0,
+					"width": 7.716666666666666,
+					"height": 9.11214953271028
+				}
+			},
+			{
+				"id": "transport-play",
+				"label": "TRANSPORT: Play",
+				"kind": "button",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 50.0,
+					"width": 7.716666666666666,
+					"height": 9.11214953271028
+				}
+			},
+			{
+				"id": "transport-stop",
+				"label": "TRANSPORT: Stop",
+				"kind": "button",
+				"position": {
+					"x": 50.5,
+					"y": 50.0,
+					"width": 7.716666666666666,
+					"height": 9.11214953271028
+				}
+			},
+			{
+				"id": "transport-chain",
+				"label": "TRANSPORT: Chain",
+				"kind": "button",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 50.0,
+					"width": 7.716666666666666,
+					"height": 9.11214953271028
+				}
+			},
+			{
+				"id": "transport-song",
+				"label": "TRANSPORT: Song",
+				"kind": "button",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 59.112149532710276,
+					"width": 7.716666666666666,
+					"height": 9.11214953271028
+				}
+			},
+			{
+				"id": "pattern-1",
+				"label": "PATTERN: 1",
+				"kind": "button",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 50.0,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-2",
+				"label": "PATTERN: 2",
+				"kind": "button",
+				"position": {
+					"x": 71.925,
+					"y": 50.0,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-3",
+				"label": "PATTERN: 3",
+				"kind": "button",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 50.0,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-4",
+				"label": "PATTERN: 4",
+				"kind": "button",
+				"position": {
+					"x": 79.64166666666667,
+					"y": 50.0,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-5",
+				"label": "PATTERN: 5",
+				"kind": "button",
+				"position": {
+					"x": 83.5,
+					"y": 50.0,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-6",
+				"label": "PATTERN: 6",
+				"kind": "button",
+				"position": {
+					"x": 87.35833333333333,
+					"y": 50.0,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-7",
+				"label": "PATTERN: 7",
+				"kind": "button",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 50.0,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-8",
+				"label": "PATTERN: 8",
+				"kind": "button",
+				"position": {
+					"x": 95.075,
+					"y": 50.0,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-9",
+				"label": "PATTERN: 9",
+				"kind": "button",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 56.074766355140184,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-10",
+				"label": "PATTERN: 10",
+				"kind": "button",
+				"position": {
+					"x": 71.925,
+					"y": 56.074766355140184,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-11",
+				"label": "PATTERN: 11",
+				"kind": "button",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 56.074766355140184,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-12",
+				"label": "PATTERN: 12",
+				"kind": "button",
+				"position": {
+					"x": 79.64166666666667,
+					"y": 56.074766355140184,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-13",
+				"label": "PATTERN: 13",
+				"kind": "button",
+				"position": {
+					"x": 83.5,
+					"y": 56.074766355140184,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-14",
+				"label": "PATTERN: 14",
+				"kind": "button",
+				"position": {
+					"x": 87.35833333333333,
+					"y": 56.074766355140184,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-15",
+				"label": "PATTERN: 15",
+				"kind": "button",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 56.074766355140184,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-16",
+				"label": "PATTERN: 16",
+				"kind": "button",
+				"position": {
+					"x": 95.075,
+					"y": 56.074766355140184,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "pattern-page",
+				"label": "PATTERN: PAGE",
+				"kind": "button",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 62.149532710280376,
+					"width": 3.858333333333333,
+					"height": 6.074766355140187
+				}
+			},
+			{
+				"id": "track-t1",
+				"label": "TRACK: T1",
+				"kind": "button",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 73.36448598130842,
+					"width": 7.716666666666666,
+					"height": 11.91588785046729
+				}
+			},
+			{
+				"id": "track-t2",
+				"label": "TRACK: T2",
+				"kind": "button",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 73.36448598130842,
+					"width": 7.716666666666666,
+					"height": 11.91588785046729
+				}
+			},
+			{
+				"id": "track-t3",
+				"label": "TRACK: T3",
+				"kind": "button",
+				"position": {
+					"x": 17.5,
+					"y": 73.36448598130842,
+					"width": 7.716666666666666,
+					"height": 11.91588785046729
+				}
+			},
+			{
+				"id": "track-t4",
+				"label": "TRACK: T4",
+				"kind": "button",
+				"position": {
+					"x": 25.216666666666665,
+					"y": 73.36448598130842,
+					"width": 7.716666666666666,
+					"height": 11.91588785046729
+				}
+			},
+			{
+				"id": "track-fx",
+				"label": "TRACK: FX",
+				"kind": "button",
+				"position": {
+					"x": 2.0666666666666664,
+					"y": 85.2803738317757,
+					"width": 7.716666666666666,
+					"height": 11.91588785046729
+				}
+			},
+			{
+				"id": "track-cv",
+				"label": "TRACK: CV",
+				"kind": "button",
+				"position": {
+					"x": 9.783333333333333,
+					"y": 85.2803738317757,
+					"width": 7.716666666666666,
+					"height": 11.91588785046729
+				}
+			},
+			{
+				"id": "keyboard-c",
+				"label": "KEYBOARD: C",
+				"kind": "button",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 73.36448598130842,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "keyboard-c-sharp",
+				"label": "KEYBOARD: C sharp",
+				"kind": "button",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 73.36448598130842,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "keyboard-d",
+				"label": "KEYBOARD: D",
+				"kind": "button",
+				"position": {
+					"x": 50.5,
+					"y": 73.36448598130842,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "keyboard-d-sharp",
+				"label": "KEYBOARD: D sharp",
+				"kind": "button",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 73.36448598130842,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "keyboard-e",
+				"label": "KEYBOARD: E",
+				"kind": "button",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 79.32242990654206,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "keyboard-f",
+				"label": "KEYBOARD: F",
+				"kind": "button",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 79.32242990654206,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "keyboard-f-sharp",
+				"label": "KEYBOARD: F sharp",
+				"kind": "button",
+				"position": {
+					"x": 50.5,
+					"y": 79.32242990654206,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "keyboard-g",
+				"label": "KEYBOARD: G",
+				"kind": "button",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 79.32242990654206,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "keyboard-g-sharp",
+				"label": "KEYBOARD: G sharp",
+				"kind": "button",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 85.2803738317757,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "keyboard-a",
+				"label": "KEYBOARD: A",
+				"kind": "button",
+				"position": {
+					"x": 42.78333333333333,
+					"y": 85.2803738317757,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "keyboard-a-sharp",
+				"label": "KEYBOARD: A sharp",
+				"kind": "button",
+				"position": {
+					"x": 50.5,
+					"y": 85.2803738317757,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "keyboard-b",
+				"label": "KEYBOARD: B",
+				"kind": "button",
+				"position": {
+					"x": 58.21666666666667,
+					"y": 85.2803738317757,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "keyboard-c-upper",
+				"label": "KEYBOARD: C upper",
+				"kind": "button",
+				"position": {
+					"x": 35.06666666666667,
+					"y": 91.23831775700934,
+					"width": 7.716666666666666,
+					"height": 5.957943925233645
+				}
+			},
+			{
+				"id": "edit-bank-a",
+				"label": "EDIT: Bank A",
+				"kind": "button",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 73.36448598130842,
+					"width": 7.716666666666666,
+					"height": 7.943925233644859
+				}
+			},
+			{
+				"id": "edit-bank-b",
+				"label": "EDIT: Bank B",
+				"kind": "button",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 73.36448598130842,
+					"width": 7.716666666666666,
+					"height": 7.943925233644859
+				}
+			},
+			{
+				"id": "edit-bank-c",
+				"label": "EDIT: Bank C",
+				"kind": "button",
+				"position": {
+					"x": 83.5,
+					"y": 73.36448598130842,
+					"width": 7.716666666666666,
+					"height": 7.943925233644859
+				}
+			},
+			{
+				"id": "edit-bank-d",
+				"label": "EDIT: Bank D",
+				"kind": "button",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 73.36448598130842,
+					"width": 7.716666666666666,
+					"height": 7.943925233644859
+				}
+			},
+			{
+				"id": "edit-bank-e",
+				"label": "EDIT: Bank E",
+				"kind": "button",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 81.30841121495327,
+					"width": 7.716666666666666,
+					"height": 7.943925233644859
+				}
+			},
+			{
+				"id": "edit-bank-f",
+				"label": "EDIT: Bank F",
+				"kind": "button",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 81.30841121495327,
+					"width": 7.716666666666666,
+					"height": 7.943925233644859
+				}
+			},
+			{
+				"id": "edit-bank-g",
+				"label": "EDIT: Bank G",
+				"kind": "button",
+				"position": {
+					"x": 83.5,
+					"y": 81.30841121495327,
+					"width": 7.716666666666666,
+					"height": 7.943925233644859
+				}
+			},
+			{
+				"id": "edit-bank-h",
+				"label": "EDIT: Bank H",
+				"kind": "button",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 81.30841121495327,
+					"width": 7.716666666666666,
+					"height": 7.943925233644859
+				}
+			},
+			{
+				"id": "edit-oct-down",
+				"label": "EDIT: Oct Down",
+				"kind": "button",
+				"position": {
+					"x": 68.06666666666666,
+					"y": 89.25233644859813,
+					"width": 7.716666666666666,
+					"height": 7.943925233644859
+				}
+			},
+			{
+				"id": "edit-oct-up",
+				"label": "EDIT: Oct Up",
+				"kind": "button",
+				"position": {
+					"x": 75.78333333333333,
+					"y": 89.25233644859813,
+					"width": 7.716666666666666,
+					"height": 7.943925233644859
+				}
+			},
+			{
+				"id": "edit-transpose",
+				"label": "EDIT: Transpose",
+				"kind": "button",
+				"position": {
+					"x": 83.5,
+					"y": 89.25233644859813,
+					"width": 7.716666666666666,
+					"height": 7.943925233644859
+				}
+			},
+			{
+				"id": "edit-fill",
+				"label": "EDIT: Fill",
+				"kind": "button",
+				"position": {
+					"x": 91.21666666666667,
+					"y": 89.25233644859813,
+					"width": 7.716666666666666,
+					"height": 7.943925233644859
+				}
+			}
+		]
+	},
+	"diagrams": {
+		"panel": "panel.svg",
+		"connections": "connections.svg",
+		"interface": "interface.svg"
+	},
+	"connections": [
+		{
+			"label": "MIDI IN",
+			"connector": "5-pin DIN MIDI",
+			"direction": "input",
+			"location": "Rear"
+		},
+		{
+			"label": "MIDI OUT",
+			"connector": "5-pin DIN MIDI",
+			"direction": "output",
+			"location": "Rear"
+		},
+		{
+			"label": "MIDI THRU",
+			"connector": "5-pin DIN MIDI",
+			"direction": "output",
+			"location": "Rear"
+		},
+		{
+			"label": "USB MIDI",
+			"connector": "USB-B",
+			"direction": "bidirectional",
+			"location": "Rear"
+		}
+	],
+	"diagramSources": [
+		"https://www.elektron.se/media/2026/10/Analog-Four-MKII-User-Manual_ENG_OS1.56_260930.pdf",
+		"https://www.elektron.se/support-downloads/analog-four-mkii",
+		"https://github.com/IDMNYU/synthaccess/tree/ee1ef12cec3a3fb6be59a7861f7df8848be2dafe/tactileSynthGuides"
+	]
 }
