@@ -1,0 +1,193 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "arturia-keylab-essential-61-mk3",
+	"name": "Arturia KeyLab Essential 61 mk3",
+	"manufacturer": "Arturia",
+	"manufacturerUrl": "https://www.arturia.com/",
+	"productUrl": "https://www.arturia.com/products/hybrid-synths/keylab-essential-mk3/overview",
+	"description": "61-key MIDI controller with assignable encoders, faders and performance pads.",
+	"portNames": [
+		"KL Essential 61 mk3 MIDI",
+		"KL Essential 61 mk3 DINTHRU",
+		"KL Essential 61 mk3 MCU/HUI",
+		"KL Essential 61 mk3 ALV"
+	],
+	"ids": [
+		"arturia-keylab-essential-61-mk3"
+	],
+	"icon": "icon.svg",
+	"documentation": [
+		{
+			"title": "KeyLab Essential mk3 User Manual 1.1.6: default pads",
+			"url": "https://dl.arturia.net/products/keylab-essential-49-mk3/manual/keylab-essential-mk3_Manual_1_1_6_EN.pdf#page=16"
+		},
+		{
+			"title": "Wheels and hardware",
+			"url": "https://dl.arturia.net/products/keylab-essential-49-mk3/manual/keylab-essential-mk3_Manual_1_1_6_EN.pdf#page=13"
+		},
+		{
+			"title": "Documented USB MIDI port names",
+			"url": "https://dl.arturia.net/products/keylab-essential-49-mk3/manual/keylab-essential-mk3_Manual_1_1_6_EN.pdf#page=39"
+		}
+	],
+	"notice": "Manual revision 1.1.6. Defaults can be changed in MIDI Control Center. Pad mappings cover Bank A on channel 10 only. Other pad banks, encoders/faders, transport and DAW protocols are omitted. Bank B has an inconsistent note entry in this manual. Panel positions are illustrative. Unbound keyboard keys have no assumed note range.",
+	"abilities": [
+		"Velocity-sensitive keyboard",
+		"Assignable MIDI controls",
+		"DAW integration"
+	],
+	"hardwareControls": [
+		"WHEELS",
+		"KEYBOARD FUNCTIONS",
+		"PADS",
+		"PAD BANK",
+		"DAW CONTROL",
+		"MIDI EFFECTS",
+		"DISPLAY",
+		"NAVIGATION",
+		"ENCODERS",
+		"FADERS"
+	],
+	"controls": [
+		{
+			"id": "modulation",
+			"label": "Modulation",
+			"cc": 1,
+			"widget": "slider"
+		},
+		{
+			"id": "pitch-bend",
+			"label": "Pitch bend",
+			"message": {
+				"type": "pitchBend"
+			},
+			"min": 0,
+			"max": 16383,
+			"default": 8192,
+			"widget": "slider"
+		},
+		{
+			"id": "pad-1-bank-a",
+			"label": "Pad 1 Bank A",
+			"message": {
+				"type": "note",
+				"number": 40,
+				"channel": 10
+			},
+			"widget": "button",
+			"momentary": true
+		},
+		{
+			"id": "pad-2-bank-a",
+			"label": "Pad 2 Bank A",
+			"message": {
+				"type": "note",
+				"number": 41,
+				"channel": 10
+			},
+			"widget": "button",
+			"momentary": true
+		},
+		{
+			"id": "pad-3-bank-a",
+			"label": "Pad 3 Bank A",
+			"message": {
+				"type": "note",
+				"number": 42,
+				"channel": 10
+			},
+			"widget": "button",
+			"momentary": true
+		},
+		{
+			"id": "pad-4-bank-a",
+			"label": "Pad 4 Bank A",
+			"message": {
+				"type": "note",
+				"number": 43,
+				"channel": 10
+			},
+			"widget": "button",
+			"momentary": true
+		},
+		{
+			"id": "pad-5-bank-a",
+			"label": "Pad 5 Bank A",
+			"message": {
+				"type": "note",
+				"number": 36,
+				"channel": 10
+			},
+			"widget": "button",
+			"momentary": true
+		},
+		{
+			"id": "pad-6-bank-a",
+			"label": "Pad 6 Bank A",
+			"message": {
+				"type": "note",
+				"number": 37,
+				"channel": 10
+			},
+			"widget": "button",
+			"momentary": true
+		},
+		{
+			"id": "pad-7-bank-a",
+			"label": "Pad 7 Bank A",
+			"message": {
+				"type": "note",
+				"number": 38,
+				"channel": 10
+			},
+			"widget": "button",
+			"momentary": true
+		},
+		{
+			"id": "pad-8-bank-a",
+			"label": "Pad 8 Bank A",
+			"message": {
+				"type": "note",
+				"number": 39,
+				"channel": 10
+			},
+			"widget": "button",
+			"momentary": true
+		}
+	],
+	"modes": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "image",
+				"src": "panel.svg",
+				"alt": "Arturia KeyLab Essential 61 mk3 schematic panel"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			},
+			{
+				"type": "section",
+				"label": "Documented MIDI controls",
+				"children": [
+					{
+						"type": "controls"
+					}
+				]
+			},
+			{
+				"type": "guide",
+				"label": "Hardware and MIDI documentation"
+			}
+		]
+	}
+}

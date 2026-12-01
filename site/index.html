@@ -77,6 +77,9 @@
 			#midi-monitor:focus { outline: none; }
 			.monitor-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
 			.monitor-header .section-title { margin: 0; }
+			.monitor-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+			#event-log-copy { width: 100%; min-height: 12rem; font: 0.85rem/1.6 var(--font); white-space: pre; }
+			#events-table summary { margin-bottom: 0.75rem; }
 			#event-status { color: var(--muted); margin: 0 0 1rem; }
 			.monitor-empty { display: flex; align-items: center; gap: 0.9rem; padding: 2rem 1.25rem; border: 1px dashed var(--border-strong); border-radius: 10px; color: var(--muted); margin: 0; }
 			.monitor-empty strong { color: var(--text); }
@@ -200,13 +203,16 @@
 			<section id="midi-monitor" class="panel" tabindex="-1" aria-labelledby="midi-monitor-heading" hidden>
 				<div class="monitor-header">
 					<h2 id="midi-monitor-heading" class="section-title">Live MIDI messages</h2>
-					<button id="clear-events" class="secondary" type="button" hidden>Clear messages</button>
+					<div class="monitor-actions">
+						<button id="copy-events" type="button" disabled>Copy event log</button>
+						<button id="clear-events" class="secondary" type="button" hidden>Clear messages</button>
+					</div>
 				</div>
 				<div class="monitor-settings">
 					<label>View<select id="monitor-view">
+						<option value="both">Channel state + event log</option>
 						<option value="state">Channel state (ShowMIDI)</option>
 						<option value="log">Message log</option>
-						<option value="both">Both</option>
 					</select></label>
 					<label>Values<select id="monitor-format">
 						<option value="decimal">Decimal</option>
@@ -221,13 +227,18 @@
 					</select></label>
 				</div>
 				<p id="event-status" role="status">Listening for MIDI messages.</p>
+				<p id="event-copy-status" class="copy-status" role="status" hidden></p>
+				<textarea id="event-log-copy" aria-label="Event log for manual copying" readonly hidden></textarea>
 				<p id="input-errors" class="error" hidden></p>
 				<p id="monitor-empty" class="monitor-empty"><span class="pulse" aria-hidden="true"></span><span><strong>Ready when you are.</strong> Play a note or turn a knob to see incoming MIDI.</span></p>
 				<div id="midi-state" aria-label="Current MIDI state per input and channel" hidden></div>
-				<div id="events-table"class="table-scroll" hidden><table aria-label="Incoming MIDI messages">
+				<details id="events-table" hidden>
+					<summary>Event log</summary>
+					<div class="table-scroll"><table aria-label="Incoming MIDI messages, newest first">
 					<thead><tr><th scope="col">Time (UTC)</th><th scope="col">From</th><th scope="col">Message</th><th scope="col">Raw bytes (hex)</th></tr></thead>
 					<tbody id="midi-events"></tbody>
-				</table></div>
+					</table></div>
+				</details>
 			</section>
 			<section id="catalog-section" aria-labelledby="all-devices-heading">
 				<h2 id="all-devices-heading" class="section-title">Device catalog</h2>
@@ -300,9 +311,12 @@
 			const monitorEmpty = document.getElementById("monitor-empty")
 			const eventsTable = document.getElementById("events-table")
 			const clearEvents = document.getElementById("clear-events")
+			const copyEvents = document.getElementById("copy-events")
+			const eventCopyStatus = document.getElementById("event-copy-status")
+			const eventLogCopy = document.getElementById("event-log-copy")
 			const stateView = document.getElementById("midi-state")
 			const midiState = new MidiState()
-			const monitorSettings = { view: "state", format: "decimal", hold: "5000" }
+			const monitorSettings = { view: "both", format: "decimal", hold: "5000" }
 			try { Object.assign(monitorSettings, JSON.parse(localStorage.getItem("midi-monitor-settings") ?? "{}")) } catch { /* Storage may be blocked. */ }
 			for (const key of ["view", "format", "hold"]) {
 				const select = document.getElementById(`monitor-${key}`)
@@ -496,19 +510,24 @@
 				clearTimeout(monitorTimer)
 				monitorTimer = undefined
 				const view = monitorSettings.view
-				if (view !== "state") eventBody.replaceChildren(...events.map((event) => {
+				if (view !== "state") eventBody.replaceChildren(...events.slice(-200).reverse().map((event) => {
 					const row = element("tr")
 					for (const value of [event.time, event.name, event.message, event.hex]) row.append(element("td", value))
 					return row
 				}))
 				const hasEvents = events.length > 0
 				clearEvents.hidden = !hasEvents
+				copyEvents.disabled = !hasEvents
+				if (!hasEvents) {
+					eventCopyStatus.hidden = eventLogCopy.hidden = true
+					eventLogCopy.value = ""
+				}
 				eventsTable.hidden = !hasEvents || view === "state"
 				renderState(hasEvents && view !== "log")
 				monitorEmpty.hidden = hasEvents
 				if (receivedEvents) setStep(4)
 				eventStatus.textContent = hasEvents
-					? `${receivedEvents} ${receivedEvents === 1 ? "message" : "messages"} received · showing the latest ${events.length} · SysEx ${midiAccess?.sysexEnabled ? "on" : "off"}.`
+					? `${receivedEvents} ${receivedEvents === 1 ? "message" : "messages"} received · showing the latest ${Math.min(events.length, 200)}, newest first · Copy event log includes all ${events.length}, oldest first · SysEx ${midiAccess?.sysexEnabled ? "on" : "off"}.`
 					: listeningText()
 				for (const [id, node] of activityNodes) node.textContent = activityText(id)
 			}
@@ -579,12 +598,12 @@
 					const listener = (event) => {
 						for (const { surface, inputs } of liveSurfaces.values()) if (inputs.includes(port)) surface.receive(event.data)
 						midiState.receive(port.id, port.name || port.id, event.data)
-						const time = new Date().toISOString().slice(11, 23)
+						const timestamp = new Date().toISOString()
+						const time = timestamp.slice(11, 23)
 						const message = describeMidiMessage(event.data)
 						receivedEvents++
 						inputActivity.set(port.id, { count: (inputActivity.get(port.id)?.count ?? 0) + 1, message, time })
-						events.unshift({ time, name: port.name || port.id, message, hex: Array.from(event.data, (byte) => byte.toString(16).padStart(2, "0").toUpperCase()).join(" ") })
-						if (events.length > 200) events.length = 200
+						events.push({ time, timestamp, name: port.name || port.id, message, hex: Array.from(event.data, (byte) => byte.toString(16).padStart(2, "0").toUpperCase()).join(" ") })
 						monitorTimer ??= setTimeout(renderEvents, 50)
 					}
 					port.addEventListener("midimessage", listener)
@@ -601,6 +620,25 @@
 				inputErrors.textContent = [...failures.values()].join(" · ")
 				inputErrors.hidden = failures.size === 0
 			}
+			copyEvents.addEventListener("click", async () => {
+				const count = events.length
+				if (!count) return
+				const text = ["Time (UTC)\tFrom\tMessage\tRaw bytes (hex)", ...events.map(event =>
+					[event.timestamp, event.name, event.message, event.hex].map(value => value.replace(/[\t\r\n]+/g, " ")).join("\t")
+				)].join("\n")
+				eventCopyStatus.hidden = false
+				try {
+					await navigator.clipboard.writeText(text)
+					eventLogCopy.hidden = true
+					eventCopyStatus.textContent = `Copied ${count} ${count === 1 ? "event" : "events"} in chronological order.`
+				} catch {
+					eventLogCopy.value = text
+					eventLogCopy.hidden = false
+					eventLogCopy.focus()
+					eventLogCopy.select()
+					eventCopyStatus.textContent = "Clipboard access is unavailable. The full log is selected below; press Ctrl+C (Command+C on Mac) to copy."
+				}
+			})
 			clearEvents.addEventListener("click", () => {
 				events.length = 0
 				midiState.clear()

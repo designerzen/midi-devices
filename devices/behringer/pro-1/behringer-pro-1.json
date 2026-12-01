@@ -1,0 +1,74 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "behringer-pro-1",
+	"name": "Behringer PRO-1",
+	"manufacturer": "Behringer",
+	"manufacturerUrl": "https://www.behringer.com/",
+	"productUrl": "https://behringer.com/en/products/0718-AAK",
+	"description": "Two-oscillator analog monosynth module with sequencer and CV patching.",
+	"portNames": [],
+	"ids": [
+		"behringer-pro-1"
+	],
+	"icon": "icon.svg",
+	"documentation": [
+		{
+			"title": "PRO-1 official product page: physical controls and connectivity",
+			"url": "https://behringer.com/en/products/0718-AAK"
+		}
+	],
+	"notice": "The official manufacturer manual could not be retrieved and read during sourcing, so controls is intentionally empty. No CC, note, NRPN or SysEx mappings are asserted. The panel inventory is partial and based on the official product page; detailed modulation routing switches and patchbay jack positions are omitted. Select the hardware MIDI channel using the four DIP switches. Panel positions are illustrative. Unbound keyboard keys have no assumed note range.",
+	"abilities": [
+		"Analog synthesis",
+		"Sequencer",
+		"MIDI connectivity"
+	],
+	"hardwareControls": [
+		"OSCILLATOR A",
+		"OSCILLATOR B",
+		"MIXER",
+		"FILTER",
+		"FILTER ENVELOPE",
+		"AMPLIFIER ENVELOPE",
+		"LFO",
+		"MODULATION SOURCES",
+		"GLIDE / PERFORMANCE",
+		"SEQUENCER / ARP"
+	],
+	"controls": [],
+	"modes": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "image",
+				"src": "panel.svg",
+				"alt": "Behringer PRO-1 schematic panel"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			},
+			{
+				"type": "section",
+				"label": "Documented MIDI controls",
+				"children": [
+					{
+						"type": "controls"
+					}
+				]
+			},
+			{
+				"type": "guide",
+				"label": "Hardware and MIDI documentation"
+			}
+		]
+	}
+}

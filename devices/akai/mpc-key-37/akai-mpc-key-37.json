@@ -1,0 +1,79 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "akai-mpc-key-37",
+	"name": "Akai MPC Key 37",
+	"manufacturer": "Akai Professional",
+	"manufacturerUrl": "https://www.akaipro.com/",
+	"productUrl": "https://www.akaipro.com/mpc-key-37/",
+	"description": "Standalone sampling and sequencing workstation with 16 velocity- and pressure-sensitive pads and a 37-key keyboard with aftertouch.",
+	"portNames": [],
+	"ids": [
+		"akai-mpc-key-37"
+	],
+	"icon": "icon.svg",
+	"documentation": [
+		{
+			"title": "MPC Standalone OS User Guide v3.10.1: MIDI Control Mode",
+			"url": "https://cdn.inmusicbrands.com/Software/MP3108CNOVOP/MPC%20Standalone%20OS%20-%20User%20Guide%20-%20v3.10.1.pdf#page=332"
+		},
+		{
+			"title": "MPC Standalone OS User Guide v3.10.1: hardware overview",
+			"url": "https://cdn.inmusicbrands.com/Software/MP3108CNOVOP/MPC%20Standalone%20OS%20-%20User%20Guide%20-%20v3.10.1.pdf#page=372"
+		}
+	],
+	"notice": "Based on OS v3.10.1. MIDI Control Mode assignments are saved with the project; no fixed pad, Q-Link or button mappings are asserted. Select the intended MIDI Output Port in MIDI Control Mode / Preferences > MIDI / Sync; in Controller Mode select the MPC in the host software. Original MPC Key 37 only, excludes G2. Wheels and keyboard routing are configurable. Panel positions are illustrative. Unbound keyboard keys have no assumed note range.",
+	"abilities": [
+		"Standalone sequencing",
+		"Sampling",
+		"Configurable MIDI Control Mode"
+	],
+	"hardwareControls": [
+		"PADS",
+		"PAD BANK",
+		"PAD FUNCTIONS",
+		"DISPLAY",
+		"Q-LINK",
+		"DATA",
+		"PERFORMANCE",
+		"MODES",
+		"TRANSPORT",
+		"KEYBOARD CONTROL",
+		"LEVELS"
+	],
+	"controls": [],
+	"modes": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "image",
+				"src": "panel.svg",
+				"alt": "Akai MPC Key 37 schematic panel"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			},
+			{
+				"type": "section",
+				"label": "Documented MIDI controls",
+				"children": [
+					{
+						"type": "controls"
+					}
+				]
+			},
+			{
+				"type": "guide",
+				"label": "Hardware and MIDI documentation"
+			}
+		]
+	}
+}

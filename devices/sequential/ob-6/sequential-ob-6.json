@@ -1,0 +1,319 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "sequential-ob-6",
+	"name": "Sequential OB-6",
+	"manufacturer": "Sequential",
+	"manufacturerUrl": "https://www.sequential.com/",
+	"productUrl": "https://sequential.com/product/ob-6/",
+	"description": "Six-voice VCO keyboard synthesizer with SEM-derived state-variable filters.",
+	"ids": [
+		"sequential-ob-6"
+	],
+	"portNames": [
+		"OB-6 Keyboard"
+	],
+	"icon": "icon.svg",
+	"documentation": [
+		{
+			"title": "OB-6 Operation Manual 1.1: front panel p. 1, USB notes p. 68, CC table p. 81",
+			"url": "https://www.sequential.com/wp-content/uploads/2019/03/OB-6-Operation-Manual-1.1.pdf"
+		}
+	],
+	"abilities": [
+		"DIN MIDI",
+		"USB MIDI",
+		"Documented CC parameter control"
+	],
+	"hardwareControls": [
+		"MODULATION: Aftertouch Amount, LFO Frequency, LFO Amount, LFO Wave, LFO Dest",
+		"CLOCK ARPEGGIATOR: Tap Tempo, Display, BPM, On, Mode, Range, Clock Divide",
+		"EFFECTS: On, A Select, B Select, Mix, Param 1, Param 2, Display",
+		"OUTPUT: Master Volume, Program Volume, Distortion",
+		"OSC 1: Freq, Shape, Pulse Width",
+		"OSC 2: Freq, Detune, Shape, Pulse Width, Low Freq, Keyboard",
+		"MIXER: VCO 1 Level, VCO 2 Level, Sub Octave Level, Noise",
+		"FILTER: Freq, Resonance, Mode, Key Amt, Band Pass",
+		"FILTER ENV: Amt, Vel, Attack, Decay, Sustain, Release",
+		"LOUDNESS ENV: Amt, Vel, Attack, Decay, Sustain, Release",
+		"X MOD: Filter Env, Osc 2, Freq 1, PW 1, Filter, Filter Mode",
+		"PERFORMANCE: Transpose, Hold, Portamento, Key Mode, Detune, Unison",
+		"PROGRAM: Bank, Tens, Display, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, Write, Globals, Manual",
+		"WHEELS: Pitch, Mod"
+	],
+	"notice": "Keyboard model. Set the global parameter transmit/send and receive options to CC to send and receive these mappings, enable MIDI Control where required, and match the MIDI channel and MIDI output port. This is the documented 7-bit CC subset; internal parameter scales can differ. Operation Manual version 1.1. Set Param Xmit and Param Rcv to CC. This is the 49-key model; desktop controls and port identity are not represented. Avoid duplicate DIN/USB input. Effects, modulation matrix, sequencer and NRPN-only functions are omitted. Panel layout is an original schematic; positions are illustrative. Keyboard drawings use virtual notes starting at MIDI note 48; adjust the octave to match your performance. Only the listed CC parameters are mapped; NRPN, SysEx and unverified assignments are omitted.",
+	"controls": [
+		{
+			"id": "clock-arpeggiator-bpm",
+			"label": "Clock Arpeggiator BPM",
+			"cc": 3,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "output-distortion",
+			"label": "Output Distortion",
+			"cc": 9,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "mixer-sub-octave-level",
+			"label": "Mixer Sub Octave Level",
+			"cc": 8,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-1-freq",
+			"label": "Osc 1 Freq",
+			"cc": 67,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-1-shape",
+			"label": "Osc 1 Shape",
+			"cc": 70,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-1-pulse-width",
+			"label": "Osc 1 Pulse Width",
+			"cc": 71,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-2-freq",
+			"label": "Osc 2 Freq",
+			"cc": 75,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-2-detune",
+			"label": "Osc 2 Detune",
+			"cc": 76,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-2-shape",
+			"label": "Osc 2 Shape",
+			"cc": 78,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-2-pulse-width",
+			"label": "Osc 2 Pulse Width",
+			"cc": 79,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "mixer-vco-1-level",
+			"label": "Mixer VCO 1 Level",
+			"cc": 69,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "mixer-vco-2-level",
+			"label": "Mixer VCO 2 Level",
+			"cc": 77,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-freq",
+			"label": "Filter Freq",
+			"cc": 102,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-resonance",
+			"label": "Filter Resonance",
+			"cc": 103,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-key-amt",
+			"label": "Filter Key Amt",
+			"cc": 104,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-mode",
+			"label": "Filter Mode",
+			"cc": 106,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-env-amt",
+			"label": "Filter Env Amt",
+			"cc": 47,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-env-attack",
+			"label": "Filter Env Attack",
+			"cc": 50,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-env-decay",
+			"label": "Filter Env Decay",
+			"cc": 51,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-env-sustain",
+			"label": "Filter Env Sustain",
+			"cc": 52,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-env-release",
+			"label": "Filter Env Release",
+			"cc": 53,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "loudness-env-amt",
+			"label": "Loudness Env Amt",
+			"cc": 40,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "loudness-env-attack",
+			"label": "Loudness Env Attack",
+			"cc": 43,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "loudness-env-decay",
+			"label": "Loudness Env Decay",
+			"cc": 44,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "loudness-env-sustain",
+			"label": "Loudness Env Sustain",
+			"cc": 45,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "loudness-env-release",
+			"label": "Loudness Env Release",
+			"cc": 46,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "performance-portamento",
+			"label": "Performance Portamento",
+			"cc": 5,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "modulation-wheel",
+			"label": "Modulation Wheel",
+			"cc": 1,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "midi-volume",
+			"label": "MIDI Volume",
+			"cc": 7,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		}
+	],
+	"modes": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "image",
+				"src": "panel.svg",
+				"alt": "Sequential OB-6 schematic panel"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			},
+			{
+				"type": "section",
+				"label": "Documented MIDI controls",
+				"children": [
+					{
+						"type": "grid",
+						"columns": 2,
+						"children": [
+							{
+								"type": "controls"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "guide",
+				"label": "Manufacturer documentation"
+			}
+		]
+	}
+}

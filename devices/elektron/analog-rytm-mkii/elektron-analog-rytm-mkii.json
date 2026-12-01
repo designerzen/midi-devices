@@ -1,0 +1,250 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "elektron-analog-rytm-mkii",
+	"name": "Elektron Analog Rytm MKII",
+	"manufacturer": "Elektron",
+	"manufacturerUrl": "https://www.elektron.se/",
+	"productUrl": "https://www.elektron.se/support-downloads/analog-rytm-mkii/",
+	"description": "Eight-voice analog drum machine with twelve tracks, sample layers and pressure-sensitive pads.",
+	"ids": [
+		"elektron-analog-rytm-mkii"
+	],
+	"portNames": [],
+	"icon": "icon.svg",
+	"documentation": [
+		{
+			"title": "Analog Rytm MKII User Manual, OS 1.74: panel pp. 10-12, MIDI configuration pp. 62-63, MIDI appendix pp. 85-88",
+			"url": "https://www.elektron.se/media/2026/10/Analog-Rytm-MKII-User-Manual_ENG_OS1.74_260930.pdf"
+		}
+	],
+	"abilities": [
+		"DIN MIDI",
+		"USB MIDI",
+		"Documented CC parameter control"
+	],
+	"hardwareControls": [
+		"MASTER: Main Volume, Quick Perf Amount, Track Level",
+		"DISPLAY: OLED",
+		"DATA ENTRY: A, B, C, D, E, F, G, H",
+		"MENU: Sampling, QPER, Fix, Tempo",
+		"NAVIGATION: YES, NO, Up, Down, Left, Right",
+		"PARAMETERS: TRIG, SRC, SMPL, FLTR, AMP, LFO",
+		"MODES: FUNC, MUTE, SCENE, PERF",
+		"TRANSPORT: Record, Play, Stop, Chain, Song",
+		"PATTERN: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, PAGE",
+		"PADS: CH 9, OH 10, CY 11, CB 12, BT 5, LT 6, MT 7, HT 8, BD 1, SD 2, RS 3, CP 4",
+		"EDIT: Retrig, Trig Mute, Track, Bank A-D, Bank E-H, Fill"
+	],
+	"notice": "Enable RECEIVE CC/NRPN in MIDI CONFIG > PORT CONFIG and choose INPUT FROM MIDI, USB or MIDI+USB as appropriate. Select the configured audio/synth track channel, or AUTO CHANNEL for the active track. To transmit panel edits set PARAM OUTPUT to CC and ENCODER DEST to INT+EXT. DATA ENTRY knobs change function with the selected parameter page; the CC list is a partial track-parameter implementation, not fixed assignments to those knobs. Based on OS 1.74. Select a configured drum track channel. Synthesis-machine assignments, pad notes, performance macros, FX-track messages and high-resolution LFO depth are omitted. Individual outputs belong to MKII hardware. Panel layout is an original schematic; positions are illustrative. Only the listed CC parameters are mapped; NRPN, SysEx and unverified assignments are omitted.",
+	"controls": [
+		{
+			"id": "track-level",
+			"label": "Track Level",
+			"cc": 95,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "sample-tune",
+			"label": "Sample Tune",
+			"cc": 24,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "sample-fine-tune",
+			"label": "Sample Fine Tune",
+			"cc": 25,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "sample-bit-reduction",
+			"label": "Sample Bit Reduction",
+			"cc": 26,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "sample-level",
+			"label": "Sample Level",
+			"cc": 31,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-attack",
+			"label": "Filter Attack",
+			"cc": 70,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-decay",
+			"label": "Filter Decay",
+			"cc": 71,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-sustain",
+			"label": "Filter Sustain",
+			"cc": 72,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-release",
+			"label": "Filter Release",
+			"cc": 73,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-frequency",
+			"label": "Filter Frequency",
+			"cc": 74,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-resonance",
+			"label": "Filter Resonance",
+			"cc": 75,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-envelope-depth",
+			"label": "Filter Envelope Depth",
+			"cc": 77,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-attack",
+			"label": "Amp Attack",
+			"cc": 78,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-hold",
+			"label": "Amp Hold",
+			"cc": 79,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-decay",
+			"label": "Amp Decay",
+			"cc": 80,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "overdrive",
+			"label": "Overdrive",
+			"cc": 81,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "delay-send",
+			"label": "Delay Send",
+			"cc": 82,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "reverb-send",
+			"label": "Reverb Send",
+			"cc": 83,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "pan",
+			"label": "Pan",
+			"cc": 10,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "volume",
+			"label": "Volume",
+			"cc": 7,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "lfo-speed",
+			"label": "LFO Speed",
+			"cc": 102,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		}
+	],
+	"modes": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "image",
+				"src": "panel.svg",
+				"alt": "Elektron Analog Rytm MKII schematic panel"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			},
+			{
+				"type": "section",
+				"label": "Documented MIDI controls",
+				"children": [
+					{
+						"type": "grid",
+						"columns": 2,
+						"children": [
+							{
+								"type": "controls"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "guide",
+				"label": "Manufacturer documentation"
+			}
+		]
+	}
+}

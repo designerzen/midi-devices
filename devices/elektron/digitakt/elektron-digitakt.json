@@ -1,0 +1,233 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "elektron-digitakt",
+	"name": "Elektron Digitakt (MKI)",
+	"manufacturer": "Elektron",
+	"manufacturerUrl": "https://www.elektron.se/",
+	"productUrl": "https://www.elektron.se/support-downloads/digitakt/",
+	"description": "Original eight-audio-track sampler and eight-track MIDI sequencer.",
+	"ids": [
+		"elektron-digitakt"
+	],
+	"portNames": [],
+	"icon": "icon.svg",
+	"documentation": [
+		{
+			"title": "Digitakt User Manual, OS 1.54: panel pp. 12-14, MIDI configuration, MIDI appendix pp. 89-92",
+			"url": "https://www.elektron.se/media/2026/10/Digitakt-User-Manual_ENG_OS1.54_260930.pdf"
+		}
+	],
+	"abilities": [
+		"DIN MIDI",
+		"USB MIDI",
+		"Documented CC parameter control"
+	],
+	"hardwareControls": [
+		"LEVEL: Main Volume, Level/Data",
+		"DISPLAY: OLED",
+		"DATA ENTRY: A, B, C, D, E, F, G, H",
+		"FUNCTIONS: FUNC, Song Mode, Settings, Sampling, Tempo",
+		"TRANSPORT: Record, Play, Stop",
+		"PARAMETERS: TRIG, SRC, FLTR, AMP, LFO",
+		"NAVIGATION: YES, NO, Up, Down, Left, Right",
+		"PATTERN: TRK, PTN, BANK",
+		"TRIG: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16",
+		"EDIT: PAGE"
+	],
+	"notice": "Enable RECEIVE CC/NRPN in MIDI CONFIG > PORT CONFIG and choose INPUT FROM MIDI, USB or MIDI+USB as appropriate. Select the configured audio/synth track channel, or AUTO CHANNEL for the active track. To transmit panel edits set PARAM OUTPUT to CC and ENCODER DEST to INT+EXT. DATA ENTRY knobs change function with the selected parameter page; the CC list is a partial track-parameter implementation, not fixed assignments to those knobs. Based on OS 1.54. Original Digitakt only; Digitakt II differs. Sample-machine-dependent controls and global FX parameters are omitted. Panel layout is an original schematic; positions are illustrative. Only the listed CC parameters are mapped; NRPN, SysEx and unverified assignments are omitted.",
+	"controls": [
+		{
+			"id": "track-level",
+			"label": "Track Level",
+			"cc": 95,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-frequency",
+			"label": "Filter Frequency",
+			"cc": 74,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-resonance",
+			"label": "Filter Resonance",
+			"cc": 75,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-envelope-depth",
+			"label": "Filter Envelope Depth",
+			"cc": 77,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-attack",
+			"label": "Filter Attack",
+			"cc": 70,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-decay",
+			"label": "Filter Decay",
+			"cc": 71,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-sustain",
+			"label": "Filter Sustain",
+			"cc": 72,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-release",
+			"label": "Filter Release",
+			"cc": 73,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-attack",
+			"label": "Amp Attack",
+			"cc": 78,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-hold",
+			"label": "Amp Hold",
+			"cc": 79,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-decay",
+			"label": "Amp Decay",
+			"cc": 80,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "overdrive",
+			"label": "Overdrive",
+			"cc": 81,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "delay-send",
+			"label": "Delay Send",
+			"cc": 82,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "reverb-send",
+			"label": "Reverb Send",
+			"cc": 83,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "pan",
+			"label": "Pan",
+			"cc": 10,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "volume",
+			"label": "Volume",
+			"cc": 7,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "sample-tune",
+			"label": "Sample Tune",
+			"cc": 16,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "sample-bit-reduction",
+			"label": "Sample Bit Reduction",
+			"cc": 18,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "sample-level",
+			"label": "Sample Level",
+			"cc": 23,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		}
+	],
+	"modes": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "image",
+				"src": "panel.svg",
+				"alt": "Elektron Digitakt (MKI) schematic panel"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			},
+			{
+				"type": "section",
+				"label": "Documented MIDI controls",
+				"children": [
+					{
+						"type": "grid",
+						"columns": 2,
+						"children": [
+							{
+								"type": "controls"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "guide",
+				"label": "Manufacturer documentation"
+			}
+		]
+	}
+}

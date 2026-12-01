@@ -1,0 +1,287 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "moog-subsequent-25",
+	"name": "Moog Subsequent 25",
+	"manufacturer": "Moog",
+	"manufacturerUrl": "https://www.moogmusic.com/",
+	"productUrl": "https://www.moogmusic.com/products/subsequent-25",
+	"description": "Two-note paraphonic analog synthesizer with 25 keys and MIDI panel control.",
+	"portNames": [],
+	"ids": [
+		"moog-subsequent-25"
+	],
+	"icon": "icon.svg",
+	"documentation": [
+		{
+			"title": "Subsequent 25 Owner manual: MIDI CC tables, printed pages 46-49",
+			"url": "https://cdn.inmusicbrands.com/Moog/Subsequent25/Subsequent_25_Manual_Web.pdf#page=45"
+		},
+		{
+			"title": "Subsequent 25 Owner manual: connections and MIDI setup",
+			"url": "https://cdn.inmusicbrands.com/Moog/Subsequent25/Subsequent_25_Manual_Web.pdf#page=8"
+		}
+	],
+	"notice": "Uses the published Subsequent 25 implementation. Default MIDI transmit/receive channel is 1. Continuous controls use 7-bit coarse MSB CCs; 14-bit LSB pairs and most hidden parameters are omitted. The MIDI-only strip contains hidden parameters without dedicated panel controls. For 7-bit transmit mode engage Shift, BANK 1 + BANK 4 and PATCH 2 + PATCH 4, then low C. Unbound physical controls have no inferred assignments. Panel positions are illustrative. Unbound keyboard keys have no assumed note range.",
+	"abilities": [
+		"Two-note paraphony",
+		"MIDI panel control",
+		"Preset memory"
+	],
+	"hardwareControls": [
+		"PRESETS",
+		"MODULATION",
+		"OSCILLATORS",
+		"MIXER",
+		"FILTER",
+		"ENVELOPES",
+		"GLOBAL PITCH",
+		"OUTPUT",
+		"WHEELS"
+	],
+	"controls": [
+		{
+			"id": "modulation",
+			"label": "Modulation",
+			"cc": 1,
+			"widget": "slider"
+		},
+		{
+			"id": "filter-mod-amount",
+			"label": "Filter mod amount",
+			"cc": 2,
+			"widget": "slider"
+		},
+		{
+			"id": "lfo-rate",
+			"label": "LFO rate",
+			"cc": 3,
+			"widget": "slider"
+		},
+		{
+			"id": "pitch-mod-amount",
+			"label": "Pitch mod amount",
+			"cc": 4,
+			"widget": "slider"
+		},
+		{
+			"id": "glide-rate",
+			"label": "Glide rate",
+			"cc": 5,
+			"widget": "slider"
+		},
+		{
+			"id": "master-volume",
+			"label": "Master volume",
+			"cc": 7,
+			"widget": "slider"
+		},
+		{
+			"id": "noise-level",
+			"label": "Noise level",
+			"cc": 8,
+			"widget": "slider"
+		},
+		{
+			"id": "vco-1-wave",
+			"label": "VCO 1 wave",
+			"cc": 9,
+			"widget": "slider"
+		},
+		{
+			"id": "vco-2-frequency",
+			"label": "VCO 2 frequency",
+			"cc": 12,
+			"widget": "slider"
+		},
+		{
+			"id": "vco-2-beat",
+			"label": "VCO 2 beat",
+			"cc": 13,
+			"widget": "slider"
+		},
+		{
+			"id": "vco-2-wave",
+			"label": "VCO 2 wave",
+			"cc": 14,
+			"widget": "slider"
+		},
+		{
+			"id": "vco-1-level",
+			"label": "VCO 1 level",
+			"cc": 15,
+			"widget": "slider"
+		},
+		{
+			"id": "vco-2-level",
+			"label": "VCO 2 level",
+			"cc": 16,
+			"widget": "slider"
+		},
+		{
+			"id": "vco-1-sub-level",
+			"label": "VCO 1 sub level",
+			"cc": 17,
+			"widget": "slider"
+		},
+		{
+			"id": "multidrive-amount",
+			"label": "MultiDrive amount",
+			"cc": 18,
+			"widget": "slider"
+		},
+		{
+			"id": "filter-cutoff",
+			"label": "Filter cutoff",
+			"cc": 19,
+			"widget": "slider"
+		},
+		{
+			"id": "wave-mod-amount",
+			"label": "Wave mod amount",
+			"cc": 20,
+			"widget": "slider"
+		},
+		{
+			"id": "filter-resonance",
+			"label": "Filter resonance",
+			"cc": 21,
+			"widget": "slider"
+		},
+		{
+			"id": "filter-eg-amount",
+			"label": "Filter EG amount",
+			"cc": 22,
+			"widget": "slider"
+		},
+		{
+			"id": "filter-eg-attack",
+			"label": "Filter EG attack",
+			"cc": 23,
+			"widget": "slider"
+		},
+		{
+			"id": "filter-eg-decay",
+			"label": "Filter EG decay",
+			"cc": 24,
+			"widget": "slider"
+		},
+		{
+			"id": "filter-eg-sustain",
+			"label": "Filter EG sustain",
+			"cc": 25,
+			"widget": "slider"
+		},
+		{
+			"id": "filter-eg-release",
+			"label": "Filter EG release",
+			"cc": 26,
+			"widget": "slider"
+		},
+		{
+			"id": "filter-kb-amount",
+			"label": "Filter KB amount",
+			"cc": 27,
+			"widget": "slider"
+		},
+		{
+			"id": "amp-eg-attack",
+			"label": "Amp EG attack",
+			"cc": 28,
+			"widget": "slider"
+		},
+		{
+			"id": "amp-eg-decay",
+			"label": "Amp EG decay",
+			"cc": 29,
+			"widget": "slider"
+		},
+		{
+			"id": "amp-eg-sustain",
+			"label": "Amp EG sustain",
+			"cc": 30,
+			"widget": "slider"
+		},
+		{
+			"id": "amp-eg-release",
+			"label": "Amp EG release",
+			"cc": 31,
+			"widget": "slider"
+		},
+		{
+			"id": "pitch-bend",
+			"label": "Pitch bend",
+			"message": {
+				"type": "pitchBend"
+			},
+			"min": 0,
+			"max": 16383,
+			"default": 8192,
+			"widget": "slider"
+		},
+		{
+			"id": "glide-enable",
+			"label": "Glide enable",
+			"cc": 65,
+			"widget": "toggle"
+		},
+		{
+			"id": "pitch-mod-osc-2-only",
+			"label": "Pitch mod osc 2 only",
+			"cc": 70,
+			"widget": "toggle"
+		},
+		{
+			"id": "vco-2-hard-sync",
+			"label": "VCO 2 hard sync",
+			"cc": 77,
+			"widget": "toggle"
+		},
+		{
+			"id": "release-on-off",
+			"label": "Release on-off",
+			"cc": 88,
+			"widget": "toggle"
+		},
+		{
+			"id": "duo-mode",
+			"label": "Duo mode",
+			"cc": 94,
+			"widget": "toggle"
+		}
+	],
+	"modes": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "image",
+				"src": "panel.svg",
+				"alt": "Moog Subsequent 25 schematic panel"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			},
+			{
+				"type": "section",
+				"label": "Documented MIDI controls",
+				"children": [
+					{
+						"type": "controls"
+					}
+				]
+			},
+			{
+				"type": "guide",
+				"label": "Hardware and MIDI documentation"
+			}
+		]
+	}
+}

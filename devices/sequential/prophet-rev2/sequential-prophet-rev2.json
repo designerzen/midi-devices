@@ -1,0 +1,391 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "sequential-prophet-rev2",
+	"name": "Sequential Prophet Rev2",
+	"manufacturer": "Sequential",
+	"manufacturerUrl": "https://www.sequential.com/",
+	"productUrl": "https://sequential.com/product/prophet-rev2/",
+	"description": "Eight- or sixteen-voice bi-timbral DCO keyboard synthesizer with modulation and sequencing.",
+	"ids": [
+		"sequential-prophet-rev2"
+	],
+	"portNames": [
+		"Prophet Rev2 Keyboard"
+	],
+	"icon": "icon.svg",
+	"documentation": [
+		{
+			"title": "Prophet Rev2 User Guide 1.2.2: front panel p. 1, globals, USB notes pp. 70-71, CC table p. 86",
+			"url": "https://www.sequential.com/wp-content/uploads/2019/05/Prophet-Rev2-Users-Guide-1.2.2.pdf"
+		}
+	],
+	"abilities": [
+		"DIN MIDI",
+		"USB MIDI",
+		"Documented CC parameter control"
+	],
+	"hardwareControls": [
+		"OSCILLATORS: Osc 1 Select, Osc 2 Select, Frequency, Fine Tune, Shape, Shape Mod, Glide, Sync",
+		"MIXER: Osc Mix, Sub Osc, Noise, Slop",
+		"PROGRAM: Param 1, Param 2, Display, Program, Write, Compare, Global",
+		"LAYER: Edit Layer B, Split A B, Stack A B",
+		"FILTER: Cutoff, Resonance, Audio Mod, Key Amount, 4 Pole",
+		"FILTER ENV: Amount, Velocity, Delay, Attack, Decay, Sustain, Release",
+		"MODULATION: Source, Destination, Amount, Slot 1, Slot 2, Slot 3, Slot 4, Slot 5, Slot 6, Slot 7, Slot 8",
+		"LFO: 1, 2, 3, 4, Frequency, Amount, Shape, Destination, Clock Sync, Key Sync",
+		"ENVELOPE 3: Amount, Velocity, Delay, Attack, Decay, Sustain, Release, Destination",
+		"AMPLIFIER ENV: Amount, Velocity, Delay, Attack, Decay, Sustain, Release",
+		"EFFECTS: On, Select, Mix, Param 1, Param 2, Clock Sync",
+		"MASTER: Master Volume, Fine Tune, Transpose Down, Transpose Up, Hold, Unison",
+		"SEQUENCER ARPEGGIATOR: BPM, Clock Divide, Arp On, Arp Mode, Arp Range, Arp Repeats, Tap Tempo, Seq Type, Record, Play",
+		"WHEELS: Pitch, Mod"
+	],
+	"notice": "Keyboard model. Set the global parameter transmit/send and receive options to CC to send and receive these mappings, enable MIDI Control where required, and match the MIDI channel and MIDI output port. This is the documented 7-bit CC subset; internal parameter scales can differ. User Guide version 1.2.2. Covers the shared 61-key panel of the 8- and 16-voice editions. Set MIDI Param Send and MIDI Param Receive to CC. Multi Mode separates layer A and B on the base MIDI channel and the next channel; match that setting to the layer you intend to edit. Shared oscillator controls select oscillator 1 or 2; their two documented CC mappings are exposed separately. Avoid duplicate DIN/USB input. Panel layout is an original schematic; positions are illustrative. Keyboard drawings use virtual notes starting at MIDI note 48; adjust the octave to match your performance. Only the listed CC parameters are mapped; NRPN, SysEx and unverified assignments are omitted.",
+	"controls": [
+		{
+			"id": "osc-1-frequency",
+			"label": "Osc 1 Frequency",
+			"cc": 20,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-1-fine-tune",
+			"label": "Osc 1 Fine Tune",
+			"cc": 21,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-1-shape-mod",
+			"label": "Osc 1 Shape Mod",
+			"cc": 30,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-2-frequency",
+			"label": "Osc 2 Frequency",
+			"cc": 24,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-2-fine-tune",
+			"label": "Osc 2 Fine Tune",
+			"cc": 25,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-2-shape-mod",
+			"label": "Osc 2 Shape Mod",
+			"cc": 31,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "mixer-osc-mix",
+			"label": "Mixer Osc Mix",
+			"cc": 28,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "mixer-sub-osc",
+			"label": "Mixer Sub Osc",
+			"cc": 8,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "mixer-noise",
+			"label": "Mixer Noise",
+			"cc": 29,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "mixer-slop",
+			"label": "Mixer Slop",
+			"cc": 9,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-cutoff",
+			"label": "Filter Cutoff",
+			"cc": 102,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-resonance",
+			"label": "Filter Resonance",
+			"cc": 103,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-audio-mod",
+			"label": "Filter Audio Mod",
+			"cc": 105,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-key-amount",
+			"label": "Filter Key Amount",
+			"cc": 104,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-env-amount",
+			"label": "Filter Env Amount",
+			"cc": 106,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-env-velocity",
+			"label": "Filter Env Velocity",
+			"cc": 107,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-env-delay",
+			"label": "Filter Env Delay",
+			"cc": 108,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-env-attack",
+			"label": "Filter Env Attack",
+			"cc": 109,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-env-decay",
+			"label": "Filter Env Decay",
+			"cc": 110,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-env-sustain",
+			"label": "Filter Env Sustain",
+			"cc": 111,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-env-release",
+			"label": "Filter Env Release",
+			"cc": 112,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amplifier-env-amount",
+			"label": "Amplifier Env Amount",
+			"cc": 115,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amplifier-env-velocity",
+			"label": "Amplifier Env Velocity",
+			"cc": 116,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amplifier-env-delay",
+			"label": "Amplifier Env Delay",
+			"cc": 117,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amplifier-env-attack",
+			"label": "Amplifier Env Attack",
+			"cc": 118,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amplifier-env-decay",
+			"label": "Amplifier Env Decay",
+			"cc": 119,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amplifier-env-sustain",
+			"label": "Amplifier Env Sustain",
+			"cc": 75,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amplifier-env-release",
+			"label": "Amplifier Env Release",
+			"cc": 76,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "envelope-3-amount",
+			"label": "Envelope 3 Amount",
+			"cc": 86,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "envelope-3-attack",
+			"label": "Envelope 3 Attack",
+			"cc": 89,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "envelope-3-decay",
+			"label": "Envelope 3 Decay",
+			"cc": 90,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "envelope-3-sustain",
+			"label": "Envelope 3 Sustain",
+			"cc": 77,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "envelope-3-release",
+			"label": "Envelope 3 Release",
+			"cc": 78,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "effects-mix",
+			"label": "Effects Mix",
+			"cc": 17,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "effects-param-1",
+			"label": "Effects Param 1",
+			"cc": 12,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "effects-param-2",
+			"label": "Effects Param 2",
+			"cc": 13,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "master-master-volume",
+			"label": "Master Master Volume",
+			"cc": 7,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "modulation-wheel",
+			"label": "Modulation Wheel",
+			"cc": 1,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		}
+	],
+	"modes": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "image",
+				"src": "panel.svg",
+				"alt": "Sequential Prophet Rev2 schematic panel"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			},
+			{
+				"type": "section",
+				"label": "Documented MIDI controls",
+				"children": [
+					{
+						"type": "grid",
+						"columns": 2,
+						"children": [
+							{
+								"type": "controls"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "guide",
+				"label": "Manufacturer documentation"
+			}
+		]
+	}
+}

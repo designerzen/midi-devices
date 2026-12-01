@@ -1,0 +1,314 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "sequential-prophet-5",
+	"name": "Sequential Prophet-5 (Rev 4)",
+	"manufacturer": "Sequential",
+	"manufacturerUrl": "https://www.sequential.com/",
+	"productUrl": "https://sequential.com/product/prophet-5/",
+	"description": "Five-voice analog keyboard synthesizer with selectable vintage filter revisions.",
+	"ids": [
+		"sequential-prophet-5"
+	],
+	"portNames": [
+		"Prophet-5",
+		"Prophet-5/10"
+	],
+	"icon": "icon.svg",
+	"documentation": [
+		{
+			"title": "Prophet-5 MIDI Implementation 1.4: CC mapping pp. 4-5",
+			"url": "https://www.sequential.com/wp-content/uploads/2021/03/Prophet-5-MIDI-Implementation-1.4.pdf#page=4"
+		},
+		{
+			"title": "Prophet-5 User Guide 1.3: panel, rear connections and USB pp. 1-4",
+			"url": "https://sequential.com/wp-content/uploads/2021/02/Prophet-5-Users-Guide-1.3.pdf"
+		}
+	],
+	"abilities": [
+		"DIN MIDI",
+		"USB MIDI",
+		"Documented CC parameter control"
+	],
+	"hardwareControls": [
+		"POLY MOD: Filter Env Amount, Osc B Amount, Freq A, Pulse Width, Filter",
+		"LFO: Frequency, Initial Amount, Saw, Triangle, Square",
+		"WHEEL MOD: Source Mix, Freq A, Freq B, PW A, PW B, Filter",
+		"OSC A: Frequency, Saw, Square, Pulse Width, Sync",
+		"OSC B: Frequency, Fine Tune, Saw, Triangle, Square, Pulse Width, Lo Freq, Keyboard",
+		"MIXER: Osc A, Osc B, Noise",
+		"FILTER: Cutoff, Resonance, Envelope Amount, Keyboard, Rev, Velocity",
+		"FILTER ENVELOPE: Attack, Decay, Sustain, Release",
+		"AMPLIFIER ENVELOPE: Attack, Decay, Sustain, Release",
+		"MASTER: Volume, Release, Tune, Unison, Vintage, Master Tune, Velocity",
+		"PROGRAM: Group, Bank, Display, 1, 2, 3, 4, 5, 6, 7, 8, Preset, Record, Global",
+		"WHEELS: Pitch, Mod"
+	],
+	"notice": "Keyboard model. Set the global parameter transmit/send and receive options to CC to send and receive these mappings, enable MIDI Control where required, and match the MIDI channel and MIDI output port. This is the documented 7-bit CC subset; internal parameter scales can differ. Rev 4 reissue only; not a vintage Prophet-5. Sources: User Guide 1.3 (February 2021) and MIDI Implementation 1.4 (March 2021). CC ranges of 0-120 are preserved as documented. The Mac USB name Prophet-5/10 is shared with Prophet-10; select the profile manually if needed. Avoid duplicate DIN/USB input. Panel layout is an original schematic; positions are illustrative. Keyboard drawings use virtual notes starting at MIDI note 48; adjust the octave to match your performance. Only the listed CC parameters are mapped; NRPN, SysEx and unverified assignments are omitted.",
+	"controls": [
+		{
+			"id": "osc-a-frequency",
+			"label": "Osc A Frequency",
+			"cc": 3,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "osc-a-pulse-width",
+			"label": "Osc A Pulse Width",
+			"cc": 21,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "osc-b-frequency",
+			"label": "Osc B Frequency",
+			"cc": 9,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "osc-b-fine-tune",
+			"label": "Osc B Fine Tune",
+			"cc": 14,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-b-pulse-width",
+			"label": "Osc B Pulse Width",
+			"cc": 22,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "mixer-osc-a",
+			"label": "Mixer Osc A",
+			"cc": 27,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "mixer-osc-b",
+			"label": "Mixer Osc B",
+			"cc": 28,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "mixer-noise",
+			"label": "Mixer Noise",
+			"cc": 29,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "filter-cutoff",
+			"label": "Filter Cutoff",
+			"cc": 73,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "filter-resonance",
+			"label": "Filter Resonance",
+			"cc": 31,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "filter-envelope-amount",
+			"label": "Filter Envelope Amount",
+			"cc": 89,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "filter-envelope-attack",
+			"label": "Filter Envelope Attack",
+			"cc": 103,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "filter-envelope-decay",
+			"label": "Filter Envelope Decay",
+			"cc": 105,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "filter-envelope-sustain",
+			"label": "Filter Envelope Sustain",
+			"cc": 107,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "filter-envelope-release",
+			"label": "Filter Envelope Release",
+			"cc": 109,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "amplifier-envelope-attack",
+			"label": "Amplifier Envelope Attack",
+			"cc": 104,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "amplifier-envelope-decay",
+			"label": "Amplifier Envelope Decay",
+			"cc": 106,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "amplifier-envelope-sustain",
+			"label": "Amplifier Envelope Sustain",
+			"cc": 108,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "amplifier-envelope-release",
+			"label": "Amplifier Envelope Release",
+			"cc": 110,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "lfo-frequency",
+			"label": "LFO Frequency",
+			"cc": 46,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "lfo-initial-amount",
+			"label": "LFO Initial Amount",
+			"cc": 47,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "wheel-mod-source-mix",
+			"label": "Wheel Mod Source Mix",
+			"cc": 53,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "poly-mod-filter-env-amount",
+			"label": "Poly Mod Filter Env Amount",
+			"cc": 59,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "poly-mod-osc-b-amount",
+			"label": "Poly Mod Osc B Amount",
+			"cc": 60,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "master-volume",
+			"label": "Master Volume",
+			"cc": 7,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "master-vintage",
+			"label": "Master Vintage",
+			"cc": 85,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "modulation-wheel",
+			"label": "Modulation Wheel",
+			"cc": 1,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "glide-rate",
+			"label": "Glide Rate",
+			"cc": 26,
+			"widget": "slider",
+			"min": 0,
+			"max": 120
+		}
+	],
+	"modes": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "image",
+				"src": "panel.svg",
+				"alt": "Sequential Prophet-5 (Rev 4) schematic panel"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			},
+			{
+				"type": "section",
+				"label": "Documented MIDI controls",
+				"children": [
+					{
+						"type": "grid",
+						"columns": 2,
+						"children": [
+							{
+								"type": "controls"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "guide",
+				"label": "Manufacturer documentation"
+			}
+		]
+	}
+}

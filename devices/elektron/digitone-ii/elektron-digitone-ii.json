@@ -1,0 +1,257 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "elektron-digitone-ii",
+	"name": "Elektron Digitone II",
+	"manufacturer": "Elektron",
+	"manufacturerUrl": "https://www.elektron.se/",
+	"productUrl": "https://www.elektron.se/support-downloads/digitone-ii/",
+	"description": "Sixteen-voice digital synthesizer with sixteen tracks and multiple synthesis machines.",
+	"ids": [
+		"elektron-digitone-ii"
+	],
+	"portNames": [],
+	"icon": "icon.svg",
+	"documentation": [
+		{
+			"title": "Digitone II User Manual, OS 1.12: panel pp. 12-14, MIDI configuration, MIDI appendix pp. 112-117",
+			"url": "https://www.elektron.se/media/2026/11/Digitone-2-User-Manual_ENG_OS1.12_261125.pdf"
+		}
+	],
+	"abilities": [
+		"DIN MIDI",
+		"USB MIDI",
+		"Documented CC parameter control"
+	],
+	"hardwareControls": [
+		"LEVEL: Main Volume, Level/Data",
+		"DISPLAY: OLED",
+		"DATA ENTRY: A, B, C, D, E, F, G, H",
+		"FUNCTIONS: FUNC, Preset/Kit, Settings, Voice Setup, Tempo",
+		"TRANSPORT: Record, Play, Stop",
+		"PARAMETERS: TRIG, SYN, FLTR, AMP, FX, MOD",
+		"NAVIGATION: YES, NO, Up, Down, Left, Right",
+		"PATTERN: Keyboard, TRK, PTN, SONG",
+		"TRIG: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16",
+		"EDIT: PAGE, Arpeggiator, Transpose Up, Transpose Down, Note Edit"
+	],
+	"notice": "Enable RECEIVE CC/NRPN in MIDI CONFIG > PORT CONFIG and choose INPUT FROM MIDI, USB or MIDI+USB as appropriate. Select the configured audio/synth track channel, or AUTO CHANNEL for the active track. To transmit panel edits set PARAM OUTPUT to CC and ENCODER DEST to INT+EXT. DATA ENTRY knobs change function with the selected parameter page; the CC list is a partial track-parameter implementation, not fixed assignments to those knobs. Based on OS 1.12. Machine-dependent synthesis and filter controls are omitted. The manual lists CC 86 for both amp decay and sustain; sustain is deliberately omitted pending clarification. Send-effect and mixer parameters use separate channel contexts and are omitted. Panel layout is an original schematic; positions are illustrative. Only the listed CC parameters are mapped; NRPN, SysEx and unverified assignments are omitted.",
+	"controls": [
+		{
+			"id": "filter-frequency",
+			"label": "Filter Frequency",
+			"cc": 16,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-envelope-depth",
+			"label": "Filter Envelope Depth",
+			"cc": 24,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-attack",
+			"label": "Filter Attack",
+			"cc": 20,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-decay",
+			"label": "Filter Decay",
+			"cc": 21,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-sustain",
+			"label": "Filter Sustain",
+			"cc": 22,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-release",
+			"label": "Filter Release",
+			"cc": 23,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-envelope-delay",
+			"label": "Filter Envelope Delay",
+			"cc": 19,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-key-tracking",
+			"label": "Filter Key Tracking",
+			"cc": 26,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-base",
+			"label": "Filter Base",
+			"cc": 27,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-width",
+			"label": "Filter Width",
+			"cc": 28,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-attack",
+			"label": "Amp Attack",
+			"cc": 84,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-hold",
+			"label": "Amp Hold",
+			"cc": 85,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-decay",
+			"label": "Amp Decay",
+			"cc": 86,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-release",
+			"label": "Amp Release",
+			"cc": 88,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "pan",
+			"label": "Pan",
+			"cc": 89,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "volume",
+			"label": "Volume",
+			"cc": 90,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "bit-reduction",
+			"label": "Bit Reduction",
+			"cc": 78,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "overdrive",
+			"label": "Overdrive",
+			"cc": 81,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "sample-rate-reduction",
+			"label": "Sample Rate Reduction",
+			"cc": 79,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "delay-send",
+			"label": "Delay Send",
+			"cc": 30,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "reverb-send",
+			"label": "Reverb Send",
+			"cc": 31,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "chorus-send",
+			"label": "Chorus Send",
+			"cc": 29,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		}
+	],
+	"modes": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "image",
+				"src": "panel.svg",
+				"alt": "Elektron Digitone II schematic panel"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			},
+			{
+				"type": "section",
+				"label": "Documented MIDI controls",
+				"children": [
+					{
+						"type": "grid",
+						"columns": 2,
+						"children": [
+							{
+								"type": "controls"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "guide",
+				"label": "Manufacturer documentation"
+			}
+		]
+	}
+}

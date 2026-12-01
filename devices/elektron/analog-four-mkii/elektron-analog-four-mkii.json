@@ -1,0 +1,243 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "elektron-analog-four-mkii",
+	"name": "Elektron Analog Four MKII",
+	"manufacturer": "Elektron",
+	"manufacturerUrl": "https://www.elektron.se/",
+	"productUrl": "https://www.elektron.se/support-downloads/analog-four-mkii/",
+	"description": "Four-voice analog desktop synthesizer with CV sequencing and individual voice outputs.",
+	"ids": [
+		"elektron-analog-four-mkii"
+	],
+	"portNames": [],
+	"icon": "icon.svg",
+	"documentation": [
+		{
+			"title": "Analog Four MKII User Manual, OS 1.56: panel pp. 12-14, MIDI configuration, MIDI appendix pp. 101-104",
+			"url": "https://www.elektron.se/media/2026/10/Analog-Four-MKII-User-Manual_ENG_OS1.56_260930.pdf"
+		}
+	],
+	"abilities": [
+		"DIN MIDI",
+		"USB MIDI",
+		"Documented CC parameter control"
+	],
+	"hardwareControls": [
+		"MASTER: Main Volume, Quick Perf Amount, Track Level",
+		"DISPLAY: OLED",
+		"DATA ENTRY: A, B, C, D, E, F, G, H, I, J",
+		"MENU: Settings, QPER, Tempo",
+		"NAVIGATION: YES, NO, Up, Down, Left, Right",
+		"PARAMETERS: ARP, NOTE, OSC1, OSC2, FILTERS, AMP, ENV, LFO",
+		"MODES: FUNC, PERF, SONG",
+		"TRANSPORT: Record, Play, Stop, Chain, Song",
+		"PATTERN: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, PAGE",
+		"TRACK: T1, T2, T3, T4, FX, CV",
+		"KEYBOARD: C, C sharp, D, D sharp, E, F, F sharp, G, G sharp, A, A sharp, B, C upper",
+		"EDIT: Bank A, Bank B, Bank C, Bank D, Bank E, Bank F, Bank G, Bank H, Oct Down, Oct Up, Transpose, Fill"
+	],
+	"notice": "Enable RECEIVE CC/NRPN in MIDI CONFIG > PORT CONFIG and choose INPUT FROM MIDI, USB or MIDI+USB as appropriate. Select the configured audio/synth track channel, or AUTO CHANNEL for the active track. To transmit panel edits set PARAM OUTPUT to CC and ENCODER DEST to INT+EXT. DATA ENTRY knobs change function with the selected parameter page; the CC list is a partial track-parameter implementation, not fixed assignments to those knobs. Based on OS 1.56. Select a synth track channel. High-resolution pitch/cutoff CC pairs, performance macros, FX/CV-track NRPNs and keyboard note assignments are omitted. CV sockets are analog signals. This layout is for MKII hardware. Panel layout is an original schematic; positions are illustrative. Only the listed CC parameters are mapped; NRPN, SysEx and unverified assignments are omitted.",
+	"controls": [
+		{
+			"id": "track-level",
+			"label": "Track Level",
+			"cc": 95,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-1-level",
+			"label": "Osc 1 Level",
+			"cc": 69,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-1-pulse-width",
+			"label": "Osc 1 Pulse Width",
+			"cc": 72,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-2-level",
+			"label": "Osc 2 Level",
+			"cc": 78,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "osc-2-pulse-width",
+			"label": "Osc 2 Pulse Width",
+			"cc": 81,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "noise-level",
+			"label": "Noise Level",
+			"cc": 77,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-1-resonance",
+			"label": "Filter 1 Resonance",
+			"cc": 89,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-overdrive",
+			"label": "Filter Overdrive",
+			"cc": 86,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-1-envelope-amount",
+			"label": "Filter 1 Envelope Amount",
+			"cc": 102,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-2-resonance",
+			"label": "Filter 2 Resonance",
+			"cc": 90,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "filter-2-envelope-amount",
+			"label": "Filter 2 Envelope Amount",
+			"cc": 103,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-attack",
+			"label": "Amp Attack",
+			"cc": 104,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-decay",
+			"label": "Amp Decay",
+			"cc": 105,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-sustain",
+			"label": "Amp Sustain",
+			"cc": 106,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "amp-release",
+			"label": "Amp Release",
+			"cc": 107,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "chorus-send",
+			"label": "Chorus Send",
+			"cc": 91,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "delay-send",
+			"label": "Delay Send",
+			"cc": 92,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "reverb-send",
+			"label": "Reverb Send",
+			"cc": 93,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "pan",
+			"label": "Pan",
+			"cc": 10,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		},
+		{
+			"id": "volume",
+			"label": "Volume",
+			"cc": 7,
+			"widget": "slider",
+			"min": 0,
+			"max": 127
+		}
+	],
+	"modes": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "image",
+				"src": "panel.svg",
+				"alt": "Elektron Analog Four MKII schematic panel"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			},
+			{
+				"type": "section",
+				"label": "Documented MIDI controls",
+				"children": [
+					{
+						"type": "grid",
+						"columns": 2,
+						"children": [
+							{
+								"type": "controls"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "guide",
+				"label": "Manufacturer documentation"
+			}
+		]
+	}
+}

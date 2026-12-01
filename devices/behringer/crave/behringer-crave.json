@@ -1,0 +1,103 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "behringer-crave",
+	"name": "Behringer CRAVE",
+	"manufacturer": "Behringer",
+	"manufacturerUrl": "https://www.behringer.com/",
+	"productUrl": "https://www.behringer.com/en/products/0718-AAJ",
+	"description": "Semi-modular analog synthesizer with sequencer and configurable MIDI-to-CV output.",
+	"portNames": [],
+	"ids": [
+		"behringer-crave"
+	],
+	"icon": "icon.svg",
+	"documentation": [
+		{
+			"title": "CRAVE Quick Start Guide V4.0: controls and connections",
+			"url": "https://cdn-media.empowertribe.com/c909b084422e4efd95cf769b47573d5c/QSG_BE_0718-AAJ_CRAVE_WW.pdf#page=10"
+		},
+		{
+			"title": "CRAVE Quick Start Guide V4.0: ASSIGN output modes, printed page 61",
+			"url": "https://cdn-media.empowertribe.com/c909b084422e4efd95cf769b47573d5c/QSG_BE_0718-AAJ_CRAVE_WW.pdf#page=32"
+		}
+	],
+	"notice": "Guide V4.0. Set the MIDI channel using the rear DIP switches. CC 1, 2, 4 and 7 affect only the ASSIGN output when its mode is respectively 13, 14, 15 or 16; only one source is active at a time. Configure ASSIGN in Parameter Selection Mode page 2 and patch it to the intended CV input. Analog panel knobs have no asserted MIDI mappings. SysEx is omitted. Panel positions are illustrative. Unbound keyboard keys have no assumed note range.",
+	"abilities": [
+		"Analog synthesis",
+		"Sequencer",
+		"MIDI connectivity"
+	],
+	"hardwareControls": [
+		"VCO",
+		"VCF",
+		"VCA",
+		"ENVELOPE",
+		"MODULATION / UTILITY",
+		"SEQUENCER",
+		"KEYBOARD / STEPS",
+		"MIDI",
+		"PATCH INPUTS",
+		"PATCH OUTPUTS"
+	],
+	"controls": [
+		{
+			"id": "assign-output-via-cc-1",
+			"label": "ASSIGN output via CC 1",
+			"cc": 1,
+			"widget": "slider"
+		},
+		{
+			"id": "assign-output-via-cc-2",
+			"label": "ASSIGN output via CC 2",
+			"cc": 2,
+			"widget": "slider"
+		},
+		{
+			"id": "assign-output-via-cc-4",
+			"label": "ASSIGN output via CC 4",
+			"cc": 4,
+			"widget": "slider"
+		},
+		{
+			"id": "assign-output-via-cc-7",
+			"label": "ASSIGN output via CC 7",
+			"cc": 7,
+			"widget": "slider"
+		}
+	],
+	"modes": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "image",
+				"src": "panel.svg",
+				"alt": "Behringer CRAVE schematic panel"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			},
+			{
+				"type": "section",
+				"label": "Documented MIDI controls",
+				"children": [
+					{
+						"type": "controls"
+					}
+				]
+			},
+			{
+				"type": "guide",
+				"label": "Hardware and MIDI documentation"
+			}
+		]
+	}
+}
