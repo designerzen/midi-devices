@@ -17,9 +17,6 @@ test("guided button capture holds chord notes and advances automatically on fina
 	assert.equal(session.receive([0xf8]).handled, false)
 	assert.equal(session.receive([0xfe]).handled, false)
 	assert.equal(session.count, 0)
-	// Release left over from another control is ignored.
-	assert.equal(session.receive([0x82, 48, 0]).advanced, false)
-	assert.equal(session.candidates.size, 0)
 	assert.equal(session.receive([0x92, 48, 90], "2026-12-01T12:00:00.001Z").advanced, false)
 	assert.equal(session.receive([0x92, 52, 100]).advanced, false)
 	assert.equal(session.isHolding, true)
@@ -34,12 +31,22 @@ test("guided button capture holds chord notes and advances automatically on fina
 	assert.deepEqual(finalRelease.result.candidates.map(item => item.message), [{ type: "note", channel: 3, number: 48 }, { type: "note", channel: 3, number: 52 }])
 	assert.equal(finalRelease.result.candidates[0].min, 0)
 	assert.equal(finalRelease.result.candidates[0].max, 90)
-	assert.deepEqual(finalRelease.result.samples[1], { time: "2026-12-01T12:00:00.001Z", bytes: [0x92, 48, 90] })
+	assert.deepEqual(finalRelease.result.samples[0], { time: "2026-12-01T12:00:00.001Z", bytes: [0x92, 48, 90] })
 	assert.equal(session.current.id, "strum-key-2")
 	assert.equal(session.candidates.size, 0)
+	// Duplicate stray release from the just-completed step is ignored.
+	assert.equal(session.receive([0x82, 52, 0]).advanced, false)
+	assert.equal(session.index, 1)
 	assert.equal(session.advance([]), undefined)
 	assert.equal(session.index, 1)
 	assert.equal(session.advance([], true).status, "skipped")
+	// Velocity-0 / Note-Off-only buttons (e.g. Arcana Strum Ch 11 Note 2 vel 0) map and advance cleanly.
+	const velZero = session.receive([0x8a, 2, 0])
+	assert.equal(velZero.advanced, true)
+	assert.deepEqual(velZero.result.candidates[0].message, { type: "note", channel: 11, number: 2 })
+	// Immediate duplicate Note Off for the same note does not skip the next step.
+	assert.equal(session.receive([0x8a, 2, 0]).advanced, false)
+	assert.equal(session.index, 3)
 })
 
 test("CC buttons advance on release, program change buttons advance immediately, and continuous controls wait for Next", () => {

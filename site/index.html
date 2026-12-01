@@ -113,30 +113,28 @@
 			#catalog, #connected-devices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1rem; align-items: start; }
 			#connected-devices { grid-template-columns: 1fr; }
 			.live-controls { margin-top: 1rem; }
-			.control-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin-bottom: 1rem; }
-			.control-toolbar label { display: grid; gap: 0.35rem; font-size: 0.9rem; flex: 1 1 160px; }
-			.control-toolbar button { font-size: 0.9rem; }
-			.device-learning { margin-bottom: 1rem; }
-			.learning-idle { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
-			.learning-idle > label { display: grid; gap: 0.35rem; max-width: 24rem; font-size: 0.9rem; }
-			.learning-idle .control-toolbar { margin-bottom: 0; }
-			.learning-summary { margin: 0; color: var(--muted); font-size: 0.9rem; }
-			.learning-notes { margin-top: 0.25rem; padding-top: 0.65rem; }
-			.learning-notes summary { font-size: 0.88rem; color: var(--muted); font-weight: 400; }
-			.learning-context { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
-			.learning-context label { display: grid; gap: 0.35rem; align-content: start; font-size: 0.88rem; color: var(--muted); }
-			.learning-banner { background: var(--surface-raised); border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.85rem 1rem; margin-top: 0.75rem; display: grid; gap: 0.6rem; }
+			.control-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-bottom: 0.85rem; }
+			.control-toolbar label { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; color: var(--muted); }
+			.control-toolbar select { width: auto; padding: 0.48rem 0.65rem; font-size: 0.88rem; }
+			.control-toolbar button { font-size: 0.88rem; padding: 0.5rem 0.9rem; }
+			.learning-banner { background: var(--surface-raised); border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.85rem 1rem; margin-bottom: 0.85rem; display: grid; gap: 0.6rem; }
 			.learning-banner-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
 			.learning-step-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 			.learning-step-badge { font-size: 0.8rem; font-weight: 700; color: var(--bg); background: var(--accent); border-radius: 999px; padding: 0.15rem 0.55rem; }
 			.learning-step-title h3 { margin: 0; font-size: 1.05rem; color: var(--text); }
-			.learning-step-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-			.learning-step-actions button { font-size: 0.85rem; padding: 0.45rem 0.8rem; }
+			.learning-step-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+			.learning-step-actions button { font-size: 0.85rem; padding: 0.42rem 0.8rem; }
+			.learning-source { width: auto; padding: 0.4rem 0.6rem; font-size: 0.85rem; }
 			.learning-progress { height: 4px; background: var(--border); border-radius: 999px; overflow: hidden; }
 			.learning-progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s ease; }
 			.learning-feedback { margin: 0; font-size: 0.9rem; color: var(--accent-strong); }
-			.live-controls > p { color: var(--muted); font-size: 0.9rem; }
-			.live-controls .control-status { color: var(--accent-strong); min-height: 1.6em; }
+			.learning-export { margin-top: 0.75rem; padding-top: 0.75rem; }
+			.learning-export summary { font-size: 0.9rem; }
+			.learning-export .control-toolbar { margin-top: 0.75rem; }
+			.learning-context { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.75rem; margin-top: 0.5rem; }
+			.learning-context label { display: grid; gap: 0.35rem; align-content: start; font-size: 0.88rem; color: var(--muted); }
+			.live-controls > p { color: var(--muted); font-size: 0.88rem; margin: 0.6rem 0 0; }
+			.live-controls .control-status { color: var(--accent-strong); min-height: 1.5em; }
 			article { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; min-width: 0; }
 			article.is-connected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 			.device-heading { display: flex; align-items: center; gap: 0.9rem; }

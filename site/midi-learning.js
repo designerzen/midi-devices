@@ -84,6 +84,7 @@ export class MidiLearningSession {
 		this.index = 0
 		this.active = false
 		this.results = []
+		this.lastCompletedKeys = new Set()
 		this.resetCapture()
 	}
 	get current() { return this.steps[this.index] }
@@ -100,6 +101,7 @@ export class MidiLearningSession {
 	start(index = 0) {
 		this.index = Math.max(0, Math.min(index, Math.max(0, this.steps.length - 1)))
 		this.results = []
+		this.lastCompletedKeys = new Set()
 		this.active = this.steps.length > 0
 		this.resetCapture()
 	}
@@ -107,11 +109,12 @@ export class MidiLearningSession {
 		if (index < 0 || index >= this.steps.length) return false
 		this.index = index
 		this.active = true
+		this.lastCompletedKeys = new Set()
 		this.resetCapture()
 		return true
 	}
 	back() { return this.goTo(this.index - 1) }
-	stop() { this.active = false; this.resetCapture() }
+	stop() { this.active = false; this.lastCompletedKeys = new Set(); this.resetCapture() }
 	recordCandidate(message, value) {
 		const key = messageKey(message)
 		let candidate = this.candidates.get(key)
@@ -142,13 +145,20 @@ export class MidiLearningSession {
 		if (decoded.type === "note") {
 			const noteId = `${decoded.channel}:${decoded.number}`
 			if (decoded.value === 0) {
-				// Ignore stray releases left over from a previous step.
-				if (!this.candidates.has(key)) return { handled: true, advanced: false }
+				// Ignore duplicate/stray release from the control that just completed.
+				if (!this.candidates.has(key) && this.lastCompletedKeys.has(key)) return { handled: true, advanced: false }
+				if (!this.candidates.has(key)) {
+					// Some controllers (such as Arcana Strum keys) emit a velocity-0 Note / Note Off on press.
+					this.recordCandidate(message, 0)
+					if (this.isButton && !this.isHolding) return { handled: true, advanced: true, result: this.commit() }
+					return { handled: true, advanced: false }
+				}
 				this.recordCandidate(message, 0)
 				this.activeNotes.delete(noteId)
 				if (!this.isHolding && this.candidates.size > 0) return { handled: true, advanced: true, result: this.commit() }
 				return { handled: true, advanced: false }
 			}
+			this.lastCompletedKeys.clear()
 			this.recordCandidate(message, decoded.value)
 			this.activeNotes.add(noteId)
 			return { handled: true, advanced: false }
@@ -163,23 +173,27 @@ export class MidiLearningSession {
 						if (!this.isHolding && this.candidates.size > 0) return { handled: true, advanced: true, result: this.commit() }
 						return { handled: true, advanced: false }
 					}
-					if (!this.candidates.has(key)) return { handled: true, advanced: false }
+					if (!this.candidates.has(key) && this.lastCompletedKeys.has(key)) return { handled: true, advanced: false }
 					this.recordCandidate(message, 0)
 					return { handled: true, advanced: false }
 				}
+				this.lastCompletedKeys.clear()
 				this.recordCandidate(message, decoded.value)
 				this.activeCCs.add(ccId)
 				return { handled: true, advanced: false }
 			}
+			this.lastCompletedKeys.clear()
 			this.recordCandidate(message, decoded.value)
 			return { handled: true, advanced: false }
 		}
 		if (decoded.type === "programChange") {
+			this.lastCompletedKeys.clear()
 			this.recordCandidate(message, decoded.value)
 			// Program change has no release event in MIDI; advance immediately for button controls.
 			if (this.isButton && !this.isHolding) return { handled: true, advanced: true, result: this.commit() }
 			return { handled: true, advanced: false }
 		}
+		this.lastCompletedKeys.clear()
 		this.recordCandidate(message, decoded.value)
 		return { handled: true, advanced: false }
 	}
@@ -201,6 +215,7 @@ export class MidiLearningSession {
 		const existing = this.results.findIndex(item => item.id === result.id)
 		if (existing >= 0) this.results[existing] = result
 		else this.results.push(result)
+		this.lastCompletedKeys = skipped ? new Set() : new Set(selected)
 		this.index++
 		this.active = this.index < this.steps.length
 		this.resetCapture()
