@@ -1,12 +1,14 @@
 import { MidiSurface, surfaceBindings, decodeMessage } from "./midi-surface.js?v=__BUILD_COMMIT__"
-import { MidiLearningSession, learnedMessage, learnedProfile, learningRecord, learningStorageKey, messageKey, messageLabel, restoreLearning } from "./midi-learning.js?v=__BUILD_COMMIT__"
+import { MidiLearningSession, learnedMessage, learnedProfile, learningRecord, learningStorageKey, messageLabel, restoreLearning } from "./midi-learning.js?v=__BUILD_COMMIT__"
+import { describeMidiMessage } from "./midi-connections.js?v=__BUILD_COMMIT__"
 
 const SVG = "http://www.w3.org/2000/svg"
 const drawings = new Map()
 const editable = new Set(["key", "pad", "button", "round-button", "knob", "fader", "switch", "switch3", "wheel", "joystick", "xy", "touch", "strip", "horizontal-strip", "lightpad"])
-const make = (tag, text) => {
+const make = (tag, text, className) => {
 	const node = document.createElement(tag)
 	if (text !== undefined) node.textContent = text
+	if (className) node.className = className
 	return node
 }
 
@@ -18,19 +20,10 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 	const context = { mode: "", firmware: "", notes: "", mappingBehavior: "unknown" }
 	let observations = restoreLearning(storage, storageKey, profile, learned, context)
 	const session = new MidiLearningSession(profile)
-	const container = make("section")
-	container.className = "live-controls"
+	const container = make("section", undefined, "live-controls")
 	container.setAttribute("aria-label", `${profile.name} live controls`)
-	const toolbar = make("div")
-	toolbar.className = "control-toolbar"
-	const channel = make("select")
-	for (let n = 1; n <= 16; n++) {
-		const option = make("option", `Channel ${n}`)
-		option.value = n
-		channel.append(option)
-	}
-	const channelLabel = make("label", "MIDI channel ")
-	channelLabel.append(channel)
+
+	const toolbar = make("div", undefined, "control-toolbar")
 	const outputs = ports.filter(entry => entry.direction === "Output").map(entry => entry.port)
 	const output = make("select")
 	for (const port of outputs) {
@@ -42,35 +35,70 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 	output.disabled = !outputs.length
 	const outputLabel = make("label", "Send to ")
 	outputLabel.append(output)
+
+	const channel = make("select")
+	for (let n = 1; n <= 16; n++) {
+		const option = make("option", `Channel ${n}`)
+		option.value = n
+		channel.append(option)
+	}
+	const channelLabel = make("label", "MIDI channel ")
+	channelLabel.append(channel)
+
+	const inputs = ports.filter(entry => entry.direction === "Input").map(entry => entry.port)
 	const learn = make("button", "Learn mapping")
 	learn.type = "button"
-	learn.disabled = !ports.some(entry => entry.direction === "Input")
+	learn.disabled = !inputs.length
 	learn.setAttribute("aria-pressed", "false")
-	const stop = make("button", "Release notes")
+
+	const stop = make("button", "Release notes", "secondary")
 	stop.type = "button"
-	const hint = make("p", "Use the highlighted controls: drag knobs/sliders; press keys or pads. Tab and arrow keys also work. Hardware feedback requires a matching MIDI input and channel. Unmapped controls can be assigned with Learn mapping.")
-	const status = make("p", "Loading interactive SVG…")
-	status.className = "control-status"
-	status.setAttribute("role", "status")
-	const host = make("div")
-	host.className = "svg-control-host"
-	const root = host.attachShadow({ mode: "open" })
+
 	toolbar.append(outputLabel, channelLabel, learn, stop)
-	const wizard = make("details")
-	wizard.className = "device-learning"
-	wizard.append(make("summary", "Learn this device"), make("p", "Work through each control in order. Press and release buttons, or move continuous controls through their range. Use only the named control, then review the detected messages and choose Save and next. Repeat the action to check it is consistent. Skip controls that send no MIDI. Nothing captured here is sent back to the device."))
+
+	// Guided device learner
+	const wizard = make("details", undefined, "device-learning")
+	wizard.append(make("summary", "Learn this device"))
+
+	const idlePanel = make("div", undefined, "learning-idle")
 	const source = make("select")
-	const inputs = ports.filter(entry => entry.direction === "Input").map(entry => entry.port)
 	for (const port of inputs) {
 		const option = make("option", port.name || port.id)
 		option.value = port.id
 		source.append(option)
 	}
-	const sourceLabel = make("label", "Learn from ")
+	const sourceLabel = make("label", "MIDI input ")
 	sourceLabel.append(source)
-	const setupFields = make("div")
-	setupFields.className = "learning-context"
-	for (const [field, labelText] of [["mode", "Device mode / preset (optional)"], ["firmware", "Firmware (optional)"], ["notes", "Setup notes (optional)"]]) {
+	sourceLabel.hidden = inputs.length <= 1
+
+	const idleActions = make("div", undefined, "control-toolbar")
+	const startLearning = make("button", "Start guided learning")
+	startLearning.type = "button"
+	startLearning.disabled = true
+	startLearning.dataset.action = "start-learning"
+
+	const clearSaved = make("button", "Clear saved", "secondary")
+	clearSaved.type = "button"
+	clearSaved.dataset.action = "clear-learning"
+	clearSaved.hidden = learned.size === 0
+
+	const downloadProfile = make("button", "Download profile", "secondary")
+	downloadProfile.type = "button"
+	downloadProfile.dataset.action = "export-profile"
+
+	const downloadCapture = make("button", "Download observations", "secondary")
+	downloadCapture.type = "button"
+	downloadCapture.dataset.action = "export-observations"
+
+	idleActions.append(startLearning, clearSaved, downloadProfile, downloadCapture)
+
+	const saveStatus = make("p", learned.size ? `${learned.size} saved ${learned.size === 1 ? "mapping" : "mappings"} active.` : "Step through each control on the diagram. Press and release buttons to advance automatically.", "learning-summary")
+	saveStatus.setAttribute("role", "status")
+
+	const notesDetails = make("details", undefined, "learning-notes")
+	notesDetails.append(make("summary", "Device notes & mode (optional)"))
+	const setupFields = make("div", undefined, "learning-context")
+	for (const [field, labelText] of [["mode", "Device mode / preset"], ["firmware", "Firmware"], ["notes", "Setup notes"]]) {
 		const label = make("label", labelText), input = make("input")
 		input.type = "text"; input.maxLength = 2000; input.value = context[field]
 		input.addEventListener("change", () => { context[field] = input.value; persist() })
@@ -84,42 +112,54 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 	behavior.value = context.mappingBehavior
 	behavior.addEventListener("change", () => { context.mappingBehavior = behavior.value; persist() })
 	behaviorLabel.append(behavior); setupFields.append(behaviorLabel)
-	const startLearning = make("button", "Start guided learning")
-	startLearning.type = "button"
-	startLearning.disabled = true
-	startLearning.dataset.action = "start-learning"
+	notesDetails.append(setupFields)
+
+	idlePanel.append(sourceLabel, idleActions, saveStatus, notesDetails)
+
+	const activePanel = make("div", undefined, "learning-banner")
+	activePanel.hidden = true
+	const bannerTop = make("div", undefined, "learning-banner-top")
+	const stepTitle = make("div", undefined, "learning-step-title")
+	const stepBadge = make("span", "", "learning-step-badge")
 	const stepHeading = make("h3", "")
-	stepHeading.setAttribute("role", "status")
-	const captureStatus = make("p", "")
-	const candidates = make("div")
-	candidates.className = "learning-candidates"
-	const candidateRows = new Map()
-	const nextStep = make("button", "Save and next")
+	stepTitle.append(stepBadge, stepHeading)
+
+	const stepActions = make("div", undefined, "learning-step-actions")
+	const backStep = make("button", "Back", "secondary")
+	backStep.dataset.action = "back-learning"
+	const nextStep = make("button", "Next")
 	nextStep.dataset.action = "next-learning"
-	const retryStep = make("button", "Retry control")
-	retryStep.dataset.action = "retry-learning"
-	const skipStep = make("button", "Skip control")
+	const skipStep = make("button", "Skip", "secondary")
 	skipStep.dataset.action = "skip-learning"
-	const cancelLearning = make("button", "Stop learning")
+	const cancelLearning = make("button", "Stop", "secondary")
 	cancelLearning.dataset.action = "stop-learning"
-	const stepActions = make("div")
-	stepActions.className = "control-toolbar"
-	for (const button of [nextStep, retryStep, skipStep, cancelLearning]) { button.type = "button"; stepActions.append(button) }
-	stepActions.hidden = true
-	const saveStatus = make("p", learned.size ? `${learned.size} saved mappings restored for this input.` : "")
-	saveStatus.setAttribute("role", "status")
-	const exports = make("div")
-	exports.className = "control-toolbar"
-	const downloadProfile = make("button", "Download learned profile")
-	downloadProfile.dataset.action = "export-profile"
-	const downloadCapture = make("button", "Download observations")
-	downloadCapture.dataset.action = "export-observations"
-	for (const button of [downloadProfile, downloadCapture]) { button.type = "button"; exports.append(button) }
-	wizard.append(sourceLabel, setupFields, startLearning, stepHeading, captureStatus, candidates, stepActions, saveStatus, exports)
+	for (const button of [backStep, nextStep, skipStep, cancelLearning]) { button.type = "button"; stepActions.append(button) }
+
+	bannerTop.append(stepTitle, stepActions)
+	const progressTrack = make("div", undefined, "learning-progress")
+	progressTrack.setAttribute("aria-hidden", "true")
+	const progressFill = make("span")
+	progressTrack.append(progressFill)
+
+	const captureStatus = make("p", "", "learning-feedback")
+	captureStatus.setAttribute("role", "status")
+	captureStatus.setAttribute("aria-live", "polite")
+
+	activePanel.append(bannerTop, progressTrack, captureStatus)
+	wizard.append(idlePanel, activePanel)
+
+	const host = make("div", undefined, "svg-control-host")
+	const root = host.attachShadow({ mode: "open" })
+	const hint = make("p", "Click or drag highlighted controls on the diagram, or play your hardware to see live feedback.")
+	const status = make("p", "Loading interactive SVG…", "control-status")
+	status.setAttribute("role", "status")
+
 	container.append(toolbar, wizard, host, hint, status)
-	let disposed = false, loaded = false, learning = false, pending, bindings = [], nodes = new Map()
+
+	let disposed = false, loaded = false, learning = false, pending, bindings = [], nodes = new Map(), lastOutcome = ""
 	const earlyMessages = new Map()
 	const timers = new Map()
+
 	const engine = new MidiSurface({ bindings, output: outputs[0], sysexEnabled,
 		error: error => { status.textContent = `MIDI send failed: ${error.message}` },
 		changed: (binding, value, source) => {
@@ -139,13 +179,28 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 			status.textContent = `${source === "received" ? "Received" : "Sent"}: ${binding.label} · ${label}`
 		}
 	})
-	const reset = () => { engine.releaseAll(); engine.values.clear(); engine.receivedNotes.clear(); for (const node of nodes.values()) { node.dataset.active = "false"; node.classList.remove("activity"); node.removeAttribute("aria-valuenow"); node.setAttribute("aria-pressed", "false"); node.querySelector(".live-value").textContent = "" } }
+
+	const reset = () => {
+		engine.releaseAll(); engine.values.clear(); engine.receivedNotes.clear()
+		for (const node of nodes.values()) {
+			node.dataset.active = "false"
+			node.classList.remove("activity")
+			node.removeAttribute("aria-valuenow")
+			node.setAttribute("aria-pressed", "false")
+			node.querySelector(".live-value").textContent = ""
+		}
+	}
+
 	const persist = () => {
+		clearSaved.hidden = learned.size === 0
 		try {
 			storage.setItem(storageKey, JSON.stringify(learningRecord(profile, learned, observations, context)))
-			saveStatus.textContent = `Saved ${learned.size} mappings in this browser for this MIDI input. Export the profile to share or contribute it.`
-		} catch { saveStatus.textContent = "Browser storage is unavailable. Mappings work for this session; download the learned profile and observations to keep them." }
+			return true
+		} catch {
+			return false
+		}
 	}
+
 	const applyMapping = (id, mapping) => {
 		learned.set(id, mapping)
 		const binding = bindings.find(item => item.id === id)
@@ -153,59 +208,104 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 			engine.receivedNotes.delete(id)
 			Object.assign(binding, surfaceBindings(profile, learned).find(item => item.id === id))
 			binding.configure()
-			engine.update(binding, 0, "received")
+			if (!session.active) engine.update(binding, 0, "received")
 		}
 	}
-	const clearCandidates = () => { candidateRows.clear(); candidates.replaceChildren() }
+
+	const recordResult = (result, skipped) => {
+		if (!skipped) applyMapping(result.id, result.candidates.map(candidate => candidate.message))
+		observations = [...observations.filter(item => item.id !== result.id), { ...result, capturedAt: new Date().toISOString(), input: { id: source.value, name: inputs.find(port => port.id === source.value)?.name } }]
+		const saved = persist()
+		if (skipped) lastOutcome = `Skipped ${result.label}.`
+		else lastOutcome = `Saved ${result.label} (${result.candidates.map(c => messageLabel(c.message)).join(", ")}).${saved ? "" : " (Browser storage unavailable.)"}`
+	}
+
 	const renderCapture = () => {
-		for (const [key, candidate] of session.candidates) {
-			let row = candidateRows.get(key)
-			if (!row) {
-				const label = make("label"), checkbox = make("input"), text = make("span")
-				checkbox.type = "checkbox"; checkbox.checked = true
-				checkbox.addEventListener("change", () => { nextStep.disabled = ![...candidateRows.values()].some(row => row.checkbox.checked) })
-				label.append(checkbox, text); candidates.append(label)
-				row = { checkbox, text }; candidateRows.set(key, row)
-			}
-			const shared = bindings.filter(binding => binding.id !== session.current?.id && binding.messages.some(message => messageKey(message) === key)).map(binding => binding.label)
-			row.text.textContent = `${messageLabel(candidate.message)} · values ${candidate.min}–${candidate.max} · ${candidate.count} messages${shared.length ? ` · also mapped to ${shared.join(", ")}; check before saving` : ""}`
+		if (!session.active || !session.current) return
+		const currentNode = nodes.get(session.current.id)
+		if (currentNode) currentNode.toggleAttribute("data-holding", session.isHolding)
+		const detected = [...session.candidates.values()].map(candidate => messageLabel(candidate.message))
+		const showNext = !session.isButton || (detected.length > 0 && !session.isHolding)
+		nextStep.hidden = !showNext
+		nextStep.disabled = detected.length === 0
+		if (session.isHolding && detected.length) {
+			captureStatus.textContent = `Holding ${detected.join(", ")} — release to advance.`
+		} else if (detected.length) {
+			captureStatus.textContent = `Detected ${detected.join(", ")} — click Next to save.`
+		} else if (session.lastRaw) {
+			captureStatus.textContent = `Received ${describeMidiMessage(session.lastRaw)} (not mappable) — try again or Skip.`
+		} else {
+			const prompt = session.isButton ? "Press and release the highlighted control on your device." : "Move the highlighted control, then click Next."
+			captureStatus.textContent = lastOutcome ? `${lastOutcome} ${prompt}` : prompt
 		}
-		captureStatus.textContent = session.count ? `${session.count} messages observed. Uncheck unrelated messages. Release the control before continuing.${session.count > 512 ? " The observations export retains the first 512 samples for this step." : ""}${!session.candidates.size ? " No supported mapping detected; retry or skip. Raw messages will be included in observations." : ""}` : "Waiting for you to press and release, or move, the named hardware control."
-		nextStep.disabled = ![...candidateRows.values()].some(row => row.checkbox.checked)
 	}
+
 	const renderWizard = () => {
-		for (const [id, node] of nodes) node.toggleAttribute("data-learning-target", session.active && id === session.current.id)
-		stepActions.hidden = !session.active
-		startLearning.hidden = session.active
+		host.toggleAttribute("data-guided", session.active)
+		for (const [id, node] of nodes) {
+			const isTarget = session.active && id === session.current?.id
+			node.toggleAttribute("data-learning-target", isTarget)
+			node.toggleAttribute("data-holding", isTarget && session.isHolding)
+			node.dataset.learned = String(learned.has(id))
+		}
+		activePanel.hidden = !session.active
+		idlePanel.hidden = session.active
 		learn.disabled = !inputs.length || session.active
 		channel.disabled = source.disabled = session.active
 		output.disabled = !outputs.length || session.active
-		if (session.active) {
-			stepHeading.textContent = `Control ${session.index + 1} of ${session.steps.length}: ${session.current.label}`
-			stepHeading.tabIndex = -1
-			stepHeading.focus()
+		clearSaved.hidden = learned.size === 0
+		if (session.active && session.current) {
+			const verb = session.isButton ? "Press" : "Move"
+			stepBadge.textContent = `${session.index + 1} / ${session.steps.length}`
+			stepHeading.textContent = `${verb} ${session.current.label}`
+			progressFill.style.width = `${(session.index / session.steps.length) * 100}%`
+			backStep.disabled = session.index === 0
 			renderCapture()
+		} else if (session.results.length) {
+			const mapped = session.results.filter(item => item.status === "mapped").length
+			const skipped = session.results.filter(item => item.status === "skipped").length
+			const completed = session.index === session.steps.length && session.steps.length > 0
+			saveStatus.textContent = completed
+				? `Learning complete: ${mapped} mapped${skipped ? `, ${skipped} skipped` : ""}. Play your hardware to verify the diagram.`
+				: `Learning stopped: ${mapped} mapped${skipped ? `, ${skipped} skipped` : ""}. Saved mappings remain active.`
 		} else {
-			stepHeading.textContent = session.index === session.steps.length && session.steps.length ? `Learning complete: ${session.results.filter(item => item.status === "mapped").length} mapped, ${session.results.filter(item => item.status === "skipped").length} skipped.` : "Learning stopped. Confirmed mappings are kept."
-			captureStatus.textContent = "Use the hardware to check the GUI feedback. Download observations to retain the raw evidence and the learned profile to contribute mappings."
+			saveStatus.textContent = learned.size
+				? `${learned.size} saved ${learned.size === 1 ? "mapping" : "mappings"} active.`
+				: "Step through each control on the diagram. Press and release buttons to advance automatically."
 		}
 	}
+
 	startLearning.addEventListener("click", () => {
-		learningState(false); reset(); clearCandidates(); session.start(); renderWizard()
+		learningState(false); reset(); lastOutcome = ""; session.start(); renderWizard()
 		startLearning.textContent = "Restart guided learning"
 	})
+
 	const advance = skipped => {
-		const keys = [...candidateRows].filter(([, row]) => row.checkbox.checked).map(([key]) => key)
-		const result = session.advance(keys, skipped)
+		const result = session.advance([...session.candidates.keys()], skipped)
 		if (!result) return
-		if (!skipped) applyMapping(result.id, result.candidates.map(candidate => candidate.message))
-		observations = [...observations.filter(item => item.id !== result.id), { ...result, capturedAt: new Date().toISOString(), input: { id: source.value, name: inputs.find(port => port.id === source.value)?.name } }]
-		persist(); clearCandidates(); renderWizard()
+		recordResult(result, skipped)
+		renderWizard()
 	}
+
 	nextStep.addEventListener("click", () => advance(false))
 	skipStep.addEventListener("click", () => advance(true))
-	retryStep.addEventListener("click", () => { session.resetCapture(); clearCandidates(); renderCapture() })
-	cancelLearning.addEventListener("click", () => { session.active = false; clearCandidates(); renderWizard() })
+	backStep.addEventListener("click", () => { lastOutcome = ""; if (session.back()) renderWizard() })
+	cancelLearning.addEventListener("click", () => { session.stop(); renderWizard() })
+
+	clearSaved.addEventListener("click", () => {
+		learned.clear()
+		observations = []
+		try { storage?.removeItem(storageKey) } catch { /* Ignore storage errors. */ }
+		const fresh = surfaceBindings(profile, learned)
+		for (const binding of bindings) {
+			const next = fresh.find(item => item.id === binding.id)
+			if (next) { Object.assign(binding, next); binding.configure() }
+		}
+		reset()
+		lastOutcome = ""
+		renderWizard()
+	})
+
 	const download = (data, filename) => {
 		const blob = new Blob([JSON.stringify(data, null, "\t") + "\n"], { type: "application/json" })
 		const url = URL.createObjectURL(blob), anchor = make("a")
@@ -215,8 +315,10 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 	}
 	downloadProfile.addEventListener("click", () => download(learnedProfile(profile, learned, context), `${profile.id}.json`))
 	downloadCapture.addEventListener("click", () => download({ ...learningRecord(profile, learned, observations, context), inProgress: session.active ? { id: session.current.id, samples: session.samples, received: session.count } : null }, `${profile.id}-observations.json`))
+
 	channel.addEventListener("change", () => { reset(); engine.channel = Number(channel.value); status.textContent = `Listening on channel ${channel.value}; explicitly mapped channels are preserved.` })
 	output.addEventListener("change", () => { reset(); engine.output = outputs.find(port => port.id === output.value) })
+
 	const learningState = enabled => {
 		learning = enabled; pending = undefined
 		learn.setAttribute("aria-pressed", String(enabled))
@@ -239,9 +341,9 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 				if (!response.ok) throw new Error("The SVG could not be loaded.")
 				return response.text()
 			}).catch(error => { drawings.delete(url); throw error }))
-			const source = await drawings.get(url)
+			const sourceText = await drawings.get(url)
 			if (disposed) return
-			const parsed = new DOMParser().parseFromString(source, "image/svg+xml")
+			const parsed = new DOMParser().parseFromString(sourceText, "image/svg+xml")
 			if (parsed.querySelector("parsererror") || parsed.documentElement.localName !== "svg") throw new Error("Invalid SVG drawing.")
 			const svg = document.importNode(parsed.documentElement, true)
 			// Registry artwork is passive: never activate scripts, embedded HTML or links.
@@ -255,14 +357,20 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 				:host { display:block; overflow:auto; border-radius:8px; background:white; color:black; }
 				svg { display:block; width:100%; min-width:620px; height:auto; }
 				[data-live] { cursor:pointer; touch-action:none; outline:none; }
-				[data-live] .live-hit { fill:#007c80 !important; fill-opacity:.08 !important; stroke:#007c80 !important; stroke-opacity:.45 !important; stroke-width:2px !important; vector-effect:non-scaling-stroke; }
+				[data-live] .live-hit { fill:#007c80 !important; fill-opacity:.08 !important; stroke:#007c80 !important; stroke-opacity:.45 !important; stroke-width:2px !important; vector-effect:non-scaling-stroke; transition:fill-opacity .12s, stroke-opacity .12s; }
 				[data-live]:hover .live-hit, [data-live]:focus-visible .live-hit { stroke-opacity:1 !important; stroke-width:3px !important; fill-opacity:.2 !important; }
 				[data-live][aria-disabled=true] { cursor:default; }
 				[data-live][aria-disabled=true] .live-hit { fill-opacity:0 !important; stroke-opacity:0 !important; }
 				:host([data-learning]) [data-live] .live-hit { stroke:#805300 !important; stroke-opacity:.8 !important; stroke-dasharray:4 3; }
+				:host([data-guided]) [data-live] { cursor:pointer; }
+				:host([data-guided]) [data-live] .live-hit { fill:#64748b !important; fill-opacity:.04 !important; stroke:#64748b !important; stroke-opacity:.28 !important; stroke-width:1.5px !important; }
+				:host([data-guided]) [data-live][data-learned=true] .live-hit { fill:#16a34a !important; fill-opacity:.22 !important; stroke:#15803d !important; stroke-opacity:.75 !important; stroke-width:2px !important; }
 				[data-live][data-active=true] .live-hit { fill-opacity:.55 !important; stroke-opacity:1 !important; }
 				[data-live].activity .live-hit { fill:#f0a000 !important; fill-opacity:.4 !important; stroke:#a65b00 !important; stroke-opacity:1 !important; }
-				[data-live][data-learning-target] .live-hit { fill:#f0a000 !important; fill-opacity:.25 !important; stroke:#805300 !important; stroke-opacity:1 !important; stroke-width:4px !important; stroke-dasharray:6 3; }
+				@keyframes target-pulse { 0%, 100% { fill-opacity:.32; stroke-width:4px; } 50% { fill-opacity:.62; stroke-width:6px; } }
+				[data-live][data-learning-target] .live-hit { fill:#f59e0b !important; fill-opacity:.42 !important; stroke:#b45309 !important; stroke-opacity:1 !important; stroke-width:4.5px !important; animation:target-pulse 1.2s ease-in-out infinite; }
+				[data-live][data-learning-target][data-holding] .live-hit { fill:#16a34a !important; fill-opacity:.6 !important; stroke:#15803d !important; stroke-width:5px !important; animation:none; }
+				@media (prefers-reduced-motion: reduce) { [data-live][data-learning-target] .live-hit { animation:none; } }
 				.live-value { font: bold 12px system-ui; fill:#004b4e; stroke:white; stroke-width:3px; paint-order:stroke; pointer-events:none; }
 			`)
 			root.append(style, svg)
@@ -284,6 +392,7 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 				node.removeAttribute("aria-hidden")
 				node.setAttribute("data-live", binding.id)
 				node.setAttribute("tabindex", "0")
+				node.dataset.learned = String(learned.has(binding.id))
 				const rect = node.querySelector("rect")
 				rect?.classList.add("live-hit")
 				const value = document.createElementNS(SVG, "text")
@@ -301,7 +410,11 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 				configure()
 				let drag
 				const chooseLearn = () => {
-					if (session.active) return true
+					if (session.active) {
+						const index = session.steps.findIndex(step => step.id === binding.id)
+						if (index >= 0) { lastOutcome = ""; session.goTo(index); renderWizard() }
+						return true
+					}
 					if (!learning) return false
 					pending = binding
 					status.textContent = `Learning ${binding.label}: press or move it on your hardware.`
@@ -323,7 +436,7 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 				const end = event => { if (drag?.id === event.pointerId) { engine.release(binding.id); drag = undefined } }
 				for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) node.addEventListener(name, end)
 				node.addEventListener("keydown", event => {
-					if (event.key === "Escape") { learningState(false); if (session.active) { session.active = false; clearCandidates(); renderWizard() }; release(); return }
+					if (event.key === "Escape") { learningState(false); if (session.active) { session.stop(); renderWizard() }; release(); return }
 					if ([" ", "Enter"].includes(event.key)) {
 						event.preventDefault()
 						if (!event.repeat && !chooseLearn() && binding.button) engine.press(binding)
@@ -349,6 +462,7 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 			earlyMessages.clear()
 		} catch (error) { if (!disposed) status.textContent = `Interactive controls unavailable: ${error.message}` }
 	})()
+
 	return {
 		element: container, ready,
 		receive(data, sourcePort) {
@@ -362,8 +476,17 @@ export function createSvgControls({ profile, url, ports, sysexEnabled, learned =
 				}
 				return
 			}
-			if (session.active && (!sourcePort || sourcePort.id === source.value)) {
-				if (session.receive(data)) renderCapture()
+			if (session.active) {
+				if (!sourcePort || sourcePort.id === source.value) {
+					const outcome = session.receive(data)
+					if (outcome.advanced && outcome.result) {
+						recordResult(outcome.result, false)
+						renderWizard()
+					} else if (outcome.handled) {
+						renderCapture()
+					}
+				}
+				return
 			}
 			if (learning && pending) {
 				const decoded = decodeMessage(data)

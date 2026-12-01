@@ -6,28 +6,35 @@ import { MidiSurface, surfaceBindings } from "../site/midi-surface.js"
 import { createSchemaValidator } from "./schemas.js"
 
 const arcana = JSON.parse(readFileSync(new URL("../devices/arcana/strum/arcana-strum.json", import.meta.url)))
+const volca = JSON.parse(readFileSync(new URL("../devices/korg/volca-bass/korg-volca-bass.json", import.meta.url)))
 const ports = [{ direction: "Input", port: { id: "arcana-usb", name: "ArcanaStrum", manufacturer: "Arcana" } }]
 
-test("guided capture keeps chord notes, channels, releases and raw evidence until explicit confirmation", () => {
+test("guided button capture holds chord notes and advances automatically on final release", () => {
 	const session = new MidiLearningSession(arcana)
 	session.start()
 	assert.equal(session.steps.length, 14)
 	assert.equal(session.current.id, "strum-key-1")
-	session.receive([0xf8]); session.receive([0xfe])
+	assert.equal(session.receive([0xf8]).handled, false)
+	assert.equal(session.receive([0xfe]).handled, false)
 	assert.equal(session.count, 0)
-	session.receive([0x82, 48, 0]) // Release left over from another control.
+	// Release left over from another control is ignored.
+	assert.equal(session.receive([0x82, 48, 0]).advanced, false)
 	assert.equal(session.candidates.size, 0)
-	session.receive([0x92, 48, 90], "2026-12-01T12:00:00.001Z")
-	session.receive([0x92, 52, 100])
-	session.receive([0x82, 48, 0]); session.receive([0x92, 52, 0])
+	assert.equal(session.receive([0x92, 48, 90], "2026-12-01T12:00:00.001Z").advanced, false)
+	assert.equal(session.receive([0x92, 52, 100]).advanced, false)
+	assert.equal(session.isHolding, true)
+	// First note releases while second note is still held: must not advance yet.
+	assert.equal(session.receive([0x82, 48, 0]).advanced, false)
 	assert.equal(session.index, 0)
-	assert.equal(session.candidates.size, 2)
-	const result = session.advance([...session.candidates.keys()])
-	assert.equal(result.id, "strum-key-1")
-	assert.deepEqual(result.candidates.map(item => item.message), [{ type: "note", channel: 3, number: 48 }, { type: "note", channel: 3, number: 52 }])
-	assert.equal(result.candidates[0].min, 0)
-	assert.equal(result.candidates[0].max, 90)
-	assert.deepEqual(result.samples[1], { time: "2026-12-01T12:00:00.001Z", bytes: [0x92, 48, 90] })
+	assert.equal(session.isHolding, true)
+	// Final note releases: advances automatically to step 2.
+	const finalRelease = session.receive([0x92, 52, 0])
+	assert.equal(finalRelease.advanced, true)
+	assert.equal(finalRelease.result.id, "strum-key-1")
+	assert.deepEqual(finalRelease.result.candidates.map(item => item.message), [{ type: "note", channel: 3, number: 48 }, { type: "note", channel: 3, number: 52 }])
+	assert.equal(finalRelease.result.candidates[0].min, 0)
+	assert.equal(finalRelease.result.candidates[0].max, 90)
+	assert.deepEqual(finalRelease.result.samples[1], { time: "2026-12-01T12:00:00.001Z", bytes: [0x92, 48, 90] })
 	assert.equal(session.current.id, "strum-key-2")
 	assert.equal(session.candidates.size, 0)
 	assert.equal(session.advance([]), undefined)
@@ -35,24 +42,42 @@ test("guided capture keeps chord notes, channels, releases and raw evidence unti
 	assert.equal(session.advance([], true).status, "skipped")
 })
 
-test("retry discards noise; program values stay distinct; unsupported messages and sample limits are explicit", () => {
+test("CC buttons advance on release, program change buttons advance immediately, and continuous controls wait for Next", () => {
 	const session = new MidiLearningSession(arcana)
 	session.start()
-	session.receive([0xb0, 123, 0]); session.receive([0xf0, 1, 2, 0xf7])
+	// Unsupported messages do not create candidates or advance.
+	assert.equal(session.receive([0xb0, 123, 0]).advanced, false)
+	assert.equal(session.receive([0xf0, 1, 2, 0xf7]).advanced, false)
 	assert.equal(session.candidates.size, 0)
 	assert.equal(session.samples.length, 2)
-	session.resetCapture()
-	session.receive([0xc4, 0]); session.receive([0xc4, 4])
-	assert.equal(session.candidates.size, 2)
-	assert.deepEqual([...session.candidates.values()].map(item => item.message.value), [0, 4])
-	session.resetCapture()
-	for (let value = 0; value < 600; value++) session.receive([0xb4, 74, value % 128])
-	const result = session.advance([...session.candidates.keys()])
-	assert.equal(result.samples.length, 512)
-	assert.equal(result.received, 600)
-	assert.equal(result.omittedSamples, 88)
-	assert.equal(result.candidates[0].min, 0)
-	assert.equal(result.candidates[0].max, 127)
+	// CC button: press (>0) then release (0) advances automatically.
+	assert.equal(session.receive([0xb1, 64, 127]).advanced, false)
+	assert.equal(session.isHolding, true)
+	const ccRelease = session.receive([0xb1, 64, 0])
+	assert.equal(ccRelease.advanced, true)
+	assert.deepEqual(ccRelease.result.candidates[0].message, { type: "cc", channel: 2, number: 64 })
+	// Program change button: no release exists in MIDI, so it advances immediately.
+	const pcOutcome = session.receive([0xc4, 4])
+	assert.equal(pcOutcome.advanced, true)
+	assert.deepEqual(pcOutcome.result.candidates[0].message, { type: "programChange", channel: 5, value: 4 })
+	// Back returns to the previous step and replaces its result cleanly without duplicating.
+	assert.equal(session.back(), true)
+	assert.equal(session.index, 1)
+	const pcRedo = session.receive([0xc4, 7])
+	assert.equal(pcRedo.advanced, true)
+	assert.equal(session.results.filter(item => item.id === pcRedo.result.id).length, 1)
+	assert.equal(session.results.find(item => item.id === pcRedo.result.id).candidates[0].message.value, 7)
+	// Continuous knob captures its full range and waits for explicit Next, capping raw samples at 512.
+	const knobSession = new MidiLearningSession(volca)
+	const knobIndex = knobSession.steps.findIndex(step => step.kind === "knob")
+	knobSession.start(knobIndex)
+	for (let value = 0; value < 600; value++) assert.equal(knobSession.receive([0xb4, 74, value % 128]).advanced, false)
+	const knobResult = knobSession.commit()
+	assert.equal(knobResult.samples.length, 512)
+	assert.equal(knobResult.received, 600)
+	assert.equal(knobResult.omittedSamples, 88)
+	assert.equal(knobResult.candidates[0].min, 0)
+	assert.equal(knobResult.candidates[0].max, 127)
 })
 
 test("saved learning is scoped to profile and input, survives output changes and rejects corrupt mappings", () => {

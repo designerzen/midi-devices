@@ -1,10 +1,25 @@
 import { decodeMessage } from "./midi-surface.js?v=__BUILD_COMMIT__"
 
+const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+const noteName = number => `${NOTE_NAMES[number % 12]}${Math.floor(number / 12) - 1}`
 const editable = new Set(["key", "pad", "button", "round-button", "knob", "fader", "switch", "switch3", "wheel", "joystick", "xy", "touch", "strip", "horizontal-strip", "lightpad"])
+const buttonKinds = new Set(["key", "pad", "button", "round-button", "switch", "switch3"])
+
+export const isButtonControl = part => buttonKinds.has(part?.kind)
 export const learningSteps = profile => (profile.surface?.elements ?? []).filter(part => editable.has(part.kind) && part.learnable !== false)
 export const mappingMessages = mapping => Array.isArray(mapping) ? mapping : mapping ? [mapping] : []
 export const messageKey = message => `${message.type}:${message.channel}:${message.number ?? ""}:${message.type === "programChange" ? message.value ?? "" : ""}`
-export const messageLabel = message => `${message.type}${message.number === undefined ? "" : ` ${message.number}`}${message.type === "programChange" ? ` ${message.value}` : ""} · channel ${message.channel}`
+
+export function messageLabel(message) {
+	switch (message.type) {
+		case "note": return `Note ${noteName(message.number)} (${message.number}) · Ch ${message.channel}`
+		case "cc": return `CC ${message.number} · Ch ${message.channel}`
+		case "programChange": return `Program ${message.value} · Ch ${message.channel}`
+		case "pitchBend": return `Pitch bend · Ch ${message.channel}`
+		case "channelPressure": return `Channel pressure · Ch ${message.channel}`
+		default: return `${message.type} · Ch ${message.channel}`
+	}
+}
 
 export function learnedMessage(decoded) {
 	const { value, ...message } = decoded
@@ -72,32 +87,120 @@ export class MidiLearningSession {
 		this.resetCapture()
 	}
 	get current() { return this.steps[this.index] }
-	resetCapture() { this.candidates = new Map(); this.samples = []; this.count = 0 }
-	start() { this.index = 0; this.results = []; this.active = this.steps.length > 0; this.resetCapture() }
-	receive(data, time = new Date().toISOString()) {
-		if (!this.active || !this.current || data[0] >= 248) return false
-		this.count++
-		if (this.samples.length < 512) this.samples.push({ time, bytes: Array.from(data) })
-		const decoded = decodeMessage(data)
-		if (!decoded || (decoded.type === "cc" && decoded.number >= 120)) return true
-		const message = learnedMessage(decoded), key = messageKey(message)
+	get isButton() { return isButtonControl(this.current) }
+	get isHolding() { return this.activeNotes.size > 0 || this.activeCCs.size > 0 }
+	resetCapture() {
+		this.candidates = new Map()
+		this.activeNotes = new Set()
+		this.activeCCs = new Set()
+		this.samples = []
+		this.count = 0
+		this.lastRaw = null
+	}
+	start(index = 0) {
+		this.index = Math.max(0, Math.min(index, Math.max(0, this.steps.length - 1)))
+		this.results = []
+		this.active = this.steps.length > 0
+		this.resetCapture()
+	}
+	goTo(index) {
+		if (index < 0 || index >= this.steps.length) return false
+		this.index = index
+		this.active = true
+		this.resetCapture()
+		return true
+	}
+	back() { return this.goTo(this.index - 1) }
+	stop() { this.active = false; this.resetCapture() }
+	recordCandidate(message, value) {
+		const key = messageKey(message)
 		let candidate = this.candidates.get(key)
-		// A previous step's note release must not create a new mapping.
-		if (!candidate && decoded.type === "note" && decoded.value === 0) return true
 		if (!candidate) {
-			candidate = { message, min: decoded.value, max: decoded.value, count: 0 }
+			candidate = { message, min: value, max: value, count: 0 }
 			this.candidates.set(key, candidate)
 		}
-		candidate.min = Math.min(candidate.min, decoded.value)
-		candidate.max = Math.max(candidate.max, decoded.value)
+		candidate.min = Math.min(candidate.min, value)
+		candidate.max = Math.max(candidate.max, value)
 		candidate.count++
-		return true
+		return candidate
+	}
+	receive(data, time = new Date().toISOString()) {
+		if (!this.active || !this.current || data[0] >= 248) return { handled: false, advanced: false }
+		this.count++
+		this.lastRaw = Array.from(data)
+		if (this.samples.length < 512) this.samples.push({ time, bytes: this.lastRaw })
+		const decoded = decodeMessage(data)
+		// All Sound Off / All Notes Off releases any notes currently held on that channel.
+		if (decoded?.type === "cc" && (decoded.number === 120 || decoded.number === 123)) {
+			const hadNotes = this.activeNotes.size > 0
+			for (const noteId of [...this.activeNotes]) if (noteId.startsWith(`${decoded.channel}:`)) this.activeNotes.delete(noteId)
+			if (hadNotes && !this.isHolding && this.candidates.size > 0) return { handled: true, advanced: true, result: this.commit() }
+			return { handled: true, advanced: false }
+		}
+		if (!decoded || (decoded.type === "cc" && decoded.number >= 120)) return { handled: true, advanced: false }
+		const message = learnedMessage(decoded), key = messageKey(message)
+		if (decoded.type === "note") {
+			const noteId = `${decoded.channel}:${decoded.number}`
+			if (decoded.value === 0) {
+				// Ignore stray releases left over from a previous step.
+				if (!this.candidates.has(key)) return { handled: true, advanced: false }
+				this.recordCandidate(message, 0)
+				this.activeNotes.delete(noteId)
+				if (!this.isHolding && this.candidates.size > 0) return { handled: true, advanced: true, result: this.commit() }
+				return { handled: true, advanced: false }
+			}
+			this.recordCandidate(message, decoded.value)
+			this.activeNotes.add(noteId)
+			return { handled: true, advanced: false }
+		}
+		if (decoded.type === "cc") {
+			const ccId = `${decoded.channel}:${decoded.number}`
+			if (this.isButton) {
+				if (decoded.value === 0) {
+					if (this.activeCCs.has(ccId)) {
+						this.recordCandidate(message, 0)
+						this.activeCCs.delete(ccId)
+						if (!this.isHolding && this.candidates.size > 0) return { handled: true, advanced: true, result: this.commit() }
+						return { handled: true, advanced: false }
+					}
+					if (!this.candidates.has(key)) return { handled: true, advanced: false }
+					this.recordCandidate(message, 0)
+					return { handled: true, advanced: false }
+				}
+				this.recordCandidate(message, decoded.value)
+				this.activeCCs.add(ccId)
+				return { handled: true, advanced: false }
+			}
+			this.recordCandidate(message, decoded.value)
+			return { handled: true, advanced: false }
+		}
+		if (decoded.type === "programChange") {
+			this.recordCandidate(message, decoded.value)
+			// Program change has no release event in MIDI; advance immediately for button controls.
+			if (this.isButton && !this.isHolding) return { handled: true, advanced: true, result: this.commit() }
+			return { handled: true, advanced: false }
+		}
+		this.recordCandidate(message, decoded.value)
+		return { handled: true, advanced: false }
+	}
+	commit(selected = [...this.candidates.keys()]) {
+		return this.advance(selected, false)
 	}
 	advance(selected = [], skipped = false) {
 		if (!this.active || (!skipped && !selected.length)) return
 		const candidates = [...this.candidates].filter(([key]) => selected.includes(key)).map(([, candidate]) => structuredClone(candidate))
-		const result = { id: this.current.id, label: this.current.label, status: skipped ? "skipped" : "mapped", candidates: skipped ? [] : candidates, samples: this.samples.slice(), received: this.count, omittedSamples: Math.max(0, this.count - this.samples.length) }
-		this.results.push(result)
+		const result = {
+			id: this.current.id,
+			label: this.current.label,
+			status: skipped ? "skipped" : "mapped",
+			candidates: skipped ? [] : candidates,
+			samples: this.samples.slice(),
+			received: this.count,
+			omittedSamples: Math.max(0, this.count - this.samples.length)
+		}
+		const existing = this.results.findIndex(item => item.id === result.id)
+		if (existing >= 0) this.results[existing] = result
+		else this.results.push(result)
 		this.index++
 		this.active = this.index < this.steps.length
 		this.resetCapture()
