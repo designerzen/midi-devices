@@ -2,7 +2,7 @@
 
 Open, machine-readable profiles for MIDI hardware. Each profile tells your app how to recognise a connected device by its port name, which CCs and notes its controls send, and how to draw its panel. Profiles also carry setup notes and links to manuals.
 
-- **238 device profiles** from 43 manufacturers, including synths, controllers, drum machines, MIDI interfaces and accessible instruments
+- **252 device profiles** from 43 manufacturers, including synths, controllers, drum machines, MIDI interfaces and accessible instruments
 - **795 manufacturers**, covering every named entry in the [official MIDI SysEx ID registry](https://midi.org/sysexidtable)
 - A free, static **JSON and XML API**, plus a JavaScript client and an npm package
 - **SVG panel diagrams** with mapped hit areas, drawn with the [NYU SynthAccess](https://github.com/IDMNYU/synthaccess/tree/main/tactileSynthGuides) tactile symbol set
