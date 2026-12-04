@@ -117,6 +117,14 @@ https://designerzen.github.io/midi-devices/index.json
 https://cdn.jsdelivr.net/gh/designerzen/midi-devices@<tag-or-sha>/devices/index.json
 ```
 
+## Detection and mapping limits
+
+Profile IDs remain stable across folder reorganisations. Distinct hardware generations retain separate profiles, and passive docks or keyboard accessories do not receive their own MIDI profiles. See the [coverage guide](docs/coverage.md) for supported models and their differences.
+
+Browser detection requires HTTPS or localhost and a Web MIDI-capable browser. DIN-only hardware normally appears under its MIDI interface's name, so select its profile manually when the model cannot be identified. Most original Volcas only receive MIDI and cannot report panel movements or their presence through a MIDI output. A matched host port does not prove that a particular instrument is attached to a DIN socket.
+
+Mappings follow each instrument's documented MIDI implementation, including model-specific controllers and multi-channel parts such as Volca Sample and Drum. Hardware-only controls remain unbound; setup notes explain configuration-dependent assignments and virtual defaults. An addressable control in a drawing does not imply that the hardware transmits or receives a corresponding MIDI message. Schema, index and artwork checks validate the data and software; physical-device compatibility still requires hardware testing.
+
 ## Contributing a device
 
 Missing your hardware? Detect it on the [catalogue page](https://designerzen.github.io/midi-devices/). An unknown device's card includes a ready-made prompt that guides an AI agent through writing its profile, or you can email its port details.
