@@ -1,7 +1,7 @@
 {
 	"name": "DIGIT CMPSR",
 	"manufacturer": "Digit Music",
-	"description": "Accessible joystick instrument with directional MIDI CC expression.",
+	"description": "Accessible eight-direction joystick instrument that plays notes and chords and streams continuous CC expression over USB MIDI.",
 	"ids": [
 		"digit-cmpsr"
 	],
@@ -12,33 +12,35 @@
 	"icon": "icon.svg",
 	"documentation": [
 		{
-			"title": "CMPSR owner's manual, pages 5–8",
+			"title": "CMPSR owner's manual, pages 5–8 (controls, smart sustain, settings)",
 			"url": "https://www.digitmusic.co.uk/wp-content/uploads/2025/07/CMPSR-Owners-Manual_V2.pdf"
 		},
 		{
-			"title": "CMPSR CC chart, page 10",
+			"title": "CMPSR CC chart, page 10 (CC modes and directions)",
 			"url": "https://www.digitmusic.co.uk/wp-content/uploads/2025/07/CMPSR-Cheat-Sheet.pdf"
 		}
 	],
 	"abilities": [
-		"Velocity-sensitive joystick",
-		"Smart sustain",
-		"Chords and inversions",
-		"Octave shift",
-		"Major and natural minor scales",
-		"Directional CC expression"
+		"Velocity-sensitive joystick: velocity follows movement speed, not pressure",
+		"Eight joystick directions each select a note or chord; centre is the resting position, not a ninth note",
+		"Smart sustain: sends CC 64 off then on around each chord so the previous chord rings until the next one",
+		"Chords with extensions, inversions, octave shift and next-note flatten",
+		"Major and natural minor scales in any key, velocity lock, note muting, haptics and pad locking",
+		"Directional CC expression (blue mode: CC 102 for all eight directions, value rises with joystick displacement and returns to 0 on release)",
+		"Configurable MIDI channel and orientation"
 	],
 	"hardwareControls": [
-		"1: Settings",
-		"2: MIDI CC",
+		"1: Settings (hold 3 seconds for key, major/minor scale, velocity lock and CC modes)",
+		"2: MIDI channel and orientation (hold)",
 		"3: Smart sustain",
-		"4: Chords",
+		"4: Notes / chords",
 		"5: Chord extensions",
 		"6: Inversions",
 		"7: Octave down",
-		"8: Octave up"
+		"8: Octave up",
+		"7 + 8 together: flatten the next note"
 	],
-	"notice": "Set the CC mode on CMPSR (hold pad 1, then cycle pad 2). The mode selector below changes this display only. Sliders perform MIDI CC into this chain; they do not configure the hardware. Yellow mode's two CC numbers are not specified in the published chart.",
+	"notice": "Set the CC mode on CMPSR (hold pad 1 for three seconds, then choose the mode). The mode selector below changes this display only. Sliders perform MIDI CC into this chain; they do not configure the hardware. Captured in blue mode on channel 1: pressing the joystick sends CC 64 = 0, then Note On for each chord note (velocity set by movement speed; e.g. C4/E3/G3/F3 at velocity 6), then CC 64 = 127. CC 102 then streams in about 8 ms steps, climbing 0 to about 125 as the joystick is pushed out and falling back to 0 on release, immediately followed by Note Off for every chord note. A note or chord is chosen by direction, so notes arrive as simultaneous chords on a single channel. Smart sustain holds each chord until the next chord, so the leading CC 64 = 0 is meaningful and should be preserved. Yellow mode's two CC numbers are not in the published chart and need device captures; directional thresholds, SysEx and the final extension (documents disagree: 4th or 11th) are unconfirmed.",
 	"controls": [
 		{
 			"id": "expression",
@@ -113,7 +115,7 @@
 		},
 		{
 			"id": "blue",
-			"label": "Blue — one CC",
+			"label": "Blue — one CC (102, all eight directions)",
 			"cc": [
 				102
 			]
@@ -355,7 +357,7 @@
 				"label": "BUTTONS: 2 MIDI CC",
 				"kind": "pad",
 				"position": {
-					"x": 50.0,
+					"x": 50,
 					"y": 43.269230769230774,
 					"width": 32.83018867924528,
 					"height": 12.5
@@ -379,7 +381,7 @@
 				"label": "BUTTONS: 4 Chords",
 				"kind": "pad",
 				"position": {
-					"x": 50.0,
+					"x": 50,
 					"y": 55.769230769230774,
 					"width": 32.83018867924528,
 					"height": 12.5
@@ -403,7 +405,7 @@
 				"label": "BUTTONS: 6 Inversions",
 				"kind": "pad",
 				"position": {
-					"x": 50.0,
+					"x": 50,
 					"y": 68.26923076923077,
 					"width": 32.83018867924528,
 					"height": 12.5
@@ -427,7 +429,7 @@
 				"label": "BUTTONS: 8 Octave +",
 				"kind": "pad",
 				"position": {
-					"x": 50.0,
+					"x": 50,
 					"y": 80.76923076923077,
 					"width": 32.83018867924528,
 					"height": 12.5
