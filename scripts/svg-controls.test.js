@@ -233,7 +233,7 @@ test("manufacturer pages detect devices from the full catalogue", async t => {
 			: pathname.endsWith("/manufacturer.json") ? company : pathname.includes("keystep-37") ? other : profile
 		return { ok: true, json: async () => data, text: async () => drawing }
 	}
-	const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/from "\.\/(midi-connections|midi-state|svg-controls)\.js\?v=__BUILD_COMMIT__"/g, (_, name) => `from "${new URL(`../site/${name}.js`, import.meta.url).href}"`)
+	const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/from "\.\/([\w-]+)\.js\?v=__BUILD_COMMIT__"/g, (_, name) => `from "${new URL(`../site/${name}.js`, import.meta.url).href}"`)
 	await import(`data:text/javascript;base64,${Buffer.from(script + "\n// manufacturer matching regression").toString("base64")}`)
 	assert.equal(window.document.querySelectorAll("#catalog article").length, 1)
 	assert.match(window.document.querySelector("#catalog").textContent, /volca bass/i)
@@ -267,7 +267,7 @@ test("the page toggles continuous MIDI detection, handles hotplug and isolates i
 		const data = pathname.endsWith("/index.json") ? [{ id: profile.id, path: "korg/volca-bass" }] : pathname.endsWith("/manufacturers.json") ? [{ id: "korg", name: "Korg" }] : profile
 		return { ok: true, json: async () => data, text: async () => drawing }
 	}
-	const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/from "\.\/(midi-connections|midi-state|svg-controls)\.js\?v=__BUILD_COMMIT__"/g, (_, name) => `from "${new URL(`../site/${name}.js`, import.meta.url).href}"`)
+	const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/from "\.\/([\w-]+)\.js\?v=__BUILD_COMMIT__"/g, (_, name) => `from "${new URL(`../site/${name}.js`, import.meta.url).href}"`)
 	await import(`data:text/javascript;base64,${Buffer.from(script).toString("base64")}`)
 	assert.equal(window.document.querySelectorAll("#catalog article").length, 1)
 	const detect = window.document.getElementById("detect-midi")

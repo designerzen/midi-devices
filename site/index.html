@@ -22,17 +22,18 @@
 			[hidden] { display: none !important; }
 			a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
 			a:hover { color: var(--accent-strong); }
-			a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
+			a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
 			button { font: inherit; font-weight: 650; cursor: pointer; color: var(--bg); background: var(--accent); border: 1px solid transparent; border-radius: 8px; padding: 0.65rem 1rem; }
 			button:hover { background: var(--accent-strong); }
 			.email-device { display: inline-block; font-weight: 650; color: var(--bg); background: var(--accent); border-radius: 8px; padding: 0.65rem 1rem; text-decoration: none; }
 			.email-device:hover { color: var(--bg); background: var(--accent-strong); }
-			button:disabled { cursor: progress; opacity: 0.6; }
+			button:disabled { cursor: not-allowed; opacity: 0.6; }
 			button.secondary { color: var(--text); background: transparent; border-color: var(--border-strong); }
 			button.secondary:hover { background: var(--surface-raised); }
 			button.primary { font-size: 1.1rem; padding: 0.9rem 1.5rem; }
 			#detect-midi[aria-pressed="true"] { background: var(--bg); color: var(--accent); box-shadow: inset 0 0 0 2px currentColor; }
-			input, select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 8px; padding: 0.65rem 0.75rem; width: 100%; min-width: 0; }
+			input, select, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 8px; padding: 0.65rem 0.75rem; width: 100%; min-width: 0; }
+			textarea { resize: vertical; }
 			input[type="checkbox"] { width: 1.1rem; height: 1.1rem; margin: 0.2rem 0 0; accent-color: var(--accent); flex-shrink: 0; }
 			.skip { position: absolute; left: 1rem; top: -5rem; padding: 1rem; background: var(--surface-raised); z-index: 1; }
 			.skip:focus { top: 1rem; }
@@ -172,11 +173,78 @@
 			th { color: var(--muted); }
 			.profile-picker { display: grid; gap: 0.4rem; margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
 			.unmatched { background: var(--accent-soft); border-radius: 8px; padding: 0.75rem 1rem; }
+			.unmatched-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0.75rem 0; }
 			.agent-prompt { white-space: pre-wrap; overflow-wrap: anywhere; font: 0.85rem/1.6 var(--font); padding: 1rem; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg); -webkit-user-select: all; user-select: all; }
 			.agent-prompt:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
 			.copy-status { color: var(--muted); font-size: 0.9rem; }
 			.notice { border-left: 3px solid var(--accent); padding-left: 1rem; color: var(--muted); }
 			.error { border-left: 3px solid var(--error); padding-left: 1rem; color: var(--error); }
+
+			/* Device profile editor */
+			#device-editor-section { border-color: var(--accent); }
+			.device-editor { display: grid; gap: 1.25rem; }
+			.editor-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+			.editor-header .section-intro { margin: 0.25rem 0 0; }
+			.editor-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+			.editor-header-actions button { font-size: 0.85rem; padding: 0.48rem 0.8rem; }
+			.editor-template-select { width: auto; max-width: 240px; padding: 0.48rem 0.65rem; font-size: 0.85rem; }
+			.editor-feedback { margin: 0; padding: 0.75rem 1rem; border-radius: var(--radius); background: var(--accent-soft); border-left: 3px solid var(--accent); color: var(--accent-strong); font-size: 0.9rem; }
+			.editor-feedback[data-kind="warning"] { border-color: var(--warning); color: var(--warning); }
+			.editor-feedback[data-kind="error"] { border-color: var(--error); color: var(--error); }
+			.editor-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+			.editor-tab { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; padding: 0.5rem 0.85rem; background: transparent; color: var(--muted); border: 1px solid var(--border); }
+			.editor-tab:hover { color: var(--text); background: var(--surface-raised); }
+			.editor-tab[aria-selected="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+			.editor-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 1.35rem; height: 1.35rem; padding: 0 0.35rem; border-radius: 999px; font-size: 0.75rem; background: var(--surface-raised); color: var(--text); }
+			.editor-tab[aria-selected="true"] .editor-badge { background: var(--bg); color: var(--accent); }
+			.editor-badge.is-error { background: var(--error); color: var(--bg); }
+			.editor-badge.is-valid { background: var(--accent); color: var(--bg); }
+			.editor-panel { display: grid; gap: 1.25rem; }
+			.editor-context-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1rem; background: var(--surface-raised); border: 1px solid var(--border-strong); border-radius: var(--radius); font-size: 0.9rem; }
+			.editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0.9rem 1rem; }
+			.editor-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+			.editor-field { display: grid; gap: 0.35rem; align-content: start; }
+			.editor-field-label { font-size: 0.88rem; font-weight: 650; color: var(--text); }
+			.editor-field-hint { font-size: 0.8rem; color: var(--muted); }
+			.editor-path-preview { margin: 0; font-size: 0.85rem; color: var(--accent-strong); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.55rem 0.85rem; }
+			.editor-subsection { display: grid; gap: 0.75rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+			.editor-subsection h3 { margin: 0; }
+			.editor-subhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+			.editor-subhead button { font-size: 0.84rem; padding: 0.4rem 0.75rem; }
+			.editor-muted { color: var(--muted); font-size: 0.88rem; margin: 0; }
+			.editor-row-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 0.5rem; align-items: center; }
+			.editor-row-grid-3 { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 0.5rem; align-items: center; }
+			.editor-row-grid-4 { display: grid; grid-template-columns: 0.8fr 1fr 1.2fr auto; gap: 0.5rem; align-items: center; }
+			.editor-control-card { display: grid; gap: 0.85rem; padding: 1rem; background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius); }
+			.editor-control-card.is-learning { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+			.editor-control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 0.75rem; }
+			.editor-control-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+			.editor-control-actions button { font-size: 0.84rem; padding: 0.42rem 0.8rem; }
+			.editor-checkbox { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.88rem; color: var(--muted); cursor: pointer; }
+			.editor-select-options { display: grid; gap: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+			.editor-canvas-wrap { background: #fff; border-radius: 8px; padding: 0.5rem; overflow: auto; border: 1px solid var(--border-strong); }
+			.editor-canvas { display: block; width: 100%; max-height: 420px; height: auto; touch-action: none; user-select: none; }
+			.canvas-el { cursor: grab; }
+			.canvas-el:active { cursor: grabbing; }
+			.canvas-resize-handle { cursor: nwse-resize; }
+			.editor-inspector { display: grid; gap: 0.85rem; padding: 1rem; background: var(--surface-raised); border: 1px solid var(--border-strong); border-radius: var(--radius); }
+			.editor-inspector h3 { margin: 0; }
+			.editor-validation { padding: 1rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface-raised); }
+			.editor-validation h3 { margin: 0 0 0.5rem; }
+			.editor-validation.is-valid { border-color: var(--accent); }
+			.editor-validation.is-invalid { border-color: var(--error); }
+			.editor-validation ul { margin: 0.4rem 0 0; }
+			.editor-warnings { color: var(--warning); }
+			.editor-link-btn { background: transparent; border: 0; padding: 0; color: var(--error); text-decoration: underline; font-weight: 400; text-align: left; }
+			.editor-link-btn:hover { background: transparent; color: var(--text); }
+			.editor-submit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+			.editor-submit-card { display: grid; gap: 0.75rem; align-content: start; padding: 1.15rem; background: var(--surface-raised); border: 1px solid var(--border-strong); border-radius: var(--radius); }
+			.editor-submit-card h3 { margin: 0; font-size: 1.05rem; }
+			.editor-submit-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+			.editor-submit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+			.editor-json-preview { min-height: 16rem; font: 0.84rem/1.55 var(--font); white-space: pre; }
+			.catalog-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+			.catalog-header .section-intro { margin-bottom: 0; }
 
 			/* Catalog filters */
 			.filter-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 0 0 1rem; }
@@ -191,15 +259,15 @@
 
 			footer { color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 1.5rem; padding-bottom: 2.5rem; }
 			footer p { margin: 0.4rem 0; }
-			@media (max-width: 600px) { .site-header, main, footer { padding-left: 1rem; padding-right: 1rem; } main { padding-top: 2rem; gap: 2.5rem; } .panel, article { padding: 1rem; } .diagram { height: 180px; } dl { grid-template-columns: 1fr; gap: 0.2rem; } dd { margin-bottom: 0.75rem; } button.primary { width: 100%; } }
-			@media print { :root { color-scheme: light; color: black; background: white; } body, article { background: white; color: black; } a, p, dt, .manufacturer, #status { color: black; } #getting-started, #midi-monitor, .filter-bar, nav { display: none; } .diagram { height: auto; max-height: 300px; } #catalog { display: block; } article { break-inside: avoid; margin-bottom: 1rem; } }
+			@media (max-width: 600px) { .site-header, main, footer { padding-left: 1rem; padding-right: 1rem; } main { padding-top: 2rem; gap: 2.5rem; } .panel, article { padding: 1rem; } .diagram { height: 180px; } dl { grid-template-columns: 1fr; gap: 0.2rem; } dd { margin-bottom: 0.75rem; } button.primary { width: 100%; } .editor-row-grid, .editor-row-grid-3, .editor-row-grid-4 { grid-template-columns: 1fr; } }
+			@media print { :root { color-scheme: light; color: black; background: white; } body, article { background: white; color: black; } a, p, dt, .manufacturer, #status { color: black; } #getting-started, #midi-monitor, #device-editor-section, .filter-bar, nav { display: none; } .diagram { height: auto; max-height: 300px; } #catalog { display: block; } article { break-inside: avoid; margin-bottom: 1rem; } }
 		</style>
 	</head>
 	<body>
 		<a class="skip" href="#catalog-section">Skip to device catalog</a>
 		<header class="site-header">
 			<a class="brand" href="./"><img src="./favicon.svg" alt="" />MIDI device discovery</a>
-			<nav aria-label="Site navigation"><a href="#catalog-section">Devices</a><a href="https://github.com/designerzen/midi-devices/blob/main/docs/api.md">API docs</a><a href="https://github.com/designerzen/midi-devices">GitHub</a></nav>
+			<nav aria-label="Site navigation"><a href="#catalog-section">Devices</a><a href="#device-editor-section" id="open-editor-nav">Add a device</a><a href="https://github.com/designerzen/midi-devices/blob/main/docs/api.md">API docs</a><a href="https://github.com/designerzen/midi-devices">GitHub</a></nav>
 		</header>
 		<main>
 			<section id="manufacturer-info" class="panel" aria-labelledby="manufacturer-name" hidden></section>
@@ -266,9 +334,15 @@
 					</table></div>
 				</details>
 			</section>
+			<section id="device-editor-section" class="panel" aria-labelledby="device-editor-heading" hidden></section>
 			<section id="catalog-section" aria-labelledby="all-devices-heading">
-				<h2 id="all-devices-heading" class="section-title">Device catalog</h2>
-				<p class="section-intro">Panel diagrams, MIDI mappings and setup notes. No hardware needed.</p>
+				<div class="catalog-header">
+					<div>
+						<h2 id="all-devices-heading" class="section-title">Device catalog</h2>
+						<p class="section-intro">Panel diagrams, MIDI mappings and setup notes. No hardware needed.</p>
+					</div>
+					<button id="open-editor-catalog" class="secondary" type="button">Add a missing device</button>
+				</div>
 				<p id="status" role="status" aria-live="polite">Loading device profiles…</p>
 				<form id="filters" class="filter-bar" role="search" aria-label="Filter MIDI devices" hidden>
 					<label class="filter-field" for="device-search">Search devices
@@ -301,11 +375,16 @@
 			import { connectedMidiDevices, describeMidiMessage, midiPortDetails, unmatchedDeviceEmail, unmatchedDeviceAgentPrompt, DEVICE_PROFILE_EMAIL } from "./midi-connections.js?v=__BUILD_COMMIT__"
 			import { MidiState, noteName, formatValue } from "./midi-state.js?v=__BUILD_COMMIT__"
 			import { createSvgControls } from "./svg-controls.js?v=__BUILD_COMMIT__"
+			import { createDeviceEditor } from "./device-editor-ui.js?v=__BUILD_COMMIT__"
 			const liveSurfaces = new Map()
 			const learnedMappings = new Map()
 			const disposeSurfaces = () => { for (const { surface } of liveSurfaces.values()) surface.dispose(); liveSurfaces.clear() }
 			const connectedCards = document.getElementById("connected-devices")
 			const connectedEmpty = document.getElementById("connected-empty")
+			const deviceEditorSection = document.getElementById("device-editor-section")
+			const openEditorNav = document.getElementById("open-editor-nav")
+			const openEditorCatalog = document.getElementById("open-editor-catalog")
+			let allManufacturers = []
 			const assignments = new Map()
 			const includeSysex = document.getElementById("include-sysex")
 			const eventStatus = document.getElementById("event-status")
@@ -328,6 +407,21 @@
 			const midiStatus = document.getElementById("midi-status")
 			const deviceCards = new Map()
 			const deviceProfiles = new Map()
+			const deviceEditor = createDeviceEditor({
+				container: deviceEditorSection,
+				getManufacturers: () => allManufacturers,
+				getCatalogueDevices: () => [...deviceProfiles.entries()],
+				getObservedEvents: (portIds) => portIds ? events.filter((entry) => portIds.has(entry.portId)) : events,
+				onClose: () => { deviceEditorSection.hidden = true }
+			})
+			const openDeviceEditor = (ports, observedEvents) => {
+				deviceEditorSection.hidden = false
+				if (ports?.length) deviceEditor.openForPorts(ports, observedEvents)
+				else deviceEditor.openBlank()
+				deviceEditorSection.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })
+			}
+			openEditorNav.addEventListener("click", (event) => { event.preventDefault(); openDeviceEditor() })
+			openEditorCatalog.addEventListener("click", () => openDeviceEditor())
 			const filters = document.getElementById("filters")
 			const search = document.getElementById("device-search")
 			const manufacturerFilter = document.getElementById("manufacturer-filter")
@@ -628,6 +722,7 @@
 					if (port.state !== "connected" || inputListeners.has(port)) continue
 					const listener = (event) => {
 						for (const { surface, inputs } of liveSurfaces.values()) if (inputs.includes(port)) surface.receive(event.data, port)
+						deviceEditor.receiveMidi(port, event.data)
 						midiState.receive(port.id, port.name || port.id, event.data)
 						const timestamp = new Date().toISOString()
 						const time = timestamp.slice(11, 23)
@@ -881,8 +976,17 @@
 						const heading = element("h3", "Help add this device")
 						heading.id = `connected-${index}-report`
 						report.setAttribute("aria-labelledby", heading.id)
+						const reportActions = element("div", undefined, "unmatched-actions")
+						const openEditorBtn = element("button", "Open in Device Editor")
+						openEditorBtn.type = "button"
+						openEditorBtn.dataset.action = "open-device-editor"
+						openEditorBtn.addEventListener("click", () => {
+							const observed = events.filter((entry) => inputPortIds.has(entry.portId))
+							openDeviceEditor(ports, observed)
+						})
 						const email = element("a", "Email device details", "email-device")
 						email.href = unmatchedDeviceEmail(ports)
+						reportActions.append(openEditorBtn, email)
 						const agentDetails = element("details")
 						const agentSummary = element("summary", "Create a device profile with an agent")
 						const prompt = element("pre", unmatchedDeviceAgentPrompt(ports), "agent-prompt")
@@ -913,9 +1017,9 @@
 							element("p", `Copy this prompt into an agent. It will ask questions to fill in missing details, create the profile JSON, and send it to ${DEVICE_PROFILE_EMAIL} or prepare an email draft if it cannot send mail. You can also select all the prompt text with one click.`),
 							copy, copyStatus, prompt)
 						report.append(heading,
-							element("p", "The details above include everything Web MIDI reports about these ports. USB hardware IDs and other hardware specifications are not available in the browser."),
-							email,
-							element("p", `Opens a draft to ${DEVICE_PROFILE_EMAIL} with these details. Add the device model or any notes, then send it from your email app.`),
+							element("p", "Build a complete profile in the Device Editor and submit it via GitHub Pull Request or email, or send the detected port details directly. USB hardware IDs and other hardware specifications are not available in the browser."),
+							reportActions,
+							element("p", `Email opens a draft to ${DEVICE_PROFILE_EMAIL} with these details. Add the device model or any notes, then send it from your email app.`),
 							agentDetails)
 						card.append(report)
 					}
@@ -1036,6 +1140,7 @@
 				])
 				if (!Array.isArray(index)) throw new Error("Invalid device index")
 				if (!Array.isArray(manufacturerIndex)) throw new Error("Invalid manufacturer index")
+				allManufacturers = [...manufacturerIndex].sort((a, b) => a.name.localeCompare(b.name))
 				const entries = new Map()
 				for (const item of index) {
 					const entry = typeof item === "string" ? { id: item, path: item } : item

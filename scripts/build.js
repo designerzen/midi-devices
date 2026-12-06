@@ -24,7 +24,7 @@ await rm(dist, { recursive: true, force: true })
 await mkdir(dist, { recursive: true })
 await cp(MIDI_DEVICE_DIRECTORY, dist, { recursive: true })
 await cp(path.join(root, "site"), dist, { recursive: true })
-for (const name of ["svg-controls.js", "midi-learning.js"]) {
+for (const name of ["svg-controls.js", "midi-learning.js", "device-editor.js", "device-editor-ui.js"]) {
 	const modulePath = path.join(dist, name)
 	await writeFile(modulePath, readFileSync(modulePath, "utf8").replaceAll("__BUILD_COMMIT__", build.commit))
 }
