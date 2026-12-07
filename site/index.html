@@ -233,7 +233,7 @@
 			.catalog-header .section-intro { margin-bottom: 0; }
 
 			/* Catalog filters */
-			.filter-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 0 0 1rem; }
+			.filter-bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 0 0 1rem; padding: 0.75rem 0; background: var(--bg); border-bottom: 1px solid var(--border); }
 			.filter-field { display: grid; gap: 0.4rem; flex: 1 1 240px; font-size: 0.9rem; font-weight: 650; color: var(--muted); }
 			.filter-field input, .filter-field select { font-size: max(1rem, 16px); font-weight: 400; }
 			.filter-field:first-child { flex-grow: 2; }
@@ -243,13 +243,16 @@
 			.footer-resources > div { padding-top: 0.75rem; }
 			#filter-status, #status { color: var(--muted); margin: 0 0 1rem; }
 
-			footer { color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 1.5rem; padding-bottom: 2.5rem; }
+			.back-to-top { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 20; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.75rem 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--accent); color: var(--bg); text-decoration: none; box-shadow: 0 4px 16px #0006; }
+			.back-to-top:hover { background: var(--accent-strong); color: var(--bg); }
+			@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+			footer { color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 1.5rem; padding-bottom: 6rem; }
 			footer p { margin: 0.4rem 0; }
 			@media (max-width: 600px) { .site-header, main, footer { padding-left: 1rem; padding-right: 1rem; } main { padding-top: 2rem; gap: 2.5rem; } .panel, article { padding: 1rem; } .diagram { height: 180px; } dl { grid-template-columns: 1fr; gap: 0.2rem; } dd { margin-bottom: 0.75rem; } button.primary { width: 100%; } .editor-row-grid, .editor-row-grid-3, .editor-row-grid-4 { grid-template-columns: 1fr; } }
-			@media print { :root { color-scheme: light; color: black; background: white; } body, article { background: white; color: black; } a, p, dt, .manufacturer, #status { color: black; } #getting-started, #midi-monitor, #device-editor-section, .filter-bar, nav { display: none; } .diagram { height: auto; max-height: 300px; } #catalog { display: block; } article { break-inside: avoid; margin-bottom: 1rem; } }
+			@media print { :root { color-scheme: light; color: black; background: white; } body, article { background: white; color: black; } a, p, dt, .manufacturer, #status { color: black; } #getting-started, #midi-monitor, #device-editor-section, .filter-bar, .back-to-top, nav { display: none; } .diagram { height: auto; max-height: 300px; } #catalog { display: block; } article { break-inside: avoid; margin-bottom: 1rem; } }
 		</style>
 	</head>
-	<body>
+	<body id="top">
 		<a class="skip" href="#catalog-section">Skip to device catalog</a>
 		<header class="site-header">
 			<a class="brand" href="./"><img src="./favicon.svg" alt="" />MIDI device discovery</a>
@@ -358,6 +361,7 @@
 				</div>
 			</details>
 		</footer>
+		<a class="back-to-top" href="#top"><span aria-hidden="true">↑</span> Back to top</a>
 		<script type="module">
 			import { connectedMidiDevices, describeMidiMessage, midiPortDetails, unmatchedDeviceEmail, unmatchedDeviceAgentPrompt, DEVICE_PROFILE_EMAIL } from "./midi-connections.js?v=__BUILD_COMMIT__"
 			import { defineMidiMonitor } from "./midi-monitor.js?v=__BUILD_COMMIT__"
