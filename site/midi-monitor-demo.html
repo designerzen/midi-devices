@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIDI event monitor component</title>
+<style>
+  :root { color-scheme:dark; font:16px/1.5 system-ui; background:#17161a; color:#f4f2f5 }
+  body { max-width:760px; margin:3rem auto; padding:0 1rem }
+  button,select { padding:.6rem; margin:0 .5rem .75rem 0; font:inherit }
+  midi-event-monitor { max-width:480px; margin-top:1rem }
+</style>
+<h1>MIDI event monitor</h1>
+<p>A single device, rendered by a standalone web component. Try simulated MIDI or connect an input.</p>
+<button id="demo" type="button">Start demo</button>
+<button id="connect" type="button">Find MIDI inputs</button>
+<select id="inputs" aria-label="MIDI input"><option value="">Choose an input</option></select>
+<p id="status" role="status">No MIDI permission is requested until you choose Find MIDI inputs.</p>
+<midi-event-monitor device-name="Demo synthesizer" hold="5000"></midi-event-monitor>
+<script type="module">
+  import { defineMidiMonitor } from './midi-monitor.js'
+  defineMidiMonitor()
+  const monitor = document.querySelector('midi-event-monitor')
+  const demo = document.querySelector('#demo'), inputs = document.querySelector('#inputs'), status = document.querySelector('#status')
+  let timer, tick = 0, access
+  const stop = () => { clearInterval(timer); timer = undefined; demo.textContent = 'Start demo' }
+  demo.onclick = () => {
+    if (timer) { stop(); monitor.receive([0xb1, 123, 0]); return }
+    monitor.input = null; inputs.value = ''; monitor.clear()
+    monitor.setAttribute('device-name', 'Demo synthesizer')
+    status.textContent = 'Simulated messages; no hardware is connected to this view.'
+    demo.textContent = 'Stop demo'
+    timer = setInterval(() => {
+      tick++
+      const bend = Math.round(8192 + Math.sin(tick / 12) * 7000)
+      monitor.receive([0xe1, bend & 127, bend >> 7])
+      monitor.receive([0xb1, 74, Math.round(64 + Math.sin(tick / 20) * 60)])
+      monitor.receive([0xd1, Math.round(64 + Math.sin(tick / 8) * 35)])
+      if (tick % 20 === 1) monitor.receive([0x91, 60, 100])
+      if (tick % 20 === 12) monitor.receive([0x81, 60, 42])
+    }, 50)
+  }
+  document.querySelector('#connect').onclick = async () => {
+    try {
+      access = await navigator.requestMIDIAccess()
+      const refresh = () => {
+        const selected = inputs.value
+        inputs.replaceChildren(new Option('Choose an input', ''), ...[...access.inputs.values()].filter(input => input.state === 'connected').map(input => new Option(input.name || input.id, input.id)))
+        inputs.value = selected
+        if (monitor.input?.state === 'disconnected') { monitor.input = null; status.textContent = 'Input disconnected.' }
+      }
+      access.onstatechange = refresh; refresh()
+      status.textContent = 'Choose an input above. The host application owns port selection.'
+    } catch (error) { status.textContent = error.message }
+  }
+  inputs.onchange = () => {
+    stop(); monitor.input = access?.inputs.get(inputs.value) ?? null
+    status.textContent = monitor.input ? `Listening to ${monitor.input.name || monitor.input.id}.` : 'No input selected.'
+  }
+  window.addEventListener('pagehide', () => { stop(); monitor.input = null; if (access) access.onstatechange = null })
+</script>
+</html>

@@ -290,12 +290,16 @@ test("the page toggles continuous MIDI detection, handles hotplug and isolates i
 	await new Promise(resolve => setTimeout(resolve, 80))
 	const stateView = window.document.getElementById("midi-state")
 	assert.equal(stateView.hidden, false)
-	assert.match(stateView.textContent, /Channel 1/)
+	const monitors = [...stateView.querySelectorAll("midi-event-monitor")]
+	assert.equal(monitors.length, 1)
+	assert.match(monitors[0].shadowRoot.textContent, /CH 1/)
+	monitors[0].mode = "bars"
 	assert.equal(window.document.getElementById("events-table").hidden, false)
 	assert.equal(window.document.getElementById("events-table").open, false)
 	const view = window.document.getElementById("monitor-view")
 	view.value = "log"; view.dispatchEvent(new window.Event("change"))
 	assert.equal(stateView.hidden, true)
+	assert.equal(monitors[0].mode, "bars")
 	assert.equal(window.document.getElementById("events-table").hidden, false)
 	assert.deepEqual(outputs.map(value => value.sent), [[], []])
 	// Copy retains the full sequence even when only the latest 200 rows are rendered.

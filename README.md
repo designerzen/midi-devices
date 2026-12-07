@@ -13,6 +13,8 @@ Detection matches stable application IDs, documented port aliases and unique com
 
 ## Quick start
 
+The reusable [`<midi-event-monitor>` web component](docs/midi-monitor.md) displays one device's notes, controllers, pressure and pitch bend as scrolling graphs or value bars. Import `midi-devices/midi-monitor.js`, then feed MIDI bytes or assign a `MIDIInput`. It is also used by this app's live channel view.
+
 Identify a connected device and read its controls. This runs in any browser that supports Web MIDI and needs no API key or install:
 
 ```js
