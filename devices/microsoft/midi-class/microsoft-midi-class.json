@@ -1,0 +1,89 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "microsoft-midi-class",
+	"name": "Microsoft MIDI class",
+	"manufacturer": "Microsoft",
+	"manufacturerUrl": "https://www.microsoft.com/",
+	"description": "Native Windows 11 MIDI input and output ports, reported to Web MIDI with the name \"MIDI class\" and manufacturer \"Microsoft Corporation\".",
+	"ids": [
+		"microsoft-midi-class"
+	],
+	"portNames": [
+		"MIDI class"
+	],
+	"icon": "icon.svg",
+	"abilities": [
+		"Windows 11 native MIDI input port",
+		"Windows 11 native MIDI output port"
+	],
+	"notice": "Observed in Windows 11 via Web MIDI: an input port (Port ID input-0) and an output port (Port ID output-1), both manufacturer Microsoft Corporation, version 1.25, device state connected, connection closed until opened. Port IDs are assigned per browser session and are not stable identifiers; match on the port name. This is a host operating-system endpoint, not a hardware instrument, and has no panel controls.",
+	"connections": [
+		{
+			"label": "MIDI class input",
+			"connector": "Windows native MIDI",
+			"direction": "input",
+			"location": "Operating system"
+		},
+		{
+			"label": "MIDI class output",
+			"connector": "Windows native MIDI",
+			"direction": "output",
+			"location": "Operating system"
+		}
+	],
+	"controls": [],
+	"gui": {
+		"type": "column",
+		"gap": "0.65rem",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "notes"
+			},
+			{
+				"type": "channel"
+			}
+		]
+	},
+	"surface": {
+		"src": "interface.svg",
+		"width": 1000,
+		"height": 400,
+		"elements": [
+			{
+				"id": "ports-midi-class-input",
+				"label": "PORTS: MIDI class input",
+				"kind": "button",
+				"position": {
+					"x": 3.1,
+					"y": 23.75,
+					"width": 46.9,
+					"height": 61.25000000000001
+				}
+			},
+			{
+				"id": "ports-midi-class-output",
+				"label": "PORTS: MIDI class output",
+				"kind": "button",
+				"position": {
+					"x": 50.0,
+					"y": 23.75,
+					"width": 46.9,
+					"height": 61.25000000000001
+				}
+			}
+		]
+	},
+	"diagrams": {
+		"panel": "panel.svg",
+		"connections": "connections.svg",
+		"interface": "interface.svg"
+	},
+	"diagramSources": [
+		"https://www.microsoft.com/",
+		"https://github.com/IDMNYU/synthaccess/tree/ee1ef12cec3a3fb6be59a7861f7df8848be2dafe/tactileSynthGuides"
+	]
+}
