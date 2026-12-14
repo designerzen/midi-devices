@@ -2,10 +2,10 @@
 	"$schema": "../../profile.schema.json",
 	"schemaVersion": 1,
 	"id": "microsoft-midi-class",
-	"name": "Microsoft MIDI class",
+	"name": "Microsoft MIDI class (generic Windows driver)",
 	"manufacturer": "Microsoft",
 	"manufacturerUrl": "https://www.microsoft.com/",
-	"description": "Native Windows 11 MIDI input and output ports, reported to Web MIDI with the name \"MIDI class\" and manufacturer \"Microsoft Corporation\".",
+	"description": "Generic Windows 11 MIDI input and output ports built on Microsoft's MIDI libraries, reported to Web MIDI as \"MIDI class\" by \"Microsoft Corporation\". Class-compliant devices without their own driver name, such as the DIGIT CMPSR, can appear this way.",
 	"ids": [
 		"microsoft-midi-class"
 	],
@@ -17,7 +17,7 @@
 		"Windows 11 native MIDI input port",
 		"Windows 11 native MIDI output port"
 	],
-	"notice": "Observed in Windows 11 via Web MIDI: an input port (Port ID input-0) and an output port (Port ID output-1), both manufacturer Microsoft Corporation, version 1.25, device state connected, connection closed until opened. Port IDs are assigned per browser session and are not stable identifiers; match on the port name. This is a host operating-system endpoint, not a hardware instrument, and has no panel controls.",
+	"notice": "Observed in Windows 11 via Web MIDI: an input port (Port ID input-0) and an output port (Port ID output-1), both manufacturer Microsoft Corporation, version 1.25, device state connected, connection closed until opened. Port IDs are assigned per browser session and are not stable identifiers; match on the port name. This is a generic host operating-system template, not a specific instrument, and has no panel controls. The name is shared by any class-compliant device using the Microsoft driver, so identify the actual device by its behaviour; the DIGIT CMPSR is one known example.",
 	"connections": [
 		{
 			"label": "MIDI class input",
@@ -69,7 +69,7 @@
 				"label": "PORTS: MIDI class output",
 				"kind": "button",
 				"position": {
-					"x": 50.0,
+					"x": 50,
 					"y": 23.75,
 					"width": 46.9,
 					"height": 61.25000000000001
