@@ -34,6 +34,8 @@ export function profileFeatures(profile) {
 		for (const message of [control.message, ...(control.messages ?? [])]) add(message)
 	}
 	for (const mode of profile.modes ?? []) for (const cc of mode.cc ?? []) features.add(`cc:${cc}`)
+	// Declared emissions cover what the device sends even when no control drives it.
+	for (const send of profile.sends ?? []) add(send)
 	return features
 }
 

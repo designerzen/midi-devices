@@ -71,3 +71,19 @@ test("a port-name prior can lift a profile above equal evidence", () => {
 	identifier.observe([0xb0, 111, 5])
 	assert.equal(identifier.candidates()[0].id, target.id)
 })
+
+test("declared sends count as features, so a device is identified from what it emits", () => {
+	const plain = { id: "plain", name: "Plain", controls: [{ cc: 102 }] }
+	const sender = { id: "sender", name: "Sender", controls: [{ cc: 102 }], sends: [{ type: "cc", number: 64 }] }
+	assert.ok(profileFeatures(sender).has("cc:64"))
+	const identifier = createMidiIdentifier([plain, sender, ...profiles])
+	identifier.observe([0xb0, 64, 127]); identifier.observe([0xb0, 102, 9])
+	assert.equal(identifier.candidates()[0].id, "sender")
+})
+
+test("the DIGIT CMPSR is identified first from its documented capture", () => {
+	const identifier = createMidiIdentifier(profiles)
+	for (const data of [[0xb0, 64, 0], [0x90, 60, 6], [0x90, 52, 6], [0xb0, 102, 40], [0xb0, 102, 125], [0x80, 60, 0]]) identifier.observe(data)
+	assert.equal(identifier.candidates()[0].id, "digit-cmpsr")
+	assert.ok(identifier.status().best.confidence > 0.5)
+})

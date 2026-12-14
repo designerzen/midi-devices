@@ -62,6 +62,21 @@
 			}
 		},
 		"controls": { "type": "array", "items": { "$ref": "#/$defs/control" } },
+		"sends": {
+			"type": "array",
+			"description": "Messages the device emits, which may differ from the controls the app can drive. Receive-only devices omit this or list nothing.",
+			"items": {
+				"type": "object",
+				"required": ["type"],
+				"additionalProperties": false,
+				"properties": {
+					"type": { "enum": ["cc", "note", "pitchBend", "programChange", "channelPressure"] },
+					"number": { "$ref": "#/$defs/midi7" },
+					"description": { "type": "string" }
+				},
+				"allOf": [{ "if": { "properties": { "type": { "const": "cc" } } }, "then": { "required": ["number"] } }]
+			}
+		},
 		"modes": {
 			"type": "array",
 			"items": {
