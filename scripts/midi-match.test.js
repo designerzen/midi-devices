@@ -42,3 +42,10 @@ test("canonical IDs take priority and absent ids arrays still include the canoni
 	assert.equal(match({ id: "DEVICE-ONE", name: "Other" }), "device-one")
 	assert.equal(match({ id: "legacy-one" }), "device-one")
 })
+
+test("MIDIView software ports match despite Windows driver manufacturer metadata", () => {
+ for (const [id, type] of [["input-0", "input"], ["output-1", "output"]]) {
+  assert.equal(match({ id, type, name: "MidiView", manufacturer: "Microsoft Corporation", version: "1.0", state: "connected", connection: "closed" }), "haute-technique-midiview")
+  assert.equal(match({ id, type, name: "Unrelated port", manufacturer: "Microsoft Corporation" }), undefined)
+ }
+})

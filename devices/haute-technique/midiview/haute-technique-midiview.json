@@ -1,0 +1,54 @@
+{
+	"$schema": "../../profile.schema.json",
+	"schemaVersion": 1,
+	"id": "haute-technique-midiview",
+	"name": "MIDIView (software MIDI monitor)",
+	"manufacturer": "Haute Technique",
+	"manufacturerUrl": "https://hautetechnique.com/",
+	"productUrl": "https://hautetechnique.com/midi/midiview/",
+	"description": "Software MIDI input and output ports associated with the MIDIView MIDI monitor, rather than a physical instrument.",
+	"portNames": [
+		"MidiView"
+	],
+	"icon": "icon.svg",
+	"abilities": [
+		"Software MIDI input port",
+		"Software MIDI output port",
+		"MIDI monitoring"
+	],
+	"notice": "Observed via Web MIDI on Windows: ports named MidiView, manufacturer Microsoft Corporation, version 1.0, with input and output directions. Microsoft is the reported driver metadata; MIDIView is developed by Haute Technique. Browser port IDs input-0 and output-1 are session metadata and are not model identifiers. Connected means available; closed means the client has not opened the port. These ports identify software, not attached hardware. No loopback or forwarding behaviour is assumed.",
+	"connections": [
+		{
+			"label": "MIDIView input",
+			"connector": "Software MIDI",
+			"direction": "input",
+			"location": "Software"
+		},
+		{
+			"label": "MIDIView output",
+			"connector": "Software MIDI",
+			"direction": "output",
+			"location": "Software"
+		}
+	],
+	"controls": [],
+	"gui": {
+		"type": "column",
+		"children": [
+			{
+				"type": "status"
+			},
+			{
+				"type": "notes"
+			}
+		]
+	},
+	"diagrams": {
+		"panel": "panel.svg",
+		"connections": "connections.svg",
+		"interface": "interface.svg"
+	},
+	"diagramSources": [
+		"https://hautetechnique.com/midi/midiview/"
+	]
+}
